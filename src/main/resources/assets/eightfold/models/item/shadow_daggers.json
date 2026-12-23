@@ -1,0 +1,35 @@
+{
+  "parent": "eightfold:item/shadow_daggers_t0",
+  "overrides": [
+    {
+      "predicate": {
+        "eightfold:tier": 0.2
+      },
+      "model": "eightfold:item/shadow_daggers_t1"
+    },
+    {
+      "predicate": {
+        "eightfold:tier": 0.4
+      },
+      "model": "eightfold:item/shadow_daggers_t2"
+    },
+    {
+      "predicate": {
+        "eightfold:tier": 0.6
+      },
+      "model": "eightfold:item/shadow_daggers_t3"
+    },
+    {
+      "predicate": {
+        "eightfold:tier": 0.8
+      },
+      "model": "eightfold:item/shadow_daggers_t4"
+    },
+    {
+      "predicate": {
+        "eightfold:tier": 1.0
+      },
+      "model": "eightfold:item/shadow_daggers_t5"
+    }
+  ]
+}

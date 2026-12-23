@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "eightfold",
+  "version": "${version}",
+  "name": "Eightfold",
+  "authors": ["Deski"],
+  "environment": "*",
+  "entrypoints": { "main": ["eightfold.Eightfold"], "client": ["eightfold.client.EightfoldClient"] },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.1", "java": ">=21", "fabric-api": "*" }
+}

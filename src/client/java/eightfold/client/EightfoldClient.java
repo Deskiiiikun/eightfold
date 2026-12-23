@@ -1,0 +1,84 @@
+package eightfold.client;
+
+import eightfold.DodgePayload;
+import eightfold.Eightfold;
+import eightfold.ModEntities;
+import eightfold.ModItems;
+import eightfold.SoulWeaponItem;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.item.ModelPredicateProviderRegistry;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import net.minecraft.item.Item;
+import net.minecraft.util.math.MathHelper;
+import org.lwjgl.glfw.GLFW;
+
+public class EightfoldClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        KeyBinding dodge = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.eightfold.dodge", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, "category.eightfold"));
+
+        KeyBinding codex = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.eightfold.codex", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.eightfold"));
+        Hud.init();
+        KeyBinding character = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.eightfold.character", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_K, "category.eightfold"));
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+                eightfold.ProgressPayload.ID, (payload, context) -> CharacterScreen.data = payload);
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (character.wasPressed()) {
+                if (client.player != null) client.setScreen(new CharacterScreen());
+            }
+        });
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (codex.wasPressed()) {
+                if (client.player != null) client.setScreen(new CodexScreen());
+            }
+        });
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (dodge.wasPressed()) {
+                if (client.player == null) continue;
+                float forward = client.player.input.movementForward;
+                float side = client.player.input.movementSideways;
+                float yaw = client.player.getYaw() * MathHelper.RADIANS_PER_DEGREE;
+                float x = side * MathHelper.cos(yaw) - forward * MathHelper.sin(yaw);
+                float z = forward * MathHelper.cos(yaw) + side * MathHelper.sin(yaw);
+                ClientPlayNetworking.send(new DodgePayload(x, z));
+            }
+        });
+
+        EntityRendererRegistry.register(ModEntities.SPIDER_PARTNER,
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "spider_partner", 0.5f));
+        EntityRendererRegistry.register(ModEntities.FOREST_FANG,
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "forest_fang", 2.0f));
+
+        EntityRendererRegistry.register(ModEntities.SKY_WEAVER,
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "sky_weaver", 2.0f));
+        EntityRendererRegistry.register(ModEntities.VOLCANO_CRUSHER,
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "volcano_crusher", 2.3f));
+
+        EntityRendererRegistry.register(ModEntities.STORM_RUNNER,
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "storm_runner", 1.9f));
+        EntityRendererRegistry.register(ModEntities.FROST_QUEEN,
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "frost_queen", 2.4f));
+        EntityRendererRegistry.register(ModEntities.RIFT_HUNTER,
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "rift_hunter", 2.1f));
+        EntityRendererRegistry.register(ModEntities.SAND_PHARAOH,
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "sand_pharaoh", 2.5f));
+        EntityRendererRegistry.register(ModEntities.ECLIPSE_EMPRESS,
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "eclipse_empress", 3.0f));
+        EntityRendererRegistry.register(ModEntities.HOLLOW_SCORPION,
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "hollow_scorpion", 2.2f));
+        
+        for (Item item : ModItems.WEAPONS) {
+            ModelPredicateProviderRegistry.register(item, Eightfold.id("tier"),
+                    (stack, world, entity, seed) -> SoulWeaponItem.tier(stack) / 5f);
+        }
+    }
+}
