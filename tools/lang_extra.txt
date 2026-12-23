@@ -261,7 +261,7 @@ tester.eightfold.materials|Materials and gems|خامات وأحجار
 tester.eightfold.evolve|Cycle spider stage|غيّر طور العنكبوت
 tester.eightfold.spire|Build a Spire|ابني برج
 tester.eightfold.shrine|Build a Wayshrine|ابني ضريح
-tester.eightfold.territory|Go to Fang territory|روح أرض الناب
+tester.eightfold.territory|Fang territory|أرض الناب
 tester.eightfold.halls|Shifting Halls|القاعات
 tester.eightfold.sanctuary|Eclipse Sanctuary|محراب الكسوف
 tester.eightfold.home|Go to the Haven|ارجع للملاذ

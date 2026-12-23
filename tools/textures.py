@@ -69,7 +69,7 @@ def grey(im):
         for x in range(im.width):
             r,g,b,al=px[x,y]
             if al:
-                v=int(.3*r+.59*g+.11*b)*7//10; px[x,y]=(v+8,v+4,v,al)
+                v=.3*r+.59*g+.11*b; px[x,y]=tuple(int((c*.55+v*.45)*.88) for c in (r,g,b))+(al,)
     return im
 def sparks(im,pal):
     for x,y,c in ((19,3,4),(29,14,4),(14,9,3),(23,19,3),(9,15,2),(17,5,2)):

@@ -60,13 +60,20 @@ sleep 50; shot 01_haven
 press F5 1; press F5 3; shot 02_haven_front; press F5 2
 press e 3; shot 03_creative; click 118 28 3; shot 04_tester; press Escape
 i=5
-for w in silk_katana shadow_daggers rift_grimoire volcanic_hammer frost_halberd venom_spear storm_staff sun_chakram fang_scythe grapple_gauntlets; do
-  cmd "/item replace entity @s weapon.mainhand with eightfold:$w"
-  shot "$(printf %02d $i)_${w}_first"; press F5 1; press F5 2; shot "$(printf %02d $i)_${w}_front"; press F5 1
+for w in minecraft:diamond_sword eightfold:silk_katana eightfold:volcanic_hammer eightfold:frost_halberd eightfold:shadow_daggers eightfold:rift_grimoire; do
+  n=${w#*:}
+  cmd "/item replace entity @s weapon.mainhand with $w"
+  shot "$(printf %02d $i)_${n}_first"; press F5 1; press F5 2; shot "$(printf %02d $i)_${n}_front"; press F5 1
+  # same item on an armour stand seen from the side, to check the grip
+  cmd "/summon armor_stand ~ ~ ~-4 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[90f,0f],Pose:{RightArm:[-15f,0f,0f]},HandItems:[{id:\"$w\",count:1},{}]}"
+  sleep 2; shot "$(printf %02d $i)_${n}_side"; cmd "/kill @e[type=armor_stand,distance=..8]"
   i=$((i+1))
 done
-for p in helmet:head chestplate:chest leggings:legs boots:feet; do cmd "/item replace entity @s armor.${p#*:} with eightfold:eclipse_${p%:*}"; done
-press F5 1; press F5 2; shot 15_armor; press F5 1
+cmd "/item replace entity @s weapon.mainhand with eightfold:dormant_manacle"
+xdotool click 3; sleep 4; cmd "/execute at @e[type=eightfold:spider_partner,limit=1] run tp @s ^ ^1 ^3 facing entity @e[type=eightfold:spider_partner,limit=1]"; shot 12_partner
+cmd "/execute at @e[type=eightfold:haven_npc,limit=1] run tp @s ^ ^ ^2.5 facing entity @e[type=eightfold:haven_npc,limit=1] eyes"
+cmd "/item replace entity @s weapon.mainhand with air"
+shot 13_npc; xdotool click 3; sleep 3; shot 14_dialogue; press Escape
 press k 4; shot 16_character; press Escape
 press g 4; shot 17_codex; press Escape
 cmd "/gamemode survival"; press e 4; shot 18_inventory; press Escape; cmd "/gamemode creative"
@@ -75,7 +82,11 @@ for b in forest_fang frost_queen eclipse_empress spider_partner; do
   cmd "/tp @s 200 150 200 0 15"; cmd "/fill 190 140 190 210 140 215 stone"; cmd "/tp @s 200 141 195 0 5"
   cmd "/summon eightfold:$b 200 141 203 {NoAI:1b,Rotation:[180f,0f]}"; sleep 3; shot "20_$b"
 done
-cmd "/execute in eightfold:shifting_halls run tp @s 0 70 0"; sleep 15; shot 25_halls_raw
+tester() { press e 3; click 118 28 3; click "$1" "$2" "${3:-8}"; }
+tester 956 292 12; shot 23_spire
+tester 956 406 25; shot 24_halls
+press F5 1; shot 25_halls_back; press F5 1; press F5 1
+tester 956 444 25; shot 26_sanctuary
 stop_client
 for f in world.log; do
   echo "=================== $f PROBLEMS ==================="

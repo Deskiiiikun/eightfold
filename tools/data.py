@@ -8,14 +8,14 @@ def put(path, obj):
 
 M = 'assets/eightfold/models/item/'
 # (third person scale, distance from texture centre to the grip, in 16ths)
-HOLD = {'silk_katana': (1.7, 6.5), 'volcanic_hammer': (1.8, 5.5), 'fang_scythe': (1.9, 4.5),
-        'venom_spear': (2.0, 3.5), 'frost_halberd': (2.0, 4.0), 'storm_staff': (1.7, 3.0),
-        'shadow_daggers': (1.1, 5.0), 'sun_chakram': (0.9, 3.0), 'grapple_gauntlets': (0.8, 3.0),
+HOLD = {'silk_katana': (1.3, 6.5), 'volcanic_hammer': (1.35, 5.5), 'fang_scythe': (1.45, 4.5),
+        'venom_spear': (1.55, 3.5), 'frost_halberd': (1.55, 4.0), 'storm_staff': (1.35, 3.0),
+        'shadow_daggers': (0.9, 5.0), 'sun_chakram': (0.8, 3.0), 'grapple_gauntlets': (0.75, 3.0),
         'rift_grimoire': (0.7, 2.0)}
 for w, (scale, grip) in HOLD.items():
     # Keep the grip where vanilla's handheld model puts it while the weapon grows around it.
     third_t = [0, round(-2.5 + 0.985 * grip * scale, 2), round(1.65 - 0.17 * grip * scale, 2)]
-    first = round(min(1.1, 0.65 * scale), 2)
+    first = round(min(0.8, 0.55 * scale), 2)
     first_t = [1.13, round(-1.8 + 0.94 * grip * first, 2), round(-0.67 + 0.34 * grip * first, 2)]
     display = {
         "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": third_t, "scale": [scale] * 3},
