@@ -10,7 +10,7 @@ M = 'assets/eightfold/models/item/'
 # (third person scale, distance from texture centre to the grip, in 16ths)
 HOLD = {'silk_katana': (1.7, 6.5), 'volcanic_hammer': (1.8, 5.5), 'fang_scythe': (1.9, 4.5),
         'venom_spear': (2.0, 3.5), 'frost_halberd': (2.0, 4.0), 'storm_staff': (1.7, 3.0),
-        'shadow_daggers': (1.0, 5.0), 'sun_chakram': (0.9, 3.0), 'grapple_gauntlets': (0.8, 3.0),
+        'shadow_daggers': (1.1, 5.0), 'sun_chakram': (0.9, 3.0), 'grapple_gauntlets': (0.8, 3.0),
         'rift_grimoire': (0.7, 2.0)}
 for w, (scale, grip) in HOLD.items():
     # Keep the grip where vanilla's handheld model puts it while the weapon grows around it.
@@ -54,11 +54,43 @@ recipe('heart_crystal', ["HH", "HH"], {"H": "eightfold:heart_shard"})
 for s in ('venom_stalker','volcanic_core','storm_caller','frost_mirror','sun_pharaoh','shadow_rift','symbiosis_bond','eclipse_crown'):
     for k in ('crown','core','seal','fang'):
         put(f'{M}{s}_{k}.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f"eightfold:item/{s}_{k}"}})
+# the daggers: one model per hand
+put(f'{M}offhand_dagger.json', {"parent": "eightfold:item/shadow_daggers_t0", "overrides": [
+    {"predicate": {"eightfold:tier": t / 5}, "model": f"eightfold:item/shadow_daggers_t{t}"} for t in range(1, 6)]})
+
+# the grimoire is a real open book, not a flat sprite
+def face(tex, uv=(0, 0, 16, 16)):
+    return {"uv": list(uv), "texture": tex}
+def slab(lo, hi, tex, angle):
+    return {"from": lo, "to": hi, "rotation": {"origin": [8, 7, 8], "axis": "z", "angle": angle},
+            "faces": {n: face(tex) for n in ("north", "south", "east", "west", "up", "down")}}
+for t in range(6):
+    put(f'{M}rift_grimoire_t{t}.json', {
+        "gui_light": "front",
+        "textures": {"cover": f"eightfold:item/grimoire_cover_t{t}", "page": f"eightfold:item/grimoire_page_t{t}",
+                     "particle": f"eightfold:item/grimoire_cover_t{t}"},
+        "elements": [slab([1, 6, 2], [8, 7, 14], "#cover", -22.5), slab([8, 6, 2], [15, 7, 14], "#cover", 22.5),
+                     slab([2, 7, 3], [8, 8.5, 13], "#page", -22.5), slab([8, 7, 3], [14, 8.5, 13], "#page", 22.5)],
+        "display": {
+            "gui": {"rotation": [60, 0, 0], "scale": [1, 1, 1]},
+            "ground": {"translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]},
+            "fixed": {"rotation": [90, 0, 0], "scale": [1, 1, 1]},
+            "thirdperson_righthand": {"rotation": [15, 0, 0], "translation": [-1, 3, 0], "scale": [0.65, 0.65, 0.65]},
+            "thirdperson_lefthand": {"rotation": [15, 0, 0], "translation": [-1, 3, 0], "scale": [0.65, 0.65, 0.65]},
+            "firstperson_righthand": {"rotation": [25, 10, 0], "translation": [-1, 2, 0], "scale": [0.65, 0.65, 0.65]},
+            "firstperson_lefthand": {"rotation": [25, -10, 0], "translation": [-1, 2, 0], "scale": [0.65, 0.65, 0.65]}}})
 recipe('dormant_manacle', ["IWI", "W W", "IWI"], {"I": I, "W": W})
 recipe('awakening_core', ["EEE", "EGE", "EEE"], {"E": "eightfold:silk_echo", "G": "minecraft:gold_ingot"})
 recipe('fang_key', [" E ", "EME", " E "], {"E": "eightfold:silk_echo", "M": "minecraft:moss_block"})
 
-keys = """set.eightfold.venom_stalker|Venom Stalker|متعقب السم
+keys = """item.eightfold.offhand_dagger|Twin Shadow Dagger|خنجر الظل التاني
+screen.eightfold.tester|Eightfold Tester|منيو التجربة
+tester.eightfold.weapons|All weapons T%s|كل الأسلحة مستوى %s
+tester.eightfold.items|Keys and items|المفاتيح والأدوات
+tester.eightfold.level|Max level|أقصى مستوى
+tester.eightfold.clear|Remove bosses|امسح الزعماء
+tester.eightfold.home|Back to spawn|ارجع للبداية
+set.eightfold.venom_stalker|Venom Stalker|متعقب السم
 set.eightfold.venom_stalker.two|2: +20% Poison and Silk damage|قطعتين: +20% ضرر السم والحرير
 set.eightfold.venom_stalker.four|4: poisons nearby foes; partner deals +15% to them|4 قطع: هالة سم، والرفيق يضرهم أكتر 15%
 item.eightfold.venom_stalker_crown|Venom Stalker Crown|التاج - متعقب السم

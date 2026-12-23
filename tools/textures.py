@@ -186,15 +186,10 @@ def halberd(t):
     return finish(render(p,None),t,ICE)
 def daggers(t):
     k=max(t,1); bl=pick(t,SIL,SIL,VI,VI,VI); tr=pick(t,DK,DK,DK,GOLD,GOLD)
-    im=new()
-    for ox,oy in ((0,0),(8,8)):
-        sm=lambda pts:xy([(x*.72+ox,y*.72+oy) for x,y in pts])
-        a=sm([(9,22),(12,14),(20,6),(28,2),(23,11),(17,19),(12,24)])
-        g=sm([(6,18),(9,18),(16,23),(16,26),(12,25),(7,21)])
-        h_=sm([(9,21),(11,23),(5,29),(3,27)])
-        part=render([(h_,WOOD,None),(a,bl,None),(g,tr,None)],None)
-        im.alpha_composite(part)
-    return finish(im,t,VI)
+    a=xy([(9,20),(12,13),(19,7),(28,3),(25,12),(18,19),(12,23)])
+    g=xy([(6,17),(9,16),(16,23),(15,26),(12,25),(7,20)])
+    hilt=xy([(9,20),(12,23),(6,29),(3,26)])
+    return finish(render([(hilt,WOOD,None),(a,bl,(TEAL,.6) if k>=4 else None),(g,tr,None),(dia(5,3,2.5),tr,None)],None),t,VI)
 def staff(t):
     k=max(t,1); cr=pick(t,SIL,SIL,ICE,ICE,VI); tr=pick(t,DK,DK,GOLD,GOLD,GOLD)
     p=[(box(3,44,1.5),WOOD,None),(dia(4,3,3),tr,None),(dia(30,3,3),tr,None),
@@ -305,6 +300,19 @@ for name,pal in SETC.items():
                 elif ch=='g': put(im,i+2,j+3,GOLD[3 if i<6 else 2])
                 elif ch=='o': put(im,i+2,j+3,pal[4])
         outline(im,pal[0]); save(im,f'item/{name}_{slot}.png')
+
+for t in range(6):
+    k=max(t,1); cov=[DK,DK,VI,VI,VI][k-1]; tr=[SIL,SIL,SIL,GOLD,GOLD][k-1]
+    cover=new(16); page=new(16)
+    for y in range(16):
+        for x in range(16):
+            edge = x in (0,15) or y in (0,15)
+            put(cover,x,y,tr[2] if (x<3 or x>12) and (y<3 or y>12) else cov[1] if edge else cov[2])
+            put(page,x,y,SIL[4] if not edge else SIL[3])
+    for y in (3,5,7,9,11):
+        for x in range(2,13 - (y%4)): put(page,x,y,(VI if k>=3 else DK)[2])
+    if t==0: cover, page = grey(cover), grey(page)
+    save(cover,f'item/grimoire_cover_t{t}.png'); save(page,f'item/grimoire_page_t{t}.png')
 
 prev=[]
 for t in range(6):

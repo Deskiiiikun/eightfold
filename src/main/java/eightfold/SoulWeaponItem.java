@@ -125,6 +125,20 @@ public class SoulWeaponItem extends SwordItem {
                 case GAUNTLETS -> grapple(player, tier);
                 case GRIMOIRE -> beam(player, tier, 30, ParticleTypes.REVERSE_PORTAL);
             }
+            ServerWorld fx = player.getServerWorld();
+            switch (kind) {
+                case KATANA, SPEAR -> Fx.slash(player, element, 3.2);
+                case SCYTHE, HALBERD -> {
+                    Fx.slash(player, element, 4.5);
+                    Fx.shockwave(fx, player.getPos(), element, 5);
+                }
+                case HAMMER -> {
+                    Fx.shockwave(fx, player.getPos(), element, tier >= 5 ? 6 : 4);
+                    Fx.helix(fx, player.getPos(), element);
+                }
+                case STAFF, GRIMOIRE, CHAKRAM -> Fx.helix(fx, player.getPos(), element);
+                case DAGGERS, GAUNTLETS -> Fx.shockwave(fx, player.getPos(), element, 2);
+            }
             int cooldown = kind.cooldown;
             if (Combat.inOverdrive(player)) cooldown = cooldown * 7 / 10;
             player.getItemCooldownManager().set(this, cooldown);

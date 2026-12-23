@@ -61,6 +61,9 @@ public final class ModItems {
     public static final Item HEART_SHARD = add("heart_shard", new Item(new Item.Settings()));
     public static final Item HEART_CRYSTAL = add("heart_crystal", new HeartCrystalItem(new Item.Settings()));
 
+    /** The second dagger: only ever lives in the offhand, see HandEffects. */
+    public static final Item OFFHAND_DAGGER = add("offhand_dagger", new Item(new Item.Settings().maxCount(1)));
+
     public static final java.util.List<Item> ARTIFACTS = createArtifacts();
 
     public static final java.util.List<Item> KEYS = java.util.List.of(

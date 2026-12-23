@@ -76,7 +76,19 @@ public class EightfoldClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.HOLLOW_SCORPION,
                 ctx -> new EightfoldSpiderRenderer<>(ctx, "hollow_scorpion", 2.2f));
         
-        for (Item item : ModItems.WEAPONS) {
+        net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+            if (screen instanceof net.minecraft.client.gui.screen.ingame.CreativeInventoryScreen) {
+                net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(screen).add(
+                        net.minecraft.client.gui.widget.ButtonWidget.builder(
+                                        net.minecraft.text.Text.translatable("screen.eightfold.tester"),
+                                        button -> client.setScreen(new TesterScreen()))
+                                .dimensions(4, 4, 110, 20).build());
+            }
+        });
+
+        java.util.List<Item> tiered = new java.util.ArrayList<>(ModItems.WEAPONS);
+        tiered.add(ModItems.OFFHAND_DAGGER);
+        for (Item item : tiered) {
             ModelPredicateProviderRegistry.register(item, Eightfold.id("tier"),
                     (stack, world, entity, seed) -> SoulWeaponItem.tier(stack) / 5f);
         }

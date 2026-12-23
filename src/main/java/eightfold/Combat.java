@@ -68,6 +68,8 @@ public final class Combat {
         HeartCrystalItem.init();
         Progress.init();
         SetEffects.init();
+        HandEffects.init();
+        Tester.init();
 
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity instanceof HostileEntity && source.getAttacker() instanceof ServerPlayerEntity player) {
@@ -230,6 +232,7 @@ public final class Combat {
         }
         hit(player, target, Math.max(1f, bonus));
         if (target instanceof LordEntity boss) boss.addStagger(name.equals("web_bind") ? 25 : 15);
+        Fx.burst(world, target.getPos().add(0, target.getHeight() * 0.6, 0), a, b);
         world.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.PLAYERS, 1f, 0.7f);
         player.sendMessage(Text.translatable("reaction.eightfold." + name).formatted(Formatting.GOLD, Formatting.BOLD), true);
