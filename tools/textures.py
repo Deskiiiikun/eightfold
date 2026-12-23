@@ -332,3 +332,33 @@ sheet=Image.new('RGBA',(32*6*8,32*2*8),(60,62,70,255))
 for i,im in enumerate(prev):
     big=im.resize((256,256),Image.NEAREST); sheet.alpha_composite(big,((i//2)*256,(i%2)*256))
 sheet.convert('RGB').save('/home/claude/preview.png')
+
+# The first two stages keep their simple silhouettes but show a hint of their element,
+# so no weapon ever reads as a grey lump in the hand.
+def tint_early():
+    hues = {'silk_katana': (90, 230, 220), 'volcanic_hammer': (255, 120, 50), 'fang_scythe': (130, 220, 70),
+            'venom_spear': (170, 230, 60), 'frost_halberd': (110, 200, 255), 'storm_staff': (255, 220, 70),
+            'shadow_daggers': (170, 100, 255), 'sun_chakram': (255, 190, 60), 'grapple_gauntlets': (80, 220, 170),
+            'rift_grimoire': (190, 110, 255)}
+    folder = 'src/main/resources/assets/eightfold/textures/item'
+    for name, hue in hues.items():
+        files = [f'{name}_t{t}.png' for t in (0, 1)]
+        if name == 'shadow_daggers':
+            files += [f for f in os.listdir(folder) if f.startswith('offhand') and f.endswith(('t0.png', 't1.png'))]
+        for f in files:
+            path = f'{folder}/{f}'
+            if not os.path.exists(path):
+                continue
+            strength = .5 if f.endswith('t0.png') else .65
+            im = Image.open(path).convert('RGBA'); px = im.load()
+            for y in range(im.height):
+                for x in range(im.width):
+                    r, g, b, a = px[x, y]
+                    high, low = max(r, g, b), min(r, g, b)
+                    if a and high > 70 and high - low < 75:   # metal and stone, not wood or outlines
+                        lum = (.3 * r + .59 * g + .11 * b) / 190
+                        px[x, y] = tuple(min(255, int(c * (1 - strength) + h * lum * strength))
+                                         for c, h in zip((r, g, b), hue)) + (a,)
+            im.save(path)
+
+tint_early()

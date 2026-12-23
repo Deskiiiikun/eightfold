@@ -71,7 +71,7 @@ for w in minecraft:diamond_sword eightfold:silk_katana eightfold:volcanic_hammer
 done
 cmd "/item replace entity @s weapon.mainhand with eightfold:dormant_manacle"
 xdotool click 3; sleep 4; cmd "/execute at @e[type=eightfold:spider_partner,limit=1] run tp @s ^ ^1 ^3 facing entity @e[type=eightfold:spider_partner,limit=1]"; shot 12_partner
-cmd "/execute at @e[type=eightfold:haven_npc,limit=1] run tp @s ^ ^ ^2.5 facing entity @e[type=eightfold:haven_npc,limit=1] eyes"
+cmd "/execute at @e[type=eightfold:haven_npc,limit=1] run tp @s ~ ~ ~2.5 facing entity @e[type=eightfold:haven_npc,limit=1] eyes"
 cmd "/item replace entity @s weapon.mainhand with air"
 shot 13_npc; xdotool click 3; sleep 3; shot 14_dialogue; press Escape
 press k 4; shot 16_character; press Escape
@@ -87,6 +87,18 @@ tester 956 292 12; shot 23_spire
 tester 956 406 25; shot 24_halls
 press F5 1; shot 25_halls_back; press F5 1; press F5 1
 tester 956 444 25; shot 26_sanctuary
+# skills and effects with tier 5 weapons
+cmd "/execute in minecraft:overworld run tp @s 200 141 195 0 10"
+tester 956 102 4
+for slot in 1 2 3 4 5 6; do press $slot 1; xdotool click 3; sleep 0.4; shot "30_skill_$slot"; sleep 2; done
+# every Lord fights a real player for a while, to shake out combat errors
+cmd "/gamemode survival"
+for b in forest_fang sky_weaver volcano_crusher storm_runner frost_queen rift_hunter sand_pharaoh eclipse_empress hollow_scorpion; do
+  cmd "/effect give @s minecraft:resistance infinite 4 true"
+  cmd "/tp @s 200 141 195 0 5"; cmd "/summon eightfold:$b 200 141 205"; sleep 12; shot "31_fight_$b"
+  xdotool mousedown 1; sleep 3; xdotool mouseup 1; xdotool click 3; press v 1; press Alt_L 4
+  cmd "/kill @e[type=!player,type=!eightfold:haven_npc,type=!eightfold:spider_partner]"
+done
 stop_client
 for f in world.log; do
   echo "=================== $f PROBLEMS ==================="
