@@ -3,3 +3,4 @@ build/
 .downloads/
 build-log.txt
 __pycache__/
+run/

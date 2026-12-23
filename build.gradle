@@ -3,6 +3,11 @@ version = '2.0.0-alpha.1'
 group = 'eightfold'
 loom {
     splitEnvironmentSourceSets()
+    runs {
+        client {
+            if (project.hasProperty('quickplay')) programArgs '--quickPlaySingleplayer', project.property('quickplay')
+        }
+    }
     mods { eightfold { sourceSet sourceSets.main; sourceSet sourceSets.client } }
 }
 dependencies {
