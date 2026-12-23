@@ -57,47 +57,25 @@ cmd() { press t 1; xdotool type --delay 40 "$1"; sleep 1; press Return 2; }
 click 798 272 5          # "I know what I'm doing"
 for i in $(seq 1 60); do grep -q 'joined the game' world.log && break; sleep 3; done
 sleep 50; shot 01_haven
-press F5 1; press F5 3; shot 02_haven_front; press F5 2
-press e 3; shot 03_creative; click 118 28 3; shot 04_tester; press Escape
-i=5
-for w in minecraft:diamond_sword eightfold:silk_katana eightfold:volcanic_hammer eightfold:frost_halberd eightfold:shadow_daggers eightfold:rift_grimoire; do
-  n=${w#*:}
-  cmd "/item replace entity @s weapon.mainhand with $w"
-  shot "$(printf %02d $i)_${n}_first"; press F5 1; press F5 2; shot "$(printf %02d $i)_${n}_front"; press F5 1
-  # same item on an armour stand seen from the side, to check the grip
-  cmd "/summon armor_stand ~ ~ ~-4 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[90f,0f],Pose:{RightArm:[-15f,0f,0f]},HandItems:[{id:\"$w\",count:1},{}]}"
-  sleep 2; shot "$(printf %02d $i)_${n}_side"; cmd "/kill @e[type=armor_stand,distance=..8]"
+# talk to a townsperson
+cmd "/execute at @e[type=eightfold:haven_npc,limit=1,name=\"Elder Orin\"] run tp @s ~ ~ ~2 180 10"
+shot 13_npc; xdotool click 3; sleep 4; shot 14_dialogue; press Escape
+# skills and effects with fully evolved weapons, on an open platform far from everything
+cmd "/tp @s 600 150 600 0 0"; sleep 8; cmd "/fill 585 140 585 615 140 625 stone"; cmd "/tp @s 600 141 595 0 10"
+i=1
+for w in silk_katana volcanic_hammer frost_halberd storm_staff rift_grimoire sun_chakram fang_scythe venom_spear shadow_daggers grapple_gauntlets; do
+  cmd "/item replace entity @s weapon.mainhand with eightfold:$w[eightfold:tier=5]"
+  cmd "/summon minecraft:husk 600 141 599 {NoAI:1b,Health:500f,attributes:[{id:\"minecraft:generic.max_health\",base:500}]}"
+  xdotool click 3; sleep 0.3; shot "$(printf 30_%02d $i)_$w"; sleep 1; cmd "/kill @e[type=minecraft:husk]"
   i=$((i+1))
 done
-cmd "/item replace entity @s weapon.mainhand with eightfold:dormant_manacle"
-xdotool click 3; sleep 4; cmd "/execute at @e[type=eightfold:spider_partner,limit=1] run tp @s ^ ^1 ^3 facing entity @e[type=eightfold:spider_partner,limit=1]"; shot 12_partner
-cmd "/execute at @e[type=eightfold:haven_npc,limit=1] run tp @s ~ ~ ~2.5 facing entity @e[type=eightfold:haven_npc,limit=1] eyes"
-cmd "/item replace entity @s weapon.mainhand with air"
-shot 13_npc; xdotool click 3; sleep 3; shot 14_dialogue; press Escape
-press k 4; shot 16_character; press Escape
-press g 4; shot 17_codex; press Escape
-cmd "/gamemode survival"; press e 4; shot 18_inventory; press Escape; cmd "/gamemode creative"
-for b in forest_fang frost_queen eclipse_empress spider_partner; do
-  cmd "/kill @e[type=!player,type=!eightfold:haven_npc]"
-  cmd "/tp @s 200 150 200 0 15"; cmd "/fill 190 140 190 210 140 215 stone"; cmd "/tp @s 200 141 195 0 5"
-  cmd "/summon eightfold:$b 200 141 203 {NoAI:1b,Rotation:[180f,0f]}"; sleep 3; shot "20_$b"
-done
-tester() { press e 3; click 118 28 3; click "$1" "$2" "${3:-8}"; }
-tester 956 292 12; shot 23_spire
-tester 956 406 25; shot 24_halls
-press F5 1; shot 25_halls_back; press F5 1; press F5 1
-tester 956 444 25; shot 26_sanctuary
-# skills and effects with tier 5 weapons
-cmd "/execute in minecraft:overworld run tp @s 200 141 195 0 10"
-tester 956 102 4
-for slot in 1 2 3 4 5 6; do press $slot 1; xdotool click 3; sleep 0.4; shot "30_skill_$slot"; sleep 2; done
 # every Lord fights a real player for a while, to shake out combat errors
 cmd "/gamemode survival"
 for b in forest_fang sky_weaver volcano_crusher storm_runner frost_queen rift_hunter sand_pharaoh eclipse_empress hollow_scorpion; do
-  cmd "/effect give @s minecraft:resistance infinite 4 true"
-  cmd "/tp @s 200 141 195 0 5"; cmd "/summon eightfold:$b 200 141 205"; sleep 12; shot "31_fight_$b"
-  xdotool mousedown 1; sleep 3; xdotool mouseup 1; xdotool click 3; press v 1; press Alt_L 4
-  cmd "/kill @e[type=!player,type=!eightfold:haven_npc,type=!eightfold:spider_partner]"
+  cmd "/effect give @s minecraft:resistance infinite 4 true"; cmd "/effect give @s minecraft:regeneration infinite 3 true"
+  cmd "/tp @s 600 141 595 0 5"; cmd "/summon eightfold:$b 600 141 607"; sleep 10; shot "31_fight_$b"
+  xdotool mousedown 1; sleep 3; xdotool mouseup 1; xdotool click 3; press v 1; press Alt_L 3
+  shot "32_later_$b"; cmd "/kill @e[type=!player,type=!eightfold:haven_npc]"
 done
 stop_client
 for f in world.log; do
