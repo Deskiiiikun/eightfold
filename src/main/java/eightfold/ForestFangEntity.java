@@ -34,6 +34,7 @@ public class ForestFangEntity extends LordEntity {
     @Override
     protected void attackTick(ServerWorld world, boolean phase2) {
         LivingEntity target = getTarget();
+        if (phase2 && target != null) sporePods(world);
 
         if (telegraph > 0) {
             telegraph--;
@@ -50,6 +51,36 @@ public class ForestFangEntity extends LordEntity {
             gapAngle = random.nextDouble() * Math.PI * 2;
             world.playSound(null, ringX, ringY, ringZ, SoundEvents.ENTITY_EVOKER_PREPARE_ATTACK, SoundCategory.HOSTILE, 1.5f, 1f);
         }
+    }
+
+    private final java.util.List<java.util.UUID> pods = new java.util.ArrayList<>();
+    private int podTimer = 40;
+
+    /** Spore pods: knock one into the Fang to stagger it. */
+    private void sporePods(ServerWorld world) {
+        for (var it = pods.iterator(); it.hasNext(); ) {
+            var pod = world.getEntity(it.next());
+            if (pod == null || !pod.isAlive()) {
+                it.remove();
+            } else if (getBoundingBox().expand(0.6).intersects(pod.getBoundingBox())) {
+                world.spawnParticles(ParticleTypes.EXPLOSION, pod.getX(), pod.getY() + 0.5, pod.getZ(), 4, 0.6, 0.4, 0.6, 0);
+                pod.discard();
+                it.remove();
+                addStagger(60);
+            }
+        }
+        if (--podTimer > 0 || pods.size() >= 3) return;
+        podTimer = 140;
+        var pod = net.minecraft.entity.EntityType.SLIME.create(world);
+        if (pod == null) return;
+        double a = random.nextDouble() * Math.PI * 2;
+        pod.setSize(2, true);
+        pod.refreshPositionAndAngles(getX() + Math.cos(a) * 6, getY() + 0.5, getZ() + Math.sin(a) * 6, 0, 0);
+        var speed = pod.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_MOVEMENT_SPEED);
+        if (speed != null) speed.setBaseValue(0);
+        pod.setCustomName(net.minecraft.text.Text.translatable("entity.eightfold.spore_pod"));
+        world.spawnEntity(pod);
+        pods.add(pod.getUuid());
     }
 
     private boolean inGap(double angle) {

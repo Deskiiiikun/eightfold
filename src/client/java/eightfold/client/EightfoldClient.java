@@ -26,6 +26,15 @@ public class EightfoldClient implements ClientModInitializer {
         KeyBinding codex = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.eightfold.codex", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.eightfold"));
         Hud.init();
+        DamageRenderer.init();
+        InventoryPanel.init();
+        TitleHook.init();
+        Controls.init();
+        MusicDirector.init();
+        ClientPlayNetworking.registerGlobalReceiver(eightfold.DialoguePayload.ID, (payload, context) -> {
+            if (!payload.options().isEmpty()) context.client().setScreen(new DialogueScreen(payload));
+            else if (context.client().currentScreen instanceof DialogueScreen) context.client().setScreen(null);
+        });
         KeyBinding character = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.eightfold.character", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_K, "category.eightfold"));
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
@@ -55,27 +64,29 @@ public class EightfoldClient implements ClientModInitializer {
 
         EntityRendererRegistry.register(ModEntities.SPIDER_PARTNER,
                 ctx -> new EightfoldSpiderRenderer<>(ctx, "spider_partner", 0.5f));
+        EntityRendererRegistry.register(ModEntities.HAVEN_NPC, HavenNpcRenderer::new);
         EntityRendererRegistry.register(ModEntities.FOREST_FANG,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "forest_fang", 2.0f));
-
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "forest_fang", 2.0f, true));
         EntityRendererRegistry.register(ModEntities.SKY_WEAVER,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "sky_weaver", 2.0f));
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "sky_weaver", 2.0f, true));
         EntityRendererRegistry.register(ModEntities.VOLCANO_CRUSHER,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "volcano_crusher", 2.3f));
-
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "volcano_crusher", 2.3f, true));
         EntityRendererRegistry.register(ModEntities.STORM_RUNNER,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "storm_runner", 1.9f));
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "storm_runner", 1.9f, true));
         EntityRendererRegistry.register(ModEntities.FROST_QUEEN,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "frost_queen", 2.4f));
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "frost_queen", 2.4f, true));
         EntityRendererRegistry.register(ModEntities.RIFT_HUNTER,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "rift_hunter", 2.1f));
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "rift_hunter", 2.1f, true));
         EntityRendererRegistry.register(ModEntities.SAND_PHARAOH,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "sand_pharaoh", 2.5f));
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "sand_pharaoh", 2.5f, true));
         EntityRendererRegistry.register(ModEntities.ECLIPSE_EMPRESS,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "eclipse_empress", 3.0f));
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "eclipse_empress", 3.0f, true));
         EntityRendererRegistry.register(ModEntities.HOLLOW_SCORPION,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "hollow_scorpion", 2.2f));
-        
+                ctx -> new EightfoldSpiderRenderer<>(ctx, "hollow_scorpion", 2.2f, true));
+        for (var block : java.util.List.of(eightfold.ModBlocks.SILK_SEAL, eightfold.ModBlocks.BROOD_NEST)) {
+            net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(block, net.minecraft.client.render.RenderLayer.getTranslucent());
+        }
+
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
             if (screen instanceof net.minecraft.client.gui.screen.ingame.CreativeInventoryScreen) {
                 net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(screen).add(

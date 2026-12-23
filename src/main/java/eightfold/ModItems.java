@@ -21,6 +21,23 @@ public final class ModItems {
             Eightfold.id("charges"), ComponentType.<Integer>builder()
                     .codec(Codecs.NONNEGATIVE_INT).packetCodec(PacketCodecs.VAR_INT).build());
 
+    public static final ComponentType<Integer> RARITY = number("rarity");
+    public static final ComponentType<Integer> LEVEL = number("level");
+    public static final ComponentType<Integer> CORRUPT = number("corrupt");
+    public static final ComponentType<Integer> ASPECT = number("aspect");
+    public static final ComponentType<String> STATS = text("stats");
+    public static final ComponentType<String> SOCKETS = text("sockets");
+
+    private static ComponentType<Integer> number(String name) {
+        return Registry.register(Registries.DATA_COMPONENT_TYPE, Eightfold.id(name), ComponentType.<Integer>builder()
+                .codec(Codecs.NONNEGATIVE_INT).packetCodec(PacketCodecs.VAR_INT).build());
+    }
+
+    private static ComponentType<String> text(String name) {
+        return Registry.register(Registries.DATA_COMPONENT_TYPE, Eightfold.id(name), ComponentType.<String>builder()
+                .codec(com.mojang.serialization.Codec.STRING).packetCodec(PacketCodecs.STRING).build());
+    }
+
     public static final Item SILK_KATANA = add("silk_katana", new SoulWeaponItem(SoulWeaponItem.Kind.KATANA, new Item.Settings()));
     public static final Item VOLCANIC_HAMMER = add("volcanic_hammer", new SoulWeaponItem(SoulWeaponItem.Kind.HAMMER, new Item.Settings()));
     public static final Item SILK_ECHO = add("silk_echo", new Item(new Item.Settings()));
@@ -64,6 +81,13 @@ public final class ModItems {
     /** The second dagger: only ever lives in the offhand, see HandEffects. */
     public static final Item OFFHAND_DAGGER = add("offhand_dagger", new Item(new Item.Settings().maxCount(1)));
 
+    public static final Item ARTIFACT_DUST = add("artifact_dust", new Item(new Item.Settings()));
+    public static final Item CHAOS_COCOON = add("chaos_cocoon", new Item(new Item.Settings()));
+    public static final java.util.List<Item> GEMS = java.util.Arrays.stream(Gems.NAMES)
+            .map(n -> add(n + "_gem", new Item(new Item.Settings().maxCount(16)))).toList();
+    public static final java.util.List<Item> TROPHIES = java.util.Arrays.stream(Lords.NAMES)
+            .map(n -> add(n + "_trophy", new Item(new Item.Settings().maxCount(1)))).toList();
+
     public static final java.util.List<Item> ARTIFACTS = createArtifacts();
 
     public static final java.util.List<Item> KEYS = java.util.List.of(
@@ -91,6 +115,7 @@ public final class ModItems {
     }
 
     public static void init() {
+        ArmorSets.init();
         Registry.register(Registries.ITEM_GROUP, Eightfold.id("main"), FabricItemGroup.builder()
                 .displayName(Text.translatable("itemGroup.eightfold"))
                 .icon(() -> new ItemStack(SILK_KATANA))
@@ -122,6 +147,12 @@ public final class ModItems {
                     entries.add(HEART_SHARD);
                     entries.add(HEART_CRYSTAL);
                     ARTIFACTS.forEach(entries::add);
+                    entries.add(ARTIFACT_DUST);
+                    entries.add(CHAOS_COCOON);
+                    GEMS.forEach(entries::add);
+                    TROPHIES.forEach(entries::add);
+                    ArmorSets.ITEMS.forEach(entries::add);
+                    ModBlocks.ALL.forEach(entries::add);
                 })
                 .build());
     }

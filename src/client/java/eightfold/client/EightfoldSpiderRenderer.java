@@ -1,6 +1,7 @@
 package eightfold.client;
 
 import eightfold.Eightfold;
+import eightfold.SpiderPartnerEntity;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.MobEntityRenderer;
@@ -28,6 +29,11 @@ public class EightfoldSpiderRenderer<T extends MobEntity> extends MobEntityRende
         });
     }
 
+    public EightfoldSpiderRenderer(EntityRendererFactory.Context ctx, String name, float size, boolean regalia) {
+        this(ctx, name, size);
+        if (regalia) addFeature(new RegaliaFeature<>(this, name));
+    }
+
     @Override
     public Identifier getTexture(T entity) {
         return texture;
@@ -35,6 +41,7 @@ public class EightfoldSpiderRenderer<T extends MobEntity> extends MobEntityRende
 
     @Override
     protected void scale(T entity, MatrixStack matrices, float amount) {
-        matrices.scale(size, size, size);
+        float s = entity instanceof SpiderPartnerEntity partner ? size * partner.stageScale() : size;
+        matrices.scale(s, s, s);
     }
 }

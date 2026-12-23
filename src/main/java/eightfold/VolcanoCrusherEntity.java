@@ -33,6 +33,7 @@ public class VolcanoCrusherEntity extends LordEntity {
     @Override
     protected void attackTick(ServerWorld world, boolean phase2) {
         LivingEntity target = getTarget();
+        if (phase2 && target != null) scorch(world);
         if (charging > 0) {
             charging--;
             setVelocity(direction.x, getVelocity().y, direction.z);
@@ -64,6 +65,26 @@ public class VolcanoCrusherEntity extends LordEntity {
             timer = phase2 ? 80 : 130;
             charging = 22;
             world.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_RAVAGER_ROAR, SoundCategory.HOSTILE, 2f, 0.7f);
+        }
+    }
+
+    private double scorchRadius = 20;
+    private Vec3d scorchCentre;
+
+    /** A burning ring that closes in; step outside it and you burn. It resets once it gets small. */
+    private void scorch(ServerWorld world) {
+        if (scorchCentre == null) scorchCentre = getPos();
+        scorchRadius -= 0.02;
+        if (scorchRadius < 9) scorchRadius = 20;
+        if (age % 5 == 0) circle(world, scorchCentre, scorchRadius, ParticleTypes.FLAME);
+        if (age % 20 == 0) {
+            for (ServerPlayerEntity player : world.getPlayers()) {
+                double d = flatDistance(player.getPos(), scorchCentre);
+                if (d > scorchRadius && d < 40) {
+                    player.setOnFireFor(2);
+                    hurt(player, 3);
+                }
+            }
         }
     }
 

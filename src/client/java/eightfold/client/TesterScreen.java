@@ -1,5 +1,6 @@
 package eightfold.client;
 
+import eightfold.ArmorSets;
 import eightfold.ArtifactItem;
 import eightfold.Tester;
 import eightfold.TesterPayload;
@@ -9,10 +10,11 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
 
-/** Everything a tester needs, in three columns of ordinary Minecraft buttons. */
+/** Everything a tester needs, in four columns of ordinary Minecraft buttons. */
 public class TesterScreen extends Screen {
     private static final String[] BOSSES = {"forest_fang", "sky_weaver", "volcano_crusher", "storm_runner",
             "frost_queen", "rift_hunter", "sand_pharaoh", "eclipse_empress", "hollow_scorpion"};
+    private static final int BW = 102, STEP = 106;
 
     public TesterScreen() {
         super(Text.translatable("screen.eightfold.tester"));
@@ -22,7 +24,11 @@ public class TesterScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(label, button -> {
             ClientPlayNetworking.send(new TesterPayload(action, arg));
             if (close) close();
-        }).dimensions(width / 2 - 196 + column * 132, 34 + row * 20, 128, 18).build());
+        }).dimensions(width / 2 - STEP * 2 + 2 + column * STEP, 24 + row * 19, BW, 18).build());
+    }
+
+    private static Text t(String key, Object... args) {
+        return Text.translatable("tester.eightfold." + key, args);
     }
 
     @Override
@@ -33,19 +39,29 @@ public class TesterScreen extends Screen {
         for (int i = 0; i < ArtifactItem.SETS.length; i++) {
             add(1, i, Text.translatable("set.eightfold." + ArtifactItem.SETS[i]), Tester.ARTIFACT_SET, i, false);
         }
-        add(2, 0, Text.translatable("tester.eightfold.weapons", 1), Tester.WEAPONS, 1, false);
-        add(2, 1, Text.translatable("tester.eightfold.weapons", 3), Tester.WEAPONS, 3, false);
-        add(2, 2, Text.translatable("tester.eightfold.weapons", 5), Tester.WEAPONS, 5, false);
-        add(2, 3, Text.translatable("tester.eightfold.items"), Tester.ITEMS, 0, false);
-        add(2, 4, Text.translatable("tester.eightfold.level"), Tester.MAX_LEVEL, 0, false);
-        add(2, 5, Text.translatable("tester.eightfold.clear"), Tester.CLEAR, 0, false);
-        add(2, 6, Text.translatable("tester.eightfold.home"), Tester.HOME, 0, true);
+        for (int i = 0; i < ArmorSets.SETS.length; i++) {
+            add(2, i, Text.translatable("armorset.eightfold." + ArmorSets.SETS[i]), Tester.ARMOR, i, false);
+        }
+        int row = 0;
+        add(3, row++, t("weapons", 1), Tester.WEAPONS, 1, false);
+        add(3, row++, t("weapons", 5), Tester.WEAPONS, 5, false);
+        add(3, row++, t("items"), Tester.ITEMS, 0, false);
+        add(3, row++, t("materials"), Tester.MATERIALS, 0, false);
+        add(3, row++, t("level"), Tester.MAX_LEVEL, 0, false);
+        add(3, row++, t("evolve"), Tester.EVOLVE, 0, false);
+        add(3, row++, t("spire"), Tester.SITE, 0, true);
+        add(3, row++, t("shrine"), Tester.SITE, 1, true);
+        add(3, row++, t("territory"), Tester.SITE, 3, true);
+        add(3, row++, t("halls"), Tester.HALLS, 0, true);
+        add(3, row++, t("sanctuary"), Tester.SANCTUARY, 0, true);
+        add(3, row++, t("home"), Tester.HOME, 0, true);
+        add(3, row, t("clear"), Tester.CLEAR, 0, false);
     }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 14, 0xFFD4AF37);
+        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 9, 0xFFD4AF37);
     }
 
     @Override

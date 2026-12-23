@@ -1,0 +1,270 @@
+block.eightfold.seal_pedestal|Seal Pedestal|منصة الختم
+block.eightfold.trial_core|Trial Core|نواة التحدي
+block.eightfold.silk_seal|Silk Barrier|حاجز الحرير
+block.eightfold.brood_nest|Brood Nest|عش العناكب
+block.eightfold.wayshrine|Wayshrine|ضريح الطريق
+block.eightfold.trophy_pedestal|Trophy Pedestal|منصة الجوائز
+block.eightfold.halls_altar|Halls Altar|مذبح القاعات
+item.eightfold.artifact_dust|Artifact Dust|غبار الآثار
+item.eightfold.chaos_cocoon|Chaos Cocoon|شرنقة الفوضى
+item.eightfold.multistrike_gem|Multistrike Gem|حجر الضربة المتعددة
+item.eightfold.chain_arc_gem|Chain Arc Gem|حجر البرق المتسلسل
+item.eightfold.nova_ring_gem|Nova Ring Gem|حجر حلقة الانفجار
+item.eightfold.vampire_leech_gem|Vampire Leech Gem|حجر امتصاص الدم
+item.eightfold.swift_cast_gem|Swift Cast Gem|حجر السرعة
+item.eightfold.giant_reach_gem|Giant Reach Gem|حجر المدى العملاق
+item.eightfold.sync_surge_gem|Sync Surge Gem|حجر دفقة التزامن
+item.eightfold.fire_infusion_gem|Fire Infusion Gem|حجر تشريب النار
+item.eightfold.frost_infusion_gem|Frost Infusion Gem|حجر تشريب الجليد
+item.eightfold.storm_infusion_gem|Storm Infusion Gem|حجر تشريب البرق
+item.eightfold.venom_infusion_gem|Venom Infusion Gem|حجر تشريب السم
+entity.eightfold.forest_fang|Forest Fang|ناب الغابة
+item.eightfold.forest_fang_trophy|Forest Fang Trophy|جائزة ناب الغابة
+entity.eightfold.sky_weaver|Sky-Tower Weaver|ناسجة البرج
+item.eightfold.sky_weaver_trophy|Sky-Tower Weaver Trophy|جائزة ناسجة البرج
+entity.eightfold.volcano_crusher|Volcano Crusher|ساحق البركان
+item.eightfold.volcano_crusher_trophy|Volcano Crusher Trophy|جائزة ساحق البركان
+entity.eightfold.storm_runner|Storm Runner|عدّاء العاصفة
+item.eightfold.storm_runner_trophy|Storm Runner Trophy|جائزة عدّاء العاصفة
+entity.eightfold.frost_queen|Frost Queen|ملكة الصقيع
+item.eightfold.frost_queen_trophy|Frost Queen Trophy|جائزة ملكة الصقيع
+entity.eightfold.rift_hunter|Rift Hunter|صياد الصدع
+item.eightfold.rift_hunter_trophy|Rift Hunter Trophy|جائزة صياد الصدع
+entity.eightfold.sand_pharaoh|Sand Pharaoh|فرعون الرمال
+item.eightfold.sand_pharaoh_trophy|Sand Pharaoh Trophy|جائزة فرعون الرمال
+entity.eightfold.eclipse_empress|Eclipse Empress|إمبراطورة الكسوف
+item.eightfold.eclipse_empress_trophy|Eclipse Empress Trophy|جائزة إمبراطورة الكسوف
+entity.eightfold.hollow_scorpion|Hollow Scorpion|العقرب الأجوف
+item.eightfold.hollow_scorpion_trophy|Hollow Scorpion Trophy|جائزة العقرب الأجوف
+trophy.eightfold.0|Haven blessing: Speed|بركة الملاذ: السرعة
+trophy.eightfold.1|Haven blessing: Jump Boost|بركة الملاذ: القفز
+trophy.eightfold.2|Haven blessing: Fire Resistance|بركة الملاذ: مقاومة النار
+trophy.eightfold.3|Haven blessing: Haste|بركة الملاذ: العجلة
+trophy.eightfold.4|Haven blessing: Water Breathing|بركة الملاذ: التنفس تحت الماء
+trophy.eightfold.5|Haven blessing: Night Vision|بركة الملاذ: الرؤية الليلية
+trophy.eightfold.6|Haven blessing: Strength|بركة الملاذ: القوة
+trophy.eightfold.7|Haven blessing: Resistance|بركة الملاذ: المقاومة
+trophy.eightfold.8|Haven blessing: Luck|بركة الملاذ: الحظ
+entity.eightfold.haven_npc|Keeper|حارس الملاذ
+entity.eightfold.stalker|Silk Stalker|متربص الحرير
+entity.eightfold.tower_warden|Tower Warden|حارس البرج
+entity.eightfold.halls_keeper|Keeper of the Halls|سيد القاعات
+entity.eightfold.apex|Apex %s|%s الأسطوري
+entity.eightfold.scarab|Scarab|جعران
+entity.eightfold.spore_pod|Spore Pod|كيس الأبواغ
+armorset.eightfold.silkweave|Silkweave|نسيج الحرير
+armorset.eightfold.silkweave.two|2: +10% XP|قطعتان: +10% خبرة
+armorset.eightfold.silkweave.four|4: -20% dodge cooldown|4 قطع: انتظار التفادي أقل 20%
+item.eightfold.silkweave_helmet|Silkweave Helmet|خوذة نسيج الحرير
+item.eightfold.silkweave_chestplate|Silkweave Chestplate|درع صدر نسيج الحرير
+item.eightfold.silkweave_leggings|Silkweave Leggings|سروال درع نسيج الحرير
+item.eightfold.silkweave_boots|Silkweave Boots|حذاء نسيج الحرير
+armorset.eightfold.mossfang|Mossfang|ناب الطحلب
+armorset.eightfold.mossfang.two|2: Immune to poison|قطعتان: مناعة من السم
+armorset.eightfold.mossfang.four|4: Hits poison|4 قطع: ضرباتك تسمم
+item.eightfold.mossfang_helmet|Mossfang Helmet|خوذة ناب الطحلب
+item.eightfold.mossfang_chestplate|Mossfang Chestplate|درع صدر ناب الطحلب
+item.eightfold.mossfang_leggings|Mossfang Leggings|سروال درع ناب الطحلب
+item.eightfold.mossfang_boots|Mossfang Boots|حذاء ناب الطحلب
+armorset.eightfold.skystrider|Sky Strider|خطوة السماء
+armorset.eightfold.skystrider.two|2: +30% airborne damage|قطعتان: +30% ضرر في الهواء
+armorset.eightfold.skystrider.four|4: Double jump|4 قطع: قفزة مزدوجة
+item.eightfold.skystrider_helmet|Sky Strider Helmet|خوذة خطوة السماء
+item.eightfold.skystrider_chestplate|Sky Strider Chestplate|درع صدر خطوة السماء
+item.eightfold.skystrider_leggings|Sky Strider Leggings|سروال درع خطوة السماء
+item.eightfold.skystrider_boots|Sky Strider Boots|حذاء خطوة السماء
+armorset.eightfold.magmaplate|Magma Plate|درع الحمم
+armorset.eightfold.magmaplate.two|2: Fire immunity|قطعتان: مناعة من النار
+armorset.eightfold.magmaplate.four|4: Dodging leaves a fire ring|4 قطع: التفادي يترك حلقة نار
+item.eightfold.magmaplate_helmet|Magma Plate Helmet|خوذة درع الحمم
+item.eightfold.magmaplate_chestplate|Magma Plate Chestplate|درع صدر درع الحمم
+item.eightfold.magmaplate_leggings|Magma Plate Leggings|سروال درع درع الحمم
+item.eightfold.magmaplate_boots|Magma Plate Boots|حذاء درع الحمم
+armorset.eightfold.stormstride|Storm Stride|خطى العاصفة
+armorset.eightfold.stormstride.two|2: +12% speed|قطعتان: +12% سرعة
+armorset.eightfold.stormstride.four|4: Lightning strikes your target|4 قطع: البرق يضرب هدفك
+item.eightfold.stormstride_helmet|Storm Stride Helmet|خوذة خطى العاصفة
+item.eightfold.stormstride_chestplate|Storm Stride Chestplate|درع صدر خطى العاصفة
+item.eightfold.stormstride_leggings|Storm Stride Leggings|سروال درع خطى العاصفة
+item.eightfold.stormstride_boots|Storm Stride Boots|حذاء خطى العاصفة
+armorset.eightfold.frostmonarch|Frost Monarch|ملك الصقيع
+armorset.eightfold.frostmonarch.two|2: +2 hearts|قطعتان: +2 قلوب
+armorset.eightfold.frostmonarch.four|4: Absorption shield every 15s|4 قطع: درع امتصاص كل 15 ثانية
+item.eightfold.frostmonarch_helmet|Frost Monarch Helmet|خوذة ملك الصقيع
+item.eightfold.frostmonarch_chestplate|Frost Monarch Chestplate|درع صدر ملك الصقيع
+item.eightfold.frostmonarch_leggings|Frost Monarch Leggings|سروال درع ملك الصقيع
+item.eightfold.frostmonarch_boots|Frost Monarch Boots|حذاء ملك الصقيع
+armorset.eightfold.riftphantom|Rift Phantom|شبح الصدع
+armorset.eightfold.riftphantom.two|2: +10% crit chance|قطعتان: +10% ضربة حرجة
+armorset.eightfold.riftphantom.four|4: Dodging leaves an exploding decoy|4 قطع: التفادي يترك طُعمًا متفجرًا
+item.eightfold.riftphantom_helmet|Rift Phantom Helmet|خوذة شبح الصدع
+item.eightfold.riftphantom_chestplate|Rift Phantom Chestplate|درع صدر شبح الصدع
+item.eightfold.riftphantom_leggings|Rift Phantom Leggings|سروال درع شبح الصدع
+item.eightfold.riftphantom_boots|Rift Phantom Boots|حذاء شبح الصدع
+armorset.eightfold.sunforged|Sunforged|صنع الشمس
+armorset.eightfold.sunforged.two|2: +20% reaction damage|قطعتان: +20% ضرر التفاعلات
+armorset.eightfold.sunforged.four|4: Healing and strength in Overdrive|4 قطع: شفاء وقوة أثناء الانطلاق
+item.eightfold.sunforged_helmet|Sunforged Helmet|خوذة صنع الشمس
+item.eightfold.sunforged_chestplate|Sunforged Chestplate|درع صدر صنع الشمس
+item.eightfold.sunforged_leggings|Sunforged Leggings|سروال درع صنع الشمس
+item.eightfold.sunforged_boots|Sunforged Boots|حذاء صنع الشمس
+armorset.eightfold.eclipse|Eclipse Regalia|حلة الكسوف
+armorset.eightfold.eclipse.two|2: +15% elemental damage|قطعتان: +15% ضرر عنصري
+armorset.eightfold.eclipse.four|4: +50% Sync gain|4 قطع: +50% شحن التزامن
+item.eightfold.eclipse_helmet|Eclipse Regalia Helmet|خوذة حلة الكسوف
+item.eightfold.eclipse_chestplate|Eclipse Regalia Chestplate|درع صدر حلة الكسوف
+item.eightfold.eclipse_leggings|Eclipse Regalia Leggings|سروال درع حلة الكسوف
+item.eightfold.eclipse_boots|Eclipse Regalia Boots|حذاء حلة الكسوف
+armorset.eightfold.hollow|Hollow|الأجوف
+armorset.eightfold.hollow.two|2: +20% crit damage|قطعتان: +20% قوة الضربة الحرجة
+armorset.eightfold.hollow.four|4: Hits drain life|4 قطع: ضرباتك تمتص الحياة
+item.eightfold.hollow_helmet|Hollow Helmet|خوذة الأجوف
+item.eightfold.hollow_chestplate|Hollow Chestplate|درع صدر الأجوف
+item.eightfold.hollow_leggings|Hollow Leggings|سروال درع الأجوف
+item.eightfold.hollow_boots|Hollow Boots|حذاء الأجوف
+aspect.eightfold.katana1|Crescent (+15% damage, +25% range)|الهلال (+15% ضرر و+25% مدى)
+aspect.eightfold.katana2|Swift Draw (-20% skill cooldown)|السحبة السريعة (انتظار المهارة أقل 20%)
+aspect.eightfold.hammer1|Earthshaker (+15% damage, +25% range)|مزلزل الأرض (+15% ضرر و+25% مدى)
+aspect.eightfold.hammer2|Forge Rhythm (-20% skill cooldown)|إيقاع المطرقة (انتظار المهارة أقل 20%)
+aspect.eightfold.scythe1|Wide Harvest (+15% damage, +25% range)|الحصاد الواسع (+15% ضرر و+25% مدى)
+aspect.eightfold.scythe2|Quick Reap (-20% skill cooldown)|الحصد السريع (انتظار المهارة أقل 20%)
+aspect.eightfold.spear1|Long Fang (+15% damage, +25% range)|الناب الطويل (+15% ضرر و+25% مدى)
+aspect.eightfold.spear2|Viper Tempo (-20% skill cooldown)|إيقاع الأفعى (انتظار المهارة أقل 20%)
+aspect.eightfold.halberd1|Glacier Arc (+15% damage, +25% range)|قوس الجليد (+15% ضرر و+25% مدى)
+aspect.eightfold.halberd2|Cold Snap (-20% skill cooldown)|اللسعة الباردة (انتظار المهارة أقل 20%)
+aspect.eightfold.daggers1|Shadow Step (+15% damage, +25% range)|خطوة الظل (+15% ضرر و+25% مدى)
+aspect.eightfold.daggers2|Flurry (-20% skill cooldown)|العاصفة (انتظار المهارة أقل 20%)
+aspect.eightfold.staff1|Far Sky (+15% damage, +25% range)|السماء البعيدة (+15% ضرر و+25% مدى)
+aspect.eightfold.staff2|Overcharge (-20% skill cooldown)|الشحن الزائد (انتظار المهارة أقل 20%)
+aspect.eightfold.chakram1|Solar Orbit (+15% damage, +25% range)|المدار الشمسي (+15% ضرر و+25% مدى)
+aspect.eightfold.chakram2|Spinning Sun (-20% skill cooldown)|الشمس الدوارة (انتظار المهارة أقل 20%)
+aspect.eightfold.gauntlets1|Thunder Grip (+15% damage, +25% range)|قبضة الرعد (+15% ضرر و+25% مدى)
+aspect.eightfold.gauntlets2|Chain Climber (-20% skill cooldown)|المتسلق (انتظار المهارة أقل 20%)
+aspect.eightfold.grimoire1|Deep Void (+15% damage, +25% range)|الفراغ العميق (+15% ضرر و+25% مدى)
+aspect.eightfold.grimoire2|Quick Script (-20% skill cooldown)|التعويذة السريعة (انتظار المهارة أقل 20%)
+rarity.eightfold.common|Common|عادي
+rarity.eightfold.uncommon|Uncommon|غير شائع
+rarity.eightfold.rare|Rare|نادر
+rarity.eightfold.epic|Epic|ملحمي
+rarity.eightfold.mythic|Mythic|أسطوري
+stat.eightfold.crit|crit chance|فرصة حرجة
+stat.eightfold.crit_dmg|crit damage|ضرر حرج
+stat.eightfold.heal|healing|الشفاء
+stat.eightfold.element|elemental damage|ضرر عنصري
+stat.eightfold.attack|attack|الهجوم
+stat.eightfold.health|health|الصحة
+stat.eightfold.toughness|toughness|الصلابة
+stat.eightfold.dodge|dodge recharge|شحن التفادي
+stat.eightfold.partner|partner damage|ضرر العنكبوت
+stat.eightfold.sync|sync gain|شحن التزامن
+stat.eightfold.mastery|elemental mastery|إتقان العناصر
+stat.eightfold.atk_speed|attack speed|سرعة الهجوم
+stat.eightfold.speed|movement speed|سرعة الحركة
+stat.eightfold.reduction|damage reduction|تقليل الضرر
+stat.eightfold.xp|XP|الخبرة
+stat.eightfold.cooldown|cooldown reduction|تقليل الانتظار
+corrupt.eightfold.1|Blood Price: -40% cooldown, skills cost health|ثمن الدم: انتظار أقل 40% والمهارة تاخد من صحتك
+corrupt.eightfold.2|Glass Weaver: +45% crit damage|الناسج الزجاجي: +45% ضرر حرج
+corrupt.eightfold.3|Pure Catalyst: +60% reactions, cannot crit|المحفز النقي: +60% تفاعلات بدون ضربات حرجة
+boon.eightfold.twin_echo|Twin Echo: skills strike twice|الصدى المزدوج: المهارة تضرب مرتين
+boon.eightfold.sky_executioner|Sky Executioner: +50% airborne damage|جلاد السماء: +50% ضرر في الهواء
+boon.eightfold.explosive_sip|Explosive Sip: flasks explode|الرشفة المتفجرة: القارورة تنفجر
+boon.eightfold.rift_magnet|Rift Magnet: dodging pulls enemies|مغناطيس الصدع: التفادي يسحب الأعداء
+boon.eightfold.iron_web|Iron Web: -20% damage taken|الشبكة الحديدية: ضرر أقل 20%
+boon.eightfold.blood_silk|Blood Silk: hits heal you|حرير الدم: ضرباتك تشفيك
+boon.eightfold.swift_thread|Swift Thread: faster dodge|الخيط السريع: تفادي أسرع
+boon.eightfold.overcharge|Overcharge: double Sync|الشحن الزائد: تزامن مضاعف
+boon.eightfold.choose|Choose one Thread Boon for this run|اختر بركة واحدة لهذه الجولة
+boon.eightfold.leave|Leave the Halls|اخرج من القاعات
+keystone.eightfold.vanguard|Solo Wolf|الذئب الوحيد
+keystone.eightfold.vanguard.text|+35% stats while your partner is dismissed|+35% قوة والعنكبوت مش معاك
+keystone.eightfold.arcanist|Elemental Chaos|فوضى العناصر
+keystone.eightfold.arcanist.text|Cannot crit; +85% reaction damage|من غير ضربات حرجة و+85% تفاعلات
+keystone.eightfold.acrobat|Wind Walker|ماشي الريح
+keystone.eightfold.acrobat.text|No fall damage|من غير ضرر سقوط
+keystone.eightfold.symbiosis|True Symbiosis|التكافل الحقيقي
+keystone.eightfold.symbiosis.text|You deal 75%; your partner strikes twice as often|ضررك 75% والعنكبوت يضرب ضعف العدد
+keystone.eightfold.bastion|Flask Alchemist|كيميائي القارورة
+keystone.eightfold.bastion.text|5 flask charges, refill every 3 kills|5 شحنات وتتملي كل 3 قتلى
+screen.eightfold.keystone_hint|Rank %s unlocks a keystone (max two)|المستوى %s يفتح حجر القمة (بحد أقصى اتنين)
+screen.eightfold.respec|Reset|تصفير
+screen.eightfold.level|Level %s  ·  Points %s|المستوى %s  ·  النقاط %s
+panel.eightfold.skills|Skills|المهارات
+panel.eightfold.codex|Codex|الموسوعة
+panel.eightfold.partner|Partner|العنكبوت
+panel.eightfold.artifacts|Artifacts|الآثار
+partner.eightfold.stage1|Hatchling|الفرخ
+partner.eightfold.stage2|Stalker|المتربص
+partner.eightfold.stage3|War-Mount|مطية الحرب
+partner.eightfold.stage4|Sovereign|السيّد
+partner.eightfold.info|Lords defeated: %s. Stance: %s|الزعماء المهزومين: %s. الوضع: %s
+stance.eightfold.primer|Elemental Primer|ممهد العناصر
+stance.eightfold.sniper|Venom Sniper|قناص السم
+stance.eightfold.weaver|Silk Weaver|ناسج الحرير
+stance.eightfold.aegis|Aegis Guardian|الحارس
+stance.eightfold.leech|Shadow Leech|علقة الظل
+stance.eightfold.decoy|Holo Decoy|الطُعم
+message.eightfold.territory|You enter the land of the %s|دخلت أرض %s
+message.eightfold.evolved|Your spider evolved: %s|العنكبوت اتطور: %s
+message.eightfold.needs_key|You need: %s|محتاج: %s
+message.eightfold.wave|The floor awakens!|الدور صحي!
+message.eightfold.floor_clear|Cleared|خلصت
+message.eightfold.cursed|Cursed chest! 15 seconds|صندوق ملعون! 15 ثانية
+message.eightfold.warden|The Tower Warden descends|حارس البرج نزل
+message.eightfold.collapse|The spire is collapsing! Get out!|البرج بيقع! اهرب!
+message.eightfold.ambush|Ambush!|كمين!
+message.eightfold.shrine|Wayshrine unlocked (use again to travel, sneak for the Haven)|الضريح اتفتح (استخدمه تاني للسفر، ووانت متخفي ترجع الملاذ)
+message.eightfold.silk_moon|The Silk Moon rises...|قمر الحرير طلع...
+message.eightfold.halls|The Shifting Halls|القاعات المتحولة
+message.eightfold.ninth|The Ninth awakens above the End|التاسع صحي فوق النهاية
+message.eightfold.no_burst|The Duo Burst needs Overdrive and your spider|الضربة المزدوجة محتاجة الانطلاق والعنكبوت
+title.eightfold.welcome|Weaver's Haven|ملاذ الناسجين
+title.eightfold.welcome.sub|Speak with Elder Orin|كلّم الحكيم أورين
+title.eightfold.tagline|Eight Lords. One thread.|ثمانية أسياد. خيط واحد.
+title.eightfold.rank|Spider Rider|فارس العنكبوت
+npc.eightfold.orin|Elder Orin|الحكيم أورين
+npc.eightfold.orin.line|The Lords stir, Rider. Where will you go?|الأسياد بيتحركوا يا فارس. رايح فين؟
+npc.eightfold.kael|Kael the Forge Master|كايل سيد الحدادة
+npc.eightfold.kael.line|Hold what you want me to work on, then speak.|امسك الحاجة اللي عايزني أشتغل عليها وكلمني.
+npc.eightfold.mira|Mira the Relic Weaver|ميرا ناسجة الآثار
+npc.eightfold.mira.line|Relics, threads, and the bond with your spider.|الآثار والخيوط ورابطتك بعنكبوتك.
+npc.eightfold.talia|Talia the Alchemist|تاليا الكيميائية
+npc.eightfold.talia.line|Something to keep you standing?|عايز حاجة تسندك؟
+npc.eightfold.vex|Vex the Rift Runner|فيكس عدّاء الصدع
+npc.eightfold.vex.line|The Halls never look the same twice.|القاعات عمرها ما بتبقى زي المرة اللي قبلها.
+npc.eightfold.cannot_pay|You need %s x %s|محتاج %s من %s
+npc.eightfold.orin.starter|Choose your first Soul-Weapon|اختار أول سلاح روح
+npc.eightfold.orin.choose|Each one grows with you. Choose once.|كل سلاح بيكبر معاك. هتختار مرة واحدة.
+npc.eightfold.orin.compass|Point me to the next Lord|دلني على الزعيم الجاي
+npc.eightfold.orin.compass_to|Compass: %s|بوصلة: %s
+npc.eightfold.orin.coords|The Lord waits near X %s, Z %s|الزعيم مستني عند X %s و Z %s
+npc.eightfold.orin.all_done|Seven have fallen. Vex can open the way to the Empress.|السبعة وقعوا. فيكس يقدر يفتحلك طريق الإمبراطورة.
+npc.eightfold.orin.bounty|Bounty: spiders slain %s/%s|المكافأة: عناكب مقتولة %s/%s
+npc.eightfold.orin.bounty_more|Slay %s more spiders|اقتل %s كمان
+npc.eightfold.orin.path|My journey (%s/%s)|رحلتي (%s/%s)
+npc.eightfold.kael.evolve|Evolve to T%s: %s Echo, %s Core, %s %s|طوّر لمستوى %s: %s صدى و%s نواة و%s %s
+npc.eightfold.kael.aspect|Aspect: %s|الأسلوب: %s
+npc.eightfold.kael.reforge|Reforge rarity (%s Echo)|أعد صقل الندرة (%s صدى)
+npc.eightfold.kael.armor|Forge Lord armour|اصنع دروع الأسياد
+npc.eightfold.kael.armor_line|Each piece costs %s Silk Echo. Defeat a Lord to learn its set.|كل قطعة بـ%s صدى حرير. اهزم الزعيم عشان تتعلم طقمه.
+npc.eightfold.mira.upgrade|%s to +%s (%s Echo, 1 Dust)|%s إلى +%s (%s صدى و1 غبار)
+npc.eightfold.mira.stance|Partner stance|وضع العنكبوت
+npc.eightfold.mira.respec|Reset my skills|صفّر مهاراتي
+npc.eightfold.talia.flask|Combat Flask (%s Echo)|قارورة قتال (%s صدى)
+npc.eightfold.talia.refill|Refill flasks (1 gold nugget per charge)|املأ القوارير (شذرة ذهب لكل شحنة)
+npc.eightfold.talia.heart|Heart Crystal (4 shards)|بلورة قلب (4 شظايا)
+npc.eightfold.talia.food|Rations (%s Echo)|مؤن (%s صدى)
+npc.eightfold.vex.halls|Enter the Shifting Halls|ادخل القاعات المتحولة
+npc.eightfold.vex.sanctuary|The Eclipse Sanctuary|محراب الكسوف
+npc.eightfold.vex.locked|Defeat the first seven Lords|اهزم الأسياد السبعة الأول
+tester.eightfold.materials|Materials and gems|خامات وأحجار
+tester.eightfold.evolve|Cycle spider stage|غيّر طور العنكبوت
+tester.eightfold.spire|Build a Spire|ابني برج
+tester.eightfold.shrine|Build a Wayshrine|ابني ضريح
+tester.eightfold.territory|Go to Fang territory|روح أرض الناب
+tester.eightfold.halls|Shifting Halls|القاعات
+tester.eightfold.sanctuary|Eclipse Sanctuary|محراب الكسوف
+tester.eightfold.home|Go to the Haven|ارجع للملاذ
+key.eightfold.burst|Duo Burst|الضربة المزدوجة
+key.eightfold.stance|Partner Stance|وضع العنكبوت
+key.eightfold.flask|Drink Flask|اشرب القارورة

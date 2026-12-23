@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "E E",
+    "S S"
+  ],
+  "key": {
+    "E": {
+      "item": "eightfold:silk_echo"
+    },
+    "S": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "eightfold:silkweave_boots",
+    "count": 1
+  }
+}

@@ -20,6 +20,8 @@ public class EclipseEmpressEntity extends LordEntity {
     private int ring;
     private double angle;
     private Vec3d safe = Vec3d.ZERO;
+    private final java.util.List<Vec3d> markers = new java.util.ArrayList<>();
+    private int barrage;
 
     public EclipseEmpressEntity(EntityType<? extends EclipseEmpressEntity> type, World world) {
         super(type, world, BossBar.Color.PINK);
@@ -54,7 +56,29 @@ public class EclipseEmpressEntity extends LordEntity {
             }
             return;
         }
+        if (barrage > 0) {
+            barrage--;
+            if (barrage % 4 == 0) markers.forEach(m -> circle(world, m, 2, ParticleTypes.FLAME));
+            if (barrage == 0) {
+                for (Vec3d m : markers) {
+                    world.spawnParticles(ParticleTypes.EXPLOSION, m.x, m.y + 0.5, m.z, 2, 0.5, 0.2, 0.5, 0);
+                    for (ServerPlayerEntity player : world.getPlayers()) {
+                        if (flatDistance(player.getPos(), m) < 2) hurt(player, 11);
+                    }
+                }
+                cue(world, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), 0.7f);
+                markers.clear();
+            }
+        }
         if (target == null || --timer > 0) return;
+        if (phase2 && barrage == 0 && random.nextInt(3) == 0) {
+            timer = 50;
+            barrage = 30;
+            markers.add(target.getPos());
+            for (int i = 0; i < 7; i++) markers.add(target.getPos().add(random.nextInt(15) - 7, 0, random.nextInt(15) - 7));
+            cue(world, SoundEvents.BLOCK_BEACON_POWER_SELECT, 0.6f);
+            return;
+        }
         timer = phase2 ? 50 : 90;
         cue(world, SoundEvents.ENTITY_EVOKER_PREPARE_ATTACK, 1.2f);
         if (random.nextBoolean()) {

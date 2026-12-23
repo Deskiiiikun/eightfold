@@ -1,21 +1,46 @@
 package eightfold;
 
 import net.minecraft.datafixer.DataFixTypes;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.world.PersistentState;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** Saved with the world: level, experience, skill ranks and equipped artifacts per player. */
+/** Saved with the world: everything a player has earned. */
 public class ProgressState extends PersistentState {
     public static final class Entry {
-        public int level;
-        public int xp;
+        public int level, xp;
         public int[] ranks = new int[5];
-        public String[] gear = {"", "", "", ""};
+        public ItemStack[] gear = new ItemStack[4];
+        /** bit per Lord defeated */
+        public int defeated;
+        /** bit per branch whose keystone is active (two at most) */
+        public int keystones;
+        public int stance, bountyProgress;
+        public boolean welcomed, starter;
+
+        Entry() {
+            Arrays.fill(gear, ItemStack.EMPTY);
+        }
+
+        public boolean keystone(int branch) {
+            return (keystones & 1 << branch) != 0 && ranks[branch] >= Progress.KEYSTONE_RANK;
+        }
+
+        public int lordsDown() {
+            return Integer.bitCount(defeated);
+        }
+
+        /** 1 Hatchling, 2 Stalker, 3 War-Mount, 4 Sovereign */
+        public int partnerStage() {
+            int n = lordsDown();
+            return n >= 7 ? 4 : n >= 4 ? 3 : n >= 2 ? 2 : 1;
+        }
     }
 
     public static final PersistentState.Type<ProgressState> TYPE =
@@ -37,7 +62,17 @@ public class ProgressState extends PersistentState {
             entry.xp = tag.getInt("Xp");
             int[] ranks = tag.getIntArray("Ranks");
             System.arraycopy(ranks, 0, entry.ranks, 0, Math.min(ranks.length, 5));
-            for (int i = 0; i < 4; i++) entry.gear[i] = tag.getString("Gear" + i);
+            for (int i = 0; i < 4; i++) {
+                if (tag.contains("Art" + i)) {
+                    entry.gear[i] = ItemStack.fromNbt(lookup, tag.getCompound("Art" + i)).orElse(ItemStack.EMPTY);
+                }
+            }
+            entry.defeated = tag.getInt("Defeated");
+            entry.keystones = tag.getInt("Keystones");
+            entry.stance = tag.getInt("Stance");
+            entry.bountyProgress = tag.getInt("Bounty");
+            entry.welcomed = tag.getBoolean("Welcomed");
+            entry.starter = tag.getBoolean("Starter");
         }
         return state;
     }
@@ -49,7 +84,15 @@ public class ProgressState extends PersistentState {
             tag.putInt("Level", entry.level);
             tag.putInt("Xp", entry.xp);
             tag.putIntArray("Ranks", entry.ranks);
-            for (int i = 0; i < 4; i++) tag.putString("Gear" + i, entry.gear[i]);
+            for (int i = 0; i < 4; i++) {
+                if (!entry.gear[i].isEmpty()) tag.put("Art" + i, entry.gear[i].encode(lookup));
+            }
+            tag.putInt("Defeated", entry.defeated);
+            tag.putInt("Keystones", entry.keystones);
+            tag.putInt("Stance", entry.stance);
+            tag.putInt("Bounty", entry.bountyProgress);
+            tag.putBoolean("Welcomed", entry.welcomed);
+            tag.putBoolean("Starter", entry.starter);
             nbt.put(id.toString(), tag);
         });
         return nbt;

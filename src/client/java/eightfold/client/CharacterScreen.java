@@ -6,91 +6,78 @@ import eightfold.ProgressPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.item.ItemStack;
-import net.minecraft.registry.Registries;
+import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
 
-/** Level, the five skill branches and the four artifact slots. */
+import java.util.List;
+
+/** The constellation: five branches of stars, each ending in a keystone. */
 public class CharacterScreen extends Screen {
-    private static final int W = 300, H = 200;
+    private static final int W = 340, H = 196;
     private static final int[] COLORS = {0xFFD84040, 0xFF3C8CF0, 0xFF46C05A, 0xFFA060E0, 0xFFD4AF37};
     private static final String[] BRANCHES = {"vanguard", "arcanist", "acrobat", "symbiosis", "bastion"};
-    static ProgressPayload data = new ProgressPayload(0, 0, "0,0,0,0,0", ";;;");
+    static ProgressPayload data = new ProgressPayload("0,0,0,0,0,0,0,0,0", List.of(), List.of());
 
     public CharacterScreen() {
         super(Text.translatable("screen.eightfold.character"));
     }
 
-    private void frame(DrawContext context, int x, int y, int w, int h, int border, int fill) {
-        context.fill(x, y, x + w, y + h, border);
-        context.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
+    @Override
+    protected void init() {
+        int x = (width - W) / 2, y = (height - H) / 2;
+        for (int i = 0; i < 5; i++) {
+            int branch = i;
+            addDrawableChild(ButtonWidget.builder(Text.literal("+"),
+                    b -> ClientPlayNetworking.send(new AllocatePayload(branch))).dimensions(x + 286, y + 46 + i * 24, 18, 18).build());
+            addDrawableChild(ButtonWidget.builder(Text.literal("\u2726"),
+                    b -> ClientPlayNetworking.send(new AllocatePayload(10 + branch))).dimensions(x + 310, y + 46 + i * 24, 18, 18).build());
+        }
+        addDrawableChild(ButtonWidget.builder(Text.translatable("screen.eightfold.respec"),
+                b -> ClientPlayNetworking.send(new AllocatePayload(-1))).dimensions(x + W - 70, y + 170, 60, 18).build());
+    }
+
+    @Override
+    public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
+        super.renderBackground(context, mouseX, mouseY, delta);
+        int x = (width - W) / 2, y = (height - H) / 2;
+        context.fill(x - 2, y - 2, x + W + 2, y + H + 2, 0xFFD4AF37);
+        context.fill(x, y, x + W, y + H, 0xF214161D);
     }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
         int x = (width - W) / 2, y = (height - H) / 2;
-        frame(context, x - 2, y - 2, W + 4, H + 4, 0xFF4A2A14, 0xFFD4AF37);
-        frame(context, x, y, W, H, 0xFFD4AF37, 0xF214161D);
         context.drawCenteredTextWithShadow(textRenderer, title, x + W / 2, y + 7, 0xFFD4AF37);
-
-        String[] ranks = data.ranks().split(",");
+        int level = data.number(0), xp = data.number(1), keystones = data.number(7);
         int spent = 0;
-        for (String r : ranks) spent += Integer.parseInt(r);
+        for (int i = 0; i < 5; i++) spent += data.number(2 + i);
         context.drawTextWithShadow(textRenderer,
-                Text.translatable("screen.eightfold.level", data.level(), data.level() - spent), x + 10, y + 22, 0xFF2DD4BF);
-        frame(context, x + 10, y + 34, W - 20, 6, 0xFF3A3F52, 0xFF1E212C);
-        int bar = data.level() >= Progress.MAX_LEVEL ? W - 22 : (W - 22) * data.xp() / Progress.needed(data.level());
-        context.fill(x + 11, y + 35, x + 11 + bar, y + 39, 0xFF2DD4BF);
+                Text.translatable("screen.eightfold.level", level, level - spent), x + 10, y + 22, 0xFF2DD4BF);
+        context.fill(x + 10, y + 34, x + W - 10, y + 40, 0xFF2A2E3D);
+        int bar = level >= Progress.MAX_LEVEL ? W - 20 : (W - 20) * xp / Progress.needed(level);
+        context.fill(x + 10, y + 34, x + 10 + bar, y + 40, 0xFF2DD4BF);
 
+        int hovered = -1;
         for (int i = 0; i < 5; i++) {
-            int row = y + 46 + i * 22;
-            int rank = Integer.parseInt(ranks[i]);
+            int row = y + 46 + i * 24;
+            int rank = data.number(2 + i);
             context.drawTextWithShadow(textRenderer, Text.translatable("branch.eightfold." + BRANCHES[i]), x + 10, row + 5, COLORS[i]);
             for (int n = 0; n < Progress.MAX_RANK; n++) {
-                context.fill(x + 76 + n * 7, row + 4, x + 81 + n * 7, row + 14, n < rank ? COLORS[i] : 0xFF2A2E3D);
+                int sx = x + 78 + n * 9, sy = row + 6 + ((n & 1) == 0 ? 0 : 3);
+                if (n < Progress.MAX_RANK - 1) context.fill(sx + 2, row + 8, sx + 11, row + 9, n < rank - 1 ? COLORS[i] : 0xFF2A2E3D);
+                context.fill(sx, sy, sx + 5, sy + 5, n < rank ? COLORS[i] : 0xFF3A3F52);
+                if (n == Progress.KEYSTONE_RANK - 1) context.drawBorder(sx - 2, sy - 2, 9, 9, 0xFFD4AF37);
             }
-            button(context, x + 220, row + 1, "+", mouseX, mouseY);
+            if ((keystones & 1 << i) != 0) context.drawBorder(x + 308, row - 2, 22, 22, 0xFFFFD75E);
+            if (mouseX >= x + 310 && mouseX < x + 328 && mouseY >= row && mouseY < row + 18) hovered = i;
         }
-        button(context, x + 220, y + 170, "R", mouseX, mouseY);
-
-        String[] gear = data.gear().split(";", -1);
-        for (int i = 0; i < 4; i++) {
-            int sy = y + 46 + i * 30;
-            frame(context, x + 258, sy, 26, 26, 0xFFD4AF37, 0xFF1E212C);
-            if (i < gear.length && !gear[i].isEmpty()) {
-                ItemStack stack = new ItemStack(Registries.ITEM.get(Identifier.of(gear[i])));
-                context.drawItem(stack, x + 263, sy + 5);
-                if (mouseX >= x + 258 && mouseX < x + 284 && mouseY >= sy && mouseY < sy + 26) {
-                    context.drawItemTooltip(textRenderer, stack, mouseX, mouseY);
-                }
-            }
+        context.drawTextWithShadow(textRenderer, Text.translatable("screen.eightfold.keystone_hint", Progress.KEYSTONE_RANK),
+                x + 10, y + 176, 0xFF8890A8);
+        if (hovered >= 0) {
+            context.drawTooltip(textRenderer, List.of(Text.translatable("keystone.eightfold." + BRANCHES[hovered]),
+                    Text.translatable("keystone.eightfold." + BRANCHES[hovered] + ".text")), mouseX, mouseY);
         }
-    }
-
-    private void button(DrawContext context, int x, int y, String label, int mouseX, int mouseY) {
-        boolean hover = mouseX >= x && mouseX < x + 18 && mouseY >= y && mouseY < y + 16;
-        frame(context, x, y, 18, 16, hover ? 0xFFD4AF37 : 0xFF3A3F52, 0xFF1E212C);
-        context.drawCenteredTextWithShadow(textRenderer, label, x + 9, y + 4, 0xFFFFFFFF);
-    }
-
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        int x = (width - W) / 2, y = (height - H) / 2;
-        if (button == 0 && mouseX >= x + 220 && mouseX < x + 238) {
-            for (int i = 0; i < 5; i++) {
-                if (mouseY >= y + 47 + i * 22 && mouseY < y + 63 + i * 22) {
-                    ClientPlayNetworking.send(new AllocatePayload(i));
-                    return true;
-                }
-            }
-            if (mouseY >= y + 170 && mouseY < y + 186) {
-                ClientPlayNetworking.send(new AllocatePayload(-1));
-                return true;
-            }
-        }
-        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override

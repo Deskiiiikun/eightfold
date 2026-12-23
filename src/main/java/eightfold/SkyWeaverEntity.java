@@ -22,10 +22,31 @@ public class SkyWeaverEntity extends LordEntity {
         super(type, world, BossBar.Color.BLUE);
     }
 
+    private boolean shieldBroken;
+    private int shieldTimer;
+
+    /** Phase 2 wind shield: only a blow struck from the air breaks it. */
+    @Override
+    public boolean damage(DamageSource source, float amount) {
+        if (getHealth() < getMaxHealth() / 2 && !shieldBroken && source.getAttacker() instanceof ServerPlayerEntity player) {
+            if (!player.isOnGround()) {
+                shieldBroken = true;
+                shieldTimer = 200;
+                addStagger(60);
+                playSound(SoundEvents.ITEM_SHIELD_BREAK, 2f, 1.3f);
+            } else {
+                amount *= 0.2f;
+            }
+        }
+        return super.damage(source, amount);
+    }
+
     /** Gale Push: hide behind solid blocks to avoid it. Phase 2 adds lightning on the player's spot. */
     @Override
     protected void attackTick(ServerWorld world, boolean phase2) {
         LivingEntity target = getTarget();
+        if (shieldBroken && --shieldTimer <= 0) shieldBroken = false;
+        if (phase2 && !shieldBroken && age % 4 == 0) circle(world, getPos().add(0, 0.8, 0), 2.6, ParticleTypes.CLOUD);
         if (target == null) return;
         timer--;
         if (timer > 0 && timer <= 24 && timer % 4 == 0) {

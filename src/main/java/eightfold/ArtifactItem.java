@@ -32,9 +32,17 @@ public class ArtifactItem extends Item {
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
         if (user instanceof ServerPlayerEntity player) {
-            Item previous = Progress.equip(player, this);
-            stack.decrementUnlessCreative(1, user);
-            if (previous != null && previous != this) player.getInventory().offerOrDrop(new ItemStack(previous));
+            ItemStack offhand = user.getOffHandStack();
+            if (hand == Hand.MAIN_HAND && offhand.isOf(ModItems.CHAOS_COCOON) && !stack.contains(ModItems.CORRUPT)) {
+                Rarity.roll(stack, player.getRandom(), Rarity.of(stack));
+                stack.set(ModItems.CORRUPT, 1 + player.getRandom().nextInt(3));
+                offhand.decrementUnlessCreative(1, user);
+                Fx.helix(player.getServerWorld(), player.getPos(), Element.SHADOW);
+            } else {
+                ItemStack previous = Progress.equip(player, stack);
+                stack.decrementUnlessCreative(1, user);
+                if (!previous.isEmpty()) player.getInventory().offerOrDrop(previous);
+            }
         }
         return TypedActionResult.success(user.getStackInHand(hand), world.isClient);
     }
@@ -42,7 +50,6 @@ public class ArtifactItem extends Item {
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
         tooltip.add(Text.translatable("set.eightfold." + SETS[set]).formatted(Formatting.GOLD));
-        tooltip.add(Text.translatable("main.eightfold." + SLOTS[slot]).formatted(Formatting.AQUA));
         tooltip.add(Text.translatable("set.eightfold." + SETS[set] + ".two").formatted(Formatting.GRAY));
         tooltip.add(Text.translatable("set.eightfold." + SETS[set] + ".four").formatted(Formatting.DARK_PURPLE));
     }

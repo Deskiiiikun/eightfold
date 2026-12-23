@@ -12,6 +12,7 @@ public class Eightfold implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ModSounds.init();
         ModEntities.init();
         ModItems.init();
         Combat.init();

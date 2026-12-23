@@ -1,0 +1,82 @@
+{
+  "music.title": {
+    "sounds": [
+      {
+        "name": "eightfold:music/title",
+        "stream": true
+      }
+    ]
+  },
+  "music.haven": {
+    "sounds": [
+      {
+        "name": "eightfold:music/haven",
+        "stream": true
+      }
+    ]
+  },
+  "music.halls": {
+    "sounds": [
+      {
+        "name": "eightfold:music/halls",
+        "stream": true
+      }
+    ]
+  },
+  "music.spire": {
+    "sounds": [
+      {
+        "name": "eightfold:music/spire",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss1": {
+    "sounds": [
+      {
+        "name": "eightfold:music/boss1",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss2": {
+    "sounds": [
+      {
+        "name": "eightfold:music/boss2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss3": {
+    "sounds": [
+      {
+        "name": "eightfold:music/boss3",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss4": {
+    "sounds": [
+      {
+        "name": "eightfold:music/boss4",
+        "stream": true
+      }
+    ]
+  },
+  "music.empress": {
+    "sounds": [
+      {
+        "name": "eightfold:music/empress",
+        "stream": true
+      }
+    ]
+  },
+  "music.victory": {
+    "sounds": [
+      {
+        "name": "eightfold:music/victory",
+        "stream": true
+      }
+    ]
+  }
+}

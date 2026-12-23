@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "E E",
+    "SES",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "eightfold:silk_echo"
+    },
+    "S": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "eightfold:silkweave_chestplate",
+    "count": 1
+  }
+}

@@ -67,6 +67,10 @@ public class SoulWeaponItem extends SwordItem {
         return element;
     }
 
+    public String kindName() {
+        return kind.name().toLowerCase();
+    }
+
     public static int tier(ItemStack stack) {
         return stack.getOrDefault(ModItems.TIER, 0);
     }
@@ -77,7 +81,8 @@ public class SoulWeaponItem extends SwordItem {
 
     /** Blueprint: skill hits crit 10% of the time for 1.5x. */
     private static float crit(ServerPlayerEntity player, float damage) {
-        return player.getRandom().nextFloat() < Progress.critChance(player) || Combat.takeSureCrit(player) ? damage * 1.5f : damage;
+        return player.getRandom().nextFloat() < Progress.critChance(player) || Combat.takeSureCrit(player)
+                ? damage * Progress.critDamage(player) : damage;
     }
 
     @Override
@@ -99,7 +104,18 @@ public class SoulWeaponItem extends SwordItem {
         int tier = tier(stack);
         ItemStack offhand = user.getOffHandStack();
 
-        if (user.isSneaking() && offhand.isOf(ModItems.AWAKENING_CORE) && tier < MAX_TIER) {
+        int gem = ModItems.GEMS.indexOf(offhand.getItem());
+        if (user.isSneaking() && gem >= 0) {
+            if (user instanceof ServerPlayerEntity player && Gems.socket(stack, Gems.NAMES[gem], out ->
+                    player.getInventory().offerOrDrop(new ItemStack(ModItems.GEMS.get(java.util.List.of(Gems.NAMES).indexOf(out)))))) {
+                offhand.decrementUnlessCreative(1, user);
+                world.playSound(null, user.getX(), user.getY(), user.getZ(),
+                        SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 1f, 1.2f);
+            }
+            return TypedActionResult.success(stack, world.isClient);
+        }
+
+        if (user.isSneaking() && user.isCreative() && offhand.isOf(ModItems.AWAKENING_CORE) && tier < MAX_TIER) {
             if (!world.isClient) {
                 stack.set(ModItems.TIER, tier + 1);
                 offhand.decrementUnlessCreative(1, user);
@@ -113,17 +129,14 @@ public class SoulWeaponItem extends SwordItem {
         if (tier < 2) return TypedActionResult.pass(stack);
 
         if (user instanceof ServerPlayerEntity player) {
-            switch (kind) {
-                case KATANA -> dashSlash(player, tier);
-                case HAMMER -> slam(player, tier);
-                case SCYTHE -> reap(player, tier);
-                case SPEAR -> lunge(player, tier);
-                case HALBERD -> frostSweep(player, tier);
-                case DAGGERS -> blink(player, tier);
-                case STAFF -> beam(player, tier, 28, ParticleTypes.ELECTRIC_SPARK);
-                case CHAKRAM -> disc(player, tier);
-                case GAUNTLETS -> grapple(player, tier);
-                case GRIMOIRE -> beam(player, tier, 30, ParticleTypes.REVERSE_PORTAL);
+            cast(player, tier);
+            if (Halls.boon(player, "twin_echo")) cast(player, tier);
+            if (Gems.has(stack, "nova_ring")) {
+                for (LivingEntity target : Combat.targetsAround(player, 4)) strike(player, target, power(tier) * 0.4f);
+                Fx.shockwave(player.getServerWorld(), player.getPos(), element, 4);
+            }
+            for (ItemStack worn : Progress.of(player).gear) {
+                if (worn.getOrDefault(ModItems.CORRUPT, 0) == 1 && player.getHealth() > 1) player.setHealth(player.getHealth() - 1);
             }
             ServerWorld fx = player.getServerWorld();
             switch (kind) {
@@ -139,18 +152,44 @@ public class SoulWeaponItem extends SwordItem {
                 case STAFF, GRIMOIRE, CHAKRAM -> Fx.helix(fx, player.getPos(), element);
                 case DAGGERS, GAUNTLETS -> Fx.shockwave(fx, player.getPos(), element, 2);
             }
-            int cooldown = kind.cooldown;
+            int cooldown = Progress.skillCooldown(player, kind.cooldown);
             if (Combat.inOverdrive(player)) cooldown = cooldown * 7 / 10;
+            if (Gems.has(stack, "swift_cast")) cooldown = cooldown * 3 / 4;
+            if (stack.getOrDefault(ModItems.ASPECT, 0) == 2) cooldown = cooldown * 4 / 5;
             player.getItemCooldownManager().set(this, cooldown);
         }
         return TypedActionResult.success(stack, world.isClient);
+    }
+
+    private void cast(ServerPlayerEntity player, int tier) {
+        switch (kind) {
+            case KATANA -> dashSlash(player, tier);
+            case HAMMER -> slam(player, tier);
+            case SCYTHE -> reap(player, tier);
+            case SPEAR -> lunge(player, tier);
+            case HALBERD -> frostSweep(player, tier);
+            case DAGGERS -> blink(player, tier);
+            case STAFF -> beam(player, tier, 28, ParticleTypes.ELECTRIC_SPARK);
+            case CHAKRAM -> disc(player, tier);
+            case GAUNTLETS -> grapple(player, tier);
+            case GRIMOIRE -> beam(player, tier, 30, ParticleTypes.REVERSE_PORTAL);
+        }
+    }
+
+    /** Skill range grows with Giant Reach and the first T3 aspect. */
+    private static double reach(ServerPlayerEntity player, double base) {
+        ItemStack stack = player.getMainHandStack();
+        double r = base;
+        if (Gems.has(stack, "giant_reach")) r *= 1.3;
+        if (stack.getOrDefault(ModItems.ASPECT, 0) == 1) r *= 1.25;
+        return r;
     }
 
     private void dashSlash(ServerPlayerEntity player, int tier) {
         ServerWorld world = player.getServerWorld();
         Vec3d look = player.getRotationVector().multiply(1, 0, 1).normalize();
         Vec3d start = player.getPos();
-        double length = tier >= 3 ? 10 : 6;
+        double length = reach(player, tier >= 3 ? 10 : 6);
         for (LivingEntity target : Combat.targetsAround(player, length)) {
             Vec3d to = target.getPos().subtract(start);
             double along = to.x * look.x + to.z * look.z;
@@ -171,7 +210,7 @@ public class SoulWeaponItem extends SwordItem {
 
     private void slam(ServerPlayerEntity player, int tier) {
         ServerWorld world = player.getServerWorld();
-        double radius = tier >= 5 ? 6 : 4;
+        double radius = reach(player, tier >= 5 ? 6 : 4);
         for (LivingEntity target : Combat.targetsAround(player, radius)) {
             player.onAttacking(target);
             Combat.hit(player, target, crit(player, power(tier)));
@@ -192,7 +231,7 @@ public class SoulWeaponItem extends SwordItem {
     /** Pulls every enemy within 6 blocks towards the wielder, then cleaves them. */
     private void reap(ServerPlayerEntity player, int tier) {
         ServerWorld world = player.getServerWorld();
-        for (LivingEntity target : Combat.targetsAround(player, 6)) {
+        for (LivingEntity target : Combat.targetsAround(player, reach(player, 6))) {
             if (!(target instanceof LordEntity)) {
                 Vec3d pull = player.getPos().subtract(target.getPos()).multiply(0.22);
                 target.setVelocity(pull.x, 0.25, pull.z);
@@ -221,7 +260,8 @@ public class SoulWeaponItem extends SwordItem {
         ServerWorld world = player.getServerWorld();
         Vec3d eye = player.getEyePos();
         Vec3d look = player.getRotationVector();
-        double reach = Math.min(length, eye.distanceTo(player.raycast(length, 1f, false).getPos()));
+        double far = reach(player, length);
+        double reach = Math.min(far, eye.distanceTo(player.raycast(far, 1f, false).getPos()));
         for (LivingEntity target : Combat.targetsAround(player, reach)) {
             Vec3d to = target.getBoundingBox().getCenter().subtract(eye);
             double along = to.dotProduct(look);
@@ -257,7 +297,7 @@ public class SoulWeaponItem extends SwordItem {
     private void frostSweep(ServerPlayerEntity player, int tier) {
         ServerWorld world = player.getServerWorld();
         Vec3d look = player.getRotationVector().multiply(1, 0, 1).normalize();
-        for (LivingEntity target : Combat.targetsAround(player, 5)) {
+        for (LivingEntity target : Combat.targetsAround(player, reach(player, 5))) {
             Vec3d to = target.getPos().subtract(player.getPos()).multiply(1, 0, 1).normalize();
             if (to.dotProduct(look) < 0.2) continue;
             strike(player, target, power(tier));
@@ -317,6 +357,13 @@ public class SoulWeaponItem extends SwordItem {
         int tier = tier(stack);
         tooltip.add(Text.translatable("tooltip.eightfold.tier", tier).formatted(Formatting.GOLD));
         tooltip.add(Text.translatable(element.key()).formatted(Formatting.AQUA));
+        int aspect = stack.getOrDefault(ModItems.ASPECT, 0);
+        if (aspect > 0) {
+            tooltip.add(Text.translatable("aspect.eightfold." + kind.name().toLowerCase() + aspect).formatted(Formatting.LIGHT_PURPLE));
+        }
+        for (String gem : Gems.of(stack)) {
+            tooltip.add(Text.literal("\u25c6 ").append(Text.translatable("item.eightfold." + gem + "_gem")).formatted(Formatting.GREEN));
+        }
         tooltip.add(Text.translatable(tier < 2 ? "tooltip.eightfold.skill_locked"
                 : "tooltip.eightfold." + kind.skill).formatted(Formatting.GRAY));
         if (tier < MAX_TIER) tooltip.add(Text.translatable("tooltip.eightfold.upgrade").formatted(Formatting.DARK_GRAY));

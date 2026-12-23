@@ -23,12 +23,26 @@ public class FlaskItem extends Item {
         super(settings);
     }
 
-    public static int charges(ItemStack stack) {
-        return stack.getOrDefault(ModItems.CHARGES, MAX_CHARGES);
+    /** Bastion's keystone, Flask Alchemist, carries five charges. */
+    public static int max(PlayerEntity player) {
+        return player instanceof net.minecraft.server.network.ServerPlayerEntity server
+                && Progress.of(server).keystone(Progress.BASTION) ? 5 : MAX_CHARGES;
     }
 
-    public static void refill(ItemStack stack) {
-        stack.set(ModItems.CHARGES, Math.min(MAX_CHARGES, charges(stack) + 1));
+    public static void refill(ItemStack stack, PlayerEntity player) {
+        stack.set(ModItems.CHARGES, Math.min(max(player), charges(stack) + 1));
+    }
+
+    static void onDrink(net.minecraft.server.network.ServerPlayerEntity player) {
+        player.getServerWorld().playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.ENTITY_GENERIC_DRINK, SoundCategory.PLAYERS, 1f, 1f);
+        if (!Halls.boon(player, "explosive_sip")) return;
+        for (var target : Combat.targetsAround(player, 5)) Combat.hit(player, target, 14);
+        Fx.shockwave(player.getServerWorld(), player.getPos(), Element.FIRE, 5);
+    }
+
+    public static int charges(ItemStack stack) {
+        return stack.getOrDefault(ModItems.CHARGES, MAX_CHARGES);
     }
 
     @Override
@@ -36,7 +50,7 @@ public class FlaskItem extends Item {
         ItemStack stack = user.getStackInHand(hand);
         ItemStack offhand = user.getOffHandStack();
         int charges = charges(stack);
-        boolean refilling = charges < MAX_CHARGES && offhand.isOf(Items.GOLD_NUGGET)
+        boolean refilling = charges < max(user) && offhand.isOf(Items.GOLD_NUGGET)
                 && (charges == 0 || user.isSneaking());
         if (!refilling && (charges == 0 || user.getHealth() >= user.getMaxHealth())) {
             return TypedActionResult.fail(stack);
@@ -44,10 +58,11 @@ public class FlaskItem extends Item {
         if (!world.isClient) {
             if (refilling) {
                 offhand.decrementUnlessCreative(1, user);
-                refill(stack);
+                refill(stack, user);
             } else {
                 user.heal(8);
                 stack.set(ModItems.CHARGES, charges - 1);
+                if (user instanceof net.minecraft.server.network.ServerPlayerEntity server) onDrink(server);
             }
             world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ITEM_BOTTLE_FILL,
                     SoundCategory.PLAYERS, 1f, refilling ? 1.4f : 0.8f);
@@ -58,7 +73,7 @@ public class FlaskItem extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.translatable("tooltip.eightfold.charges", charges(stack), MAX_CHARGES).formatted(Formatting.RED));
+        tooltip.add(Text.translatable("tooltip.eightfold.charges", charges(stack), Math.max(MAX_CHARGES, charges(stack))).formatted(Formatting.RED));
         tooltip.add(Text.translatable("tooltip.eightfold.refill").formatted(Formatting.GRAY));
     }
 }

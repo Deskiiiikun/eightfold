@@ -47,10 +47,15 @@ public final class ModEntities {
             Eightfold.id("hollow_scorpion"), EntityType.Builder.<HollowScorpionEntity>create(HollowScorpionEntity::new, SpawnGroup.MONSTER)
                     .dimensions(3.0f, 1.8f).build("hollow_scorpion"));
 
+    public static final EntityType<HavenNpcEntity> HAVEN_NPC = Registry.register(Registries.ENTITY_TYPE,
+            Eightfold.id("haven_npc"), EntityType.Builder.create(HavenNpcEntity::new, SpawnGroup.MISC)
+                    .dimensions(0.6f, 1.95f).build("haven_npc"));
+
     private ModEntities() {}
 
     public static void init() {
         FabricDefaultAttributeRegistry.register(SPIDER_PARTNER, SpiderPartnerEntity.attributes());
+        FabricDefaultAttributeRegistry.register(HAVEN_NPC, HavenNpcEntity.attributes());
         FabricDefaultAttributeRegistry.register(FOREST_FANG, LordEntity.attributes(220, 7, 0.3));
         FabricDefaultAttributeRegistry.register(SKY_WEAVER, LordEntity.attributes(300, 8, 0.33));
         FabricDefaultAttributeRegistry.register(VOLCANO_CRUSHER, LordEntity.attributes(400, 10, 0.26));

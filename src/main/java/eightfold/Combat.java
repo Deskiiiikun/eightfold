@@ -50,9 +50,22 @@ public final class Combat {
         ServerPlayNetworking.registerGlobalReceiver(DodgePayload.ID,
                 (payload, context) -> dodge(context.player(), payload.x(), payload.z()));
 
+        ModBlocks.init();
+        Trials.init();
+        SilkMoon.init();
+        WorldDirector.init();
+        Dialogue.init();
+        Npcs.init();
+        Halls.init();
+        DamageNumbers.init();
+        Abilities.init();
+
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
             long now = entity.getWorld().getTime();
             if (IFRAMES.getOrDefault(entity.getUuid(), 0L) > now) return false;
+            // Wind Walker keystone
+            if (entity instanceof ServerPlayerEntity walker && source.isIn(net.minecraft.registry.tag.DamageTypeTags.IS_FALL)
+                    && Progress.of(walker).keystone(Progress.ACROBAT)) return false;
             // Volcanic Core: being hit erupts a fire ring (once every 2 seconds)
             if (entity instanceof ServerPlayerEntity player && source.getAttacker() != null
                     && Progress.pieces(player, Progress.VOLCANIC) >= 4
@@ -80,11 +93,11 @@ public final class Combat {
         // every fifth monster kill refills one flask charge
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!(entity instanceof HostileEntity) || !(source.getAttacker() instanceof ServerPlayerEntity player)) return;
-            if (KILLS.merge(player.getUuid(), 1, Integer::sum) < 5) return;
+            if (KILLS.merge(player.getUuid(), 1, Integer::sum) < (Progress.of(player).keystone(Progress.BASTION) ? 3 : 5)) return;
             KILLS.remove(player.getUuid());
             for (ItemStack stack : player.getInventory().main) {
-                if (stack.isOf(ModItems.COMBAT_FLASK) && FlaskItem.charges(stack) < FlaskItem.MAX_CHARGES) {
-                    FlaskItem.refill(stack);
+                if (stack.isOf(ModItems.COMBAT_FLASK) && FlaskItem.charges(stack) < FlaskItem.max(player)) {
+                    FlaskItem.refill(stack, player);
                     break;
                 }
             }
@@ -108,6 +121,7 @@ public final class Combat {
             KILLS.clear();
             THORNS.clear();
             SURE_CRIT.clear();
+            HITS.clear();
             SetEffects.clear();
         });
 
@@ -135,11 +149,18 @@ public final class Combat {
             SURE_CRIT.add(player.getUuid());
         }
         IFRAMES.put(player.getUuid(), now + IFRAME_TICKS);
+        Abilities.onDodge(player);
         sync(player);
         ServerWorld world = player.getServerWorld();
         world.spawnParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 0.8, player.getZ(), 14, 0.3, 0.4, 0.3, 0.02);
         world.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, SoundCategory.PLAYERS, 0.7f, 1.6f);
+    }
+
+    public static void endOverdrive(ServerPlayerEntity player) {
+        OVERDRIVE.remove(player.getUuid());
+        player.removeStatusEffect(StatusEffects.GLOWING);
+        sync(player);
     }
 
     public static boolean isValidTarget(LivingEntity target) {
@@ -158,8 +179,44 @@ public final class Combat {
     /** Deals a hit from the player, ignoring the usual hurt cooldown so follow-ups land. */
     public static void hit(ServerPlayerEntity player, LivingEntity target, float amount) {
         target.timeUntilRegen = 0;
-        target.damage(player.getDamageSources().playerAttack(player), amount * Progress.damageMultiplier(player));
+        float dealt = amount * Progress.damageMultiplier(player) * aspectBonus(player);
+        float before = target.getHealth();
+        target.damage(player.getDamageSources().playerAttack(player), dealt);
+        DamageNumbers.show(player, target, before - target.getHealth());
         SetEffects.onHit(player, target, amount);
+        gems(player, target, amount);
+    }
+
+    private static float aspectBonus(ServerPlayerEntity player) {
+        return player.getMainHandStack().getOrDefault(ModItems.ASPECT, 0) == 1 ? 1.15f : 1f;
+    }
+
+    private static final Map<UUID, Integer> HITS = new HashMap<>();
+    private static boolean echoing;
+
+    /** Multistrike, Chain Arc and elemental infusions; guarded so they cannot feed each other. */
+    private static void gems(ServerPlayerEntity player, LivingEntity target, float amount) {
+        if (echoing) return;
+        echoing = true;
+        ItemStack weapon = player.getMainHandStack();
+        if (Gems.has(weapon, "multistrike") && HITS.merge(player.getUuid(), 1, Integer::sum) % 3 == 0 && target.isAlive()) {
+            hit(player, target, amount);
+        }
+        if (Gems.has(weapon, "chain_arc")) {
+            targetsAround(target, 4).stream().limit(2).forEach(o -> {
+                hit(player, o, amount * 0.4f);
+                player.getServerWorld().spawnParticles(ParticleTypes.ELECTRIC_SPARK, o.getX(), o.getBodyY(0.5), o.getZ(), 10, 0.2, 0.4, 0.2, 0.05);
+            });
+        }
+        Element infusion = Gems.infusion(weapon);
+        if (infusion != null) applyElement(player, target, infusion, amount);
+        if (ArmorSets.pieces(player, ArmorSets.MOSSFANG) >= 4 && target.isAlive()) {
+            target.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 60));
+        }
+        if (ArmorSets.pieces(player, ArmorSets.HOLLOW) >= 4 || Halls.boon(player, "blood_silk")) {
+            player.heal(Math.min(2f, amount * 0.05f));
+        }
+        echoing = false;
     }
 
     /** Shadow Rift: the first skill hit after a dodge is a guaranteed crit. */
@@ -222,6 +279,8 @@ public final class Combat {
             return;
         }
         float bonus = base * (mult - 1f) * (inOverdrive(player) ? 1.5f : 1f) * Progress.reactionMultiplier(player);
+        DamageNumbers.reaction(player);
+        if (Gems.has(player.getMainHandStack(), "vampire_leech")) player.heal(1.5f);
         if (Progress.pieces(player, Progress.SUN) >= 4) {
             player.heal(2);
             player.addStatusEffect(new StatusEffectInstance(StatusEffects.HASTE, 100, 0));
@@ -240,7 +299,10 @@ public final class Combat {
 
     public static void addSync(ServerPlayerEntity player, int amount) {
         if (inOverdrive(player)) return;
-        int value = SYNC.getOrDefault(player.getUuid(), 0) + amount;
+        float gain = 1 + Stats.of(player).get(Stat.SYNC) / 100;
+        if (Gems.has(player.getMainHandStack(), "sync_surge")) gain *= 2;
+        if (Halls.boon(player, "overcharge")) gain *= 2;
+        int value = SYNC.getOrDefault(player.getUuid(), 0) + Math.round(amount * gain);
         if (value >= 100) {
             SYNC.put(player.getUuid(), 0);
             OVERDRIVE.put(player.getUuid(), player.getWorld().getTime() + OVERDRIVE_TICKS);

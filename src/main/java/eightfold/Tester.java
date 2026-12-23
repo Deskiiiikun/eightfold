@@ -16,7 +16,8 @@ import java.util.List;
 
 /** Creative-only helpers: boss arenas, kits and levels. */
 public final class Tester {
-    public static final int ARENA = 0, WEAPONS = 1, ARTIFACT_SET = 2, MAX_LEVEL = 3, CLEAR = 4, ITEMS = 5, HOME = 6;
+    public static final int ARENA = 0, WEAPONS = 1, ARTIFACT_SET = 2, MAX_LEVEL = 3, CLEAR = 4, ITEMS = 5, HOME = 6,
+            HALLS = 7, SANCTUARY = 8, SITE = 9, MATERIALS = 10, ARMOR = 11, EVOLVE = 12;
 
     private static final Block[][] THEMES = {
             {Blocks.MOSS_BLOCK, Blocks.MOSSY_COBBLESTONE}, {Blocks.STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS},
@@ -47,7 +48,7 @@ public final class Tester {
             case ARTIFACT_SET -> {
                 if (arg < 0 || arg >= ArtifactItem.SETS.length) return;
                 for (int slot = 0; slot < 4; slot++) {
-                    Progress.equip(player, (ArtifactItem) ModItems.ARTIFACTS.get(arg * 4 + slot));
+                    Progress.equip(player, Rarity.roll(new ItemStack(ModItems.ARTIFACTS.get(arg * 4 + slot)), player.getRandom(), 4));
                 }
             }
             case MAX_LEVEL -> Progress.addXp(player, 100_000);
@@ -62,11 +63,51 @@ public final class Tester {
                 for (Item key : ModItems.KEYS) player.getInventory().offerOrDrop(new ItemStack(key));
             }
             case HOME -> {
-                BlockPos spawn = player.getServer().getOverworld().getSpawnPos();
-                player.teleport(player.getServer().getOverworld(), spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, 0, 0);
+                Halls.leave(player);
+            }
+            case HALLS -> Halls.enter(player);
+            case SANCTUARY -> Halls.sanctuary(player);
+            case SITE -> site(player, arg);
+            case MATERIALS -> {
+                for (Item item : List.of(ModItems.SILK_ECHO, ModItems.ARTIFACT_DUST, ModItems.HEART_SHARD,
+                        ModItems.CHAOS_COCOON)) {
+                    player.getInventory().offerOrDrop(new ItemStack(item, 64));
+                }
+                ModItems.GEMS.forEach(g -> player.getInventory().offerOrDrop(new ItemStack(g)));
+            }
+            case ARMOR -> {
+                if (arg < 0 || arg >= ArmorSets.SETS.length) return;
+                for (int p = 0; p < 4; p++) {
+                    player.getInventory().offerOrDrop(Rarity.roll(new ItemStack(ArmorSets.ITEMS.get(arg * 4 + p)), player.getRandom(), 3));
+                }
+            }
+            case EVOLVE -> {
+                ProgressState.Entry entry = Progress.of(player);
+                entry.defeated = entry.defeated == 0x1FF ? 0 : entry.defeated == 0 ? 0x3 : entry.defeated == 0x3 ? 0xF : entry.defeated == 0xF ? 0x7F : 0x1FF;
+                Progress.dirty(player);
+                Progress.refresh(player);
+                player.sendMessage(net.minecraft.text.Text.translatable("partner.eightfold.stage" + entry.partnerStage()), true);
             }
             default -> { }
         }
+    }
+
+    /** 0 spire, 1 wayshrine, 2 brood nest: built right in front of the tester. 3+ : a Lord territory. */
+    private static void site(ServerPlayerEntity player, int what) {
+        ServerWorld world = player.getServer().getOverworld();
+        if (player.getServerWorld() != world) return;
+        if (what >= 3) {
+            int lord = Math.min(what - 3, Lords.EMPRESS - 1);
+            BlockPos column = WorldDirector.territoryColumn(world, lord);
+            BlockPos ground = Build.ground(world, column.getX(), column.getZ());
+            player.teleport(world, ground.getX() + 0.5, ground.getY() + 12, ground.getZ() + 26.5, 180, 25);
+            return;
+        }
+        BlockPos ahead = player.getBlockPos().offset(player.getHorizontalFacing(), 14);
+        BlockPos ground = Build.ground(world, ahead.getX(), ahead.getZ());
+        if (what == 0) Structures.spire(world, ground, world.random.nextInt(4));
+        else if (what == 1) Structures.wayshrine(world, ground);
+        else Structures.nest(world, ground);
     }
 
     /** Builds a walled round arena high above the ground, far from spawn, and starts the fight there. */

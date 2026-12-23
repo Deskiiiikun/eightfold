@@ -18,6 +18,9 @@ public class FrostQueenEntity extends LordEntity {
     private int timer = 80;
     private int nova;
     private Vec3d centre = Vec3d.ZERO;
+    private Vec3d aim = Vec3d.ZERO;
+    private int charge;
+    private int chargeTimer = 160;
 
     public FrostQueenEntity(EntityType<? extends FrostQueenEntity> type, World world) {
         super(type, world, BossBar.Color.BLUE);
@@ -49,6 +52,34 @@ public class FrostQueenEntity extends LordEntity {
                 }
                 cue(world, SoundEvents.BLOCK_GLASS_BREAK, 0.6f);
             }
+            return;
+        }
+        if (charge > 0) {
+            charge--;
+            if (charge >= 24) { // aiming
+                getNavigation().stop();
+                LivingEntity target = getTarget();
+                if (target != null) aim = target.getPos().subtract(getPos()).multiply(1, 0, 1).normalize();
+                for (int i = 2; i < 14; i++) {
+                    world.spawnParticles(ParticleTypes.SNOWFLAKE, getX() + aim.x * i, getY() + 0.3, getZ() + aim.z * i, 1, 0, 0, 0, 0);
+                }
+            } else {
+                setVelocity(aim.x, getVelocity().y, aim.z);
+                for (ServerPlayerEntity player : world.getPlayers()) {
+                    if (getBoundingBox().expand(0.3).intersects(player.getBoundingBox())) hurt(player, 12);
+                }
+                if (horizontalCollision && charge < 20) {
+                    charge = 0;
+                    addStagger(100);
+                    cue(world, SoundEvents.BLOCK_GLASS_BREAK, 0.5f);
+                }
+            }
+            return;
+        }
+        if (getTarget() != null && --chargeTimer <= 0) {
+            chargeTimer = 220;
+            charge = 46;
+            cue(world, SoundEvents.ENTITY_RAVAGER_ROAR, 1.3f);
             return;
         }
         if (getTarget() != null && --timer <= 0) {

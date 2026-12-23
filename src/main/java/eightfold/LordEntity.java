@@ -55,12 +55,62 @@ public abstract class LordEntity extends SpiderEntity {
 
     protected void interrupt() {}
 
+    private boolean apex;
+
+    /** Chaos Cocoon version: more health, harder hits, faster second phase, doubled loot. */
+    public void makeApex() {
+        apex = true;
+        var health = getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
+        if (health != null) health.setBaseValue(health.getBaseValue() * 1.5);
+        var attack = getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE);
+        if (attack != null) attack.setBaseValue(attack.getBaseValue() * 1.25);
+        setHealth(getMaxHealth());
+        setCustomName(net.minecraft.text.Text.translatable("entity.eightfold.apex", getType().getName()));
+        bossBar.setName(getCustomName());
+    }
+
+    @Override
+    public void writeCustomDataToNbt(net.minecraft.nbt.NbtCompound nbt) {
+        super.writeCustomDataToNbt(nbt);
+        nbt.putBoolean("Apex", apex);
+    }
+
+    @Override
+    public void readCustomDataFromNbt(net.minecraft.nbt.NbtCompound nbt) {
+        super.readCustomDataFromNbt(nbt);
+        apex = nbt.getBoolean("Apex");
+        if (hasCustomName()) bossBar.setName(getDisplayName());
+    }
+
+    @Override
+    public void onDeath(DamageSource source) {
+        super.onDeath(source);
+        int lord = Lords.indexOf(this);
+        if (lord >= 0 && getWorld() instanceof ServerWorld world) {
+            for (ServerPlayerEntity player : world.getPlayers()) {
+                if (player.squaredDistanceTo(this) < 64 * 64) Progress.defeated(player, lord);
+            }
+        }
+    }
+
     @Override
     protected void dropLoot(DamageSource source, boolean causedByPlayer) {
         super.dropLoot(source, causedByPlayer);
-        dropStack(new net.minecraft.item.ItemStack(ModItems.HEART_SHARD, 2));
-        for (int i = 0; i < 2; i++) {
-            dropStack(new net.minecraft.item.ItemStack(ModItems.ARTIFACTS.get(random.nextInt(ModItems.ARTIFACTS.size()))));
+        int lord = Lords.indexOf(this);
+        int times = apex ? 2 : 1;
+        dropStack(new net.minecraft.item.ItemStack(ModItems.HEART_SHARD, 2 * times));
+        dropStack(new net.minecraft.item.ItemStack(ModItems.ARTIFACT_DUST, 6 * times));
+        for (int i = 0; i < 2 * times; i++) {
+            dropStack(Rarity.roll(new net.minecraft.item.ItemStack(ModItems.ARTIFACTS.get(random.nextInt(ModItems.ARTIFACTS.size()))),
+                    random, apex ? 3 : 1));
+        }
+        dropStack(new net.minecraft.item.ItemStack(ModItems.GEMS.get(random.nextInt(ModItems.GEMS.size()))));
+        if (lord >= 0) {
+            dropStack(new net.minecraft.item.ItemStack(ModItems.TROPHIES.get(lord)));
+            for (int i = 0; i < times; i++) {
+                dropStack(Rarity.roll(new net.minecraft.item.ItemStack(ArmorSets.ITEMS.get((lord + 1) * 4 + random.nextInt(4))),
+                        random, apex ? 3 : 1));
+            }
         }
     }
 
@@ -126,7 +176,9 @@ public abstract class LordEntity extends SpiderEntity {
             world.spawnParticles(ParticleTypes.CRIT, getX(), getBodyY(1), getZ(), 2, 0.8, 0.2, 0.8, 0.1);
             return;
         }
-        attackTick(world, getHealth() < getMaxHealth() / 2);
+        boolean phase2 = getHealth() < getMaxHealth() / 2;
+        attackTick(world, phase2);
+        if (apex && phase2 && age % 3 == 0 && staggeredTicks == 0) attackTick(world, true);
     }
 
     @Override

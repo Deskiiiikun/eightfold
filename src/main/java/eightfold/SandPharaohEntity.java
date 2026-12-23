@@ -33,6 +33,7 @@ public class SandPharaohEntity extends LordEntity {
     @Override
     protected void attackTick(ServerWorld world, boolean phase2) {
         LivingEntity target = getTarget();
+        scarabTick(world);
         if (tiles > 0) {
             tiles--;
             if (tiles % 6 == 0) {
@@ -59,8 +60,42 @@ public class SandPharaohEntity extends LordEntity {
             tiles = 100;
             gold = getPos();
             violet = target.getPos().add(random.nextInt(9) - 4, 0, random.nextInt(9) - 4);
-            if (phase2) heal(25); // scarabs
+            if (phase2) summonScarabs(world);
             cue(world, SoundEvents.ENTITY_EVOKER_PREPARE_ATTACK, 0.5f);
+        }
+    }
+
+    private final java.util.List<java.util.UUID> scarabs = new java.util.ArrayList<>();
+
+    private void summonScarabs(ServerWorld world) {
+        for (int i = 0; i < 4; i++) {
+            var scarab = net.minecraft.entity.EntityType.SILVERFISH.create(world);
+            if (scarab == null) continue;
+            double a = Math.PI / 2 * i;
+            scarab.refreshPositionAndAngles(getX() + Math.cos(a) * 11, getY() + 0.5, getZ() + Math.sin(a) * 11, 0, 0);
+            scarab.setCustomName(net.minecraft.text.Text.translatable("entity.eightfold.scarab"));
+            scarab.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 600));
+            world.spawnEntity(scarab);
+            scarabs.add(scarab.getUuid());
+        }
+    }
+
+    /** Scarabs crawl to the Pharaoh and feed him unless killed first. */
+    private void scarabTick(ServerWorld world) {
+        if (age % 5 != 0) return;
+        for (var it = scarabs.iterator(); it.hasNext(); ) {
+            if (!(world.getEntity(it.next()) instanceof net.minecraft.entity.mob.MobEntity scarab) || !scarab.isAlive()) {
+                it.remove();
+                continue;
+            }
+            scarab.setTarget(null);
+            scarab.getNavigation().startMovingTo(this, 1.0);
+            if (squaredDistanceTo(scarab) < 6) {
+                heal(30);
+                scarab.discard();
+                it.remove();
+                world.spawnParticles(ParticleTypes.HEART, getX(), getBodyY(1), getZ(), 6, 1, 0.3, 1, 0);
+            }
         }
     }
 
