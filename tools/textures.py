@@ -65,8 +65,8 @@ DK=ramp('14141c 242634 383c50 54607a 8894ac'); SIL=ramp('2a2c40 50546c 848ca4 c0
 PINK=ramp('3a0830 8a1060 d82890 ff70c0 ffd8f0')
 def grey(im):
     px=im.load()
-    for y in range(32):
-        for x in range(32):
+    for y in range(im.height):
+        for x in range(im.width):
             r,g,b,al=px[x,y]
             if al:
                 v=int(.3*r+.59*g+.11*b)*7//10; px[x,y]=(v+8,v+4,v,al)

@@ -1,4 +1,11 @@
 {
+  "item.eightfold.offhand_dagger": "خنجر الظل التاني",
+  "screen.eightfold.tester": "منيو التجربة",
+  "tester.eightfold.weapons": "كل الأسلحة مستوى %s",
+  "tester.eightfold.items": "المفاتيح والأدوات",
+  "tester.eightfold.level": "أقصى مستوى",
+  "tester.eightfold.clear": "امسح الزعماء",
+  "tester.eightfold.home": "ارجع للبداية",
   "set.eightfold.venom_stalker": "متعقب السم",
   "set.eightfold.venom_stalker.two": "قطعتين: +20% ضرر السم والحرير",
   "set.eightfold.venom_stalker.four": "4 قطع: هالة سم، والرفيق يضرهم أكتر 15%",

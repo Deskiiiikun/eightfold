@@ -1,4 +1,11 @@
 {
+  "item.eightfold.offhand_dagger": "Twin Shadow Dagger",
+  "screen.eightfold.tester": "Eightfold Tester",
+  "tester.eightfold.weapons": "All weapons T%s",
+  "tester.eightfold.items": "Keys and items",
+  "tester.eightfold.level": "Max level",
+  "tester.eightfold.clear": "Remove bosses",
+  "tester.eightfold.home": "Back to spawn",
   "set.eightfold.venom_stalker": "Venom Stalker",
   "set.eightfold.venom_stalker.two": "2: +20% Poison and Silk damage",
   "set.eightfold.venom_stalker.four": "4: poisons nearby foes; partner deals +15% to them",
