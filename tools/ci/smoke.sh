@@ -39,29 +39,46 @@ client() { # $1 = log name, rest = gradle args
 stop_client() { kill $CLIENT 2>/dev/null; pkill -f KnotClient; pkill -f DevLaunchInjector; sleep 3; }
 window() { xdotool search --name 'Minecraft' 2>/dev/null | head -1; }
 
-client title.log
-for i in $(seq 1 150); do grep -q 'Sound engine started' title.log && break; sleep 2; done
-sleep 30; shot 1_title
-stop_client
-
+python3 - <<'PY'
+import gzip
+p='run/saves/world/level.dat'
+d=gzip.open(p).read()
+k=b'\x01\x00\x0dallowCommands'
+d=d.replace(k+b'\x00', k+b'\x01')
+open(p,'wb').write(gzip.compress(d))
+PY
 client world.log -Pquickplay=world
 for i in $(seq 1 150); do grep -q 'Sound engine started' world.log && break; sleep 2; done
-sleep 40; shot 2_loading
-W=$(window); [ -n "$W" ] && xdotool windowsize "$W" 1280 720 windowmove "$W" 0 0; sleep 3
-if ! grep -q 'joined the game' world.log; then
-  # "experimental settings" confirmation: the left button proceeds
-  xdotool mousemove 488 492 click 1; sleep 3; shot 3_confirm
-  for i in $(seq 1 60); do grep -q 'joined the game' world.log && break; sleep 3; done
-fi
-sleep 45; shot 4_joined
-xdotool key Escape; sleep 2; shot 5_escape; xdotool key Escape; sleep 1
-xdotool key k; sleep 4; shot 6_character; xdotool key Escape; sleep 1
-xdotool key g; sleep 4; shot 7_codex; xdotool key Escape; sleep 1
-xdotool key e; sleep 4; shot 8_inventory; xdotool key Escape; sleep 1
-sleep 10; shot 9_later
+sleep 35
+W=$(window); [ -n "$W" ] && xdotool windowsize "$W" 1280 720 windowmove "$W" 0 0; sleep 4
+click() { xdotool mousemove "$1" "$2"; sleep 1; xdotool click 1; sleep "${3:-3}"; }
+press() { xdotool key "$1"; sleep "${2:-2}"; }
+cmd() { press t 1; xdotool type --delay 40 "$1"; sleep 1; press Return 2; }
+click 798 272 5          # "I know what I'm doing"
+for i in $(seq 1 60); do grep -q 'joined the game' world.log && break; sleep 3; done
+sleep 50; shot 01_haven
+press F5 1; press F5 3; shot 02_haven_front; press F5 2
+press e 3; shot 03_creative; click 118 28 3; shot 04_tester; press Escape
+i=5
+for w in silk_katana shadow_daggers rift_grimoire volcanic_hammer frost_halberd venom_spear storm_staff sun_chakram fang_scythe grapple_gauntlets; do
+  cmd "/item replace entity @s weapon.mainhand with eightfold:$w"
+  shot "$(printf %02d $i)_${w}_first"; press F5 1; press F5 2; shot "$(printf %02d $i)_${w}_front"; press F5 1
+  i=$((i+1))
+done
+for p in helmet:head chestplate:chest leggings:legs boots:feet; do cmd "/item replace entity @s armor.${p#*:} with eightfold:eclipse_${p%:*}"; done
+press F5 1; press F5 2; shot 15_armor; press F5 1
+press k 4; shot 16_character; press Escape
+press g 4; shot 17_codex; press Escape
+cmd "/gamemode survival"; press e 4; shot 18_inventory; press Escape; cmd "/gamemode creative"
+for b in forest_fang frost_queen eclipse_empress spider_partner; do
+  cmd "/kill @e[type=!player,type=!eightfold:haven_npc]"
+  cmd "/tp @s 200 150 200 0 15"; cmd "/fill 190 140 190 210 140 215 stone"; cmd "/tp @s 200 141 195 0 5"
+  cmd "/summon eightfold:$b 200 141 203 {NoAI:1b,Rotation:[180f,0f]}"; sleep 3; shot "20_$b"
+done
+cmd "/execute in eightfold:shifting_halls run tp @s 0 70 0"; sleep 15; shot 25_halls_raw
 stop_client
-for f in title.log world.log; do
+for f in world.log; do
   echo "=================== $f PROBLEMS ==================="
   grep -nE 'ERROR|WARN|Exception|^\s+at eightfold|Caused by|Missing|missing|Unable|Failed|joined the game' $f | grep -vE 'narrator|flite|Realms|realms|OpenAL|userProperties|Yggdrasil|401' | head -120
 done
-grep -A40 -E 'Crash Report|crash report' server.log title.log world.log | head -80
+grep -A40 -E 'Crash Report|crash report' server.log world.log | head -80
