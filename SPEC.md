@@ -1,0 +1,34 @@
+# Eightfold - rules and decisions
+
+## Project
+Minecraft Java 1.21.1 Fabric RPG mod inspired by Spider Riders. Repo Deskiiiikun/eightfold (private).
+Goal: a complete, premium, balanced journey with visible progression and VFX. Owner writes Egyptian Arabic; reply in it.
+Plan doc (Claude Doc): https://claude.ai/artifact/LsisJpmrUzGEmVLJeDAjL2
+
+## Owner's rules
+- One consistent design, no "AI slop". Vanilla / pixel-art GUI (real inventory slots, RLCraft / Prominence feel).
+- Free to diverge from the original blueprint and add ideas; very hard features may be dropped.
+- Solo play is the main mode; MMO/RPG, roguelike and indie elements for variety.
+- Use the models from the old 1.10.3 pack (bosses, scorpion, partner, NPCs); the rest of that old mod is weak.
+- Bosses are not just hitting: 2 or 3 phases with tasks mid-fight (mine, sneak, take cover, QTE).
+- More armor sets and artifacts with thoughtful passives and builds; armor is white and glows when its 2/4-piece bonus is active.
+- Save tokens. Clean code that works. Build phase by phase; gameplay testing is one final phase.
+- The owner's computer has limited internet and disk: everything is built in the cloud (GitHub Actions).
+
+## Current decisions
+- Current: compile check (build.yml) after each phase; smoke.yml (in-game run) is manual, final phase only.
+  Old: "no testing of any kind until the end" (conflicts with CLAUDE.md "verify by building").
+- English and Arabic lang rows go in tools/lang_extra.txt (key|en|ar). Asset scripts, in order:
+  textures.py, data.py, content.py, then `python3 -I tools/models.py <old-pack-dir>`.
+- Rigs: assets/eightfold/rigs/*.json loaded by RigModel. Boss tasks: BossTask.create(lord, gate).
+- Commits that should not build use [skip ci].
+
+## Phases
+1. [done] New rigs + shield-gate/task engine.
+2. [done] Nine bosses' tasks, phases, slam telegraph, screen shake, arena landmarks.
+3. [next] White armor sets that glow on 2/4 pieces (about 12, unique passives); artifacts Core/Crown/Fang/Seal with 2/4 bonuses; builds.
+4. Vanilla-style GUI: artifact/ring/necklace slots in inventory, skill tree like Advancements, Codex book, tester tabs.
+5. Journey: spider ability per Lord, Shifting Halls runs (keys, objectives, boons, curses), Echoes meta currency,
+   Heat levels, challenges, boss records, bounties.
+6. Testing: build, smoke run, fix, balance, deliver jar. Balance targets are in the plan doc (journey ~15 h,
+   fights 3-7 min, no one-shots).

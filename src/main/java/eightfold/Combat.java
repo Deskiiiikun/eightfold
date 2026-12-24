@@ -47,6 +47,7 @@ public final class Combat {
     public static void init() {
         PayloadTypeRegistry.playC2S().register(DodgePayload.ID, DodgePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(StatusPayload.ID, StatusPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(ShakePayload.ID, ShakePayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(DodgePayload.ID,
                 (payload, context) -> dodge(context.player(), payload.x(), payload.z()));
 

@@ -54,12 +54,57 @@ public final class Structures {
             Build.fill(world, p, 0, 1, 0, 1, 5, 1, trim);
             Build.set(world, p.up(6), Blocks.SHROOMLIGHT);
         }
+        decorate(world, c, lord, random);
         Build.set(world, c.up(), ModBlocks.SEAL_PEDESTAL.getDefaultState().with(ModBlocks.LORD, lord));
         for (int i = 0; i < 5; i++) {
             double a = random.nextDouble() * Math.PI * 2;
             double d = 30 + random.nextDouble() * 28;
             nest(world, Build.ground(world, c.getX() + (int) (Math.cos(a) * d), c.getZ() + (int) (Math.sin(a) * d)));
         }
+    }
+
+    /** Each territory gets its own landmarks around the rim, clear of the fighting ring. */
+    private static void decorate(ServerWorld world, BlockPos c, int lord, Random random) {
+        for (int i = 0; i < 12; i++) {
+            double a = Math.PI * 2 * i / 12 + Math.PI / 12;
+            BlockPos p = c.add((int) Math.round(Math.cos(a) * 19), 0, (int) Math.round(Math.sin(a) * 19));
+            int tall = 3 + random.nextInt(4);
+            switch (lord) {
+                case 0 -> { // old trees wrapped in web
+                    column(world, p, tall, Blocks.MOSSY_COBBLESTONE, Blocks.FLOWERING_AZALEA_LEAVES);
+                    Build.fill(world, p.up(tall), -1, 1, 0, 1, -1, 1, Blocks.OAK_LEAVES);
+                }
+                case 1 -> { // broken wind towers
+                    column(world, p, tall + 4, Blocks.STONE_BRICKS, Blocks.SEA_LANTERN);
+                    Build.set(world, p.up(tall + 6), Blocks.COBWEB);
+                }
+                case 2 -> { // lava wells
+                    Build.fill(world, p, -1, 1, 0, 0, -1, 1, Blocks.POLISHED_BLACKSTONE);
+                    Build.set(world, p, Blocks.LAVA);
+                    column(world, p.add(2, 0, 0), tall, Blocks.BASALT, Blocks.MAGMA_BLOCK);
+                }
+                case 3 -> column(world, p, tall + 2, Blocks.CUT_COPPER, Blocks.LIGHTNING_ROD);
+                case 4 -> { // ice spikes
+                    column(world, p, tall + 3, Blocks.PACKED_ICE, Blocks.BLUE_ICE);
+                    column(world, p.add(1, 0, 0), tall, Blocks.PACKED_ICE, Blocks.PACKED_ICE);
+                }
+                case 5 -> { // shards hanging over the void
+                    Build.fill(world, p.up(4 + tall), 0, 1, 0, 2, 0, 1, Blocks.OBSIDIAN);
+                    Build.set(world, p.up(3 + tall), Blocks.CRYING_OBSIDIAN);
+                }
+                case 6 -> column(world, p, tall + 3, Blocks.CUT_SANDSTONE, Blocks.GOLD_BLOCK);
+                case 7 -> column(world, p, i % 2 == 0 ? 8 : 4, Blocks.OBSIDIAN, i % 2 == 0 ? Blocks.GOLD_BLOCK : Blocks.CRYING_OBSIDIAN);
+                default -> { // ribs
+                    column(world, p, tall, Blocks.BONE_BLOCK, Blocks.BONE_BLOCK);
+                    Build.set(world, p.add((int) Math.round(-Math.cos(a)), tall, (int) Math.round(-Math.sin(a))), Blocks.BONE_BLOCK);
+                }
+            }
+        }
+    }
+
+    private static void column(ServerWorld world, BlockPos base, int height, Block body, Block cap) {
+        for (int y = 1; y <= height; y++) Build.set(world, base.up(y), body);
+        Build.set(world, base.up(height + 1), cap);
     }
 
     private static Block accentFloor(Block accent, Block floor) {

@@ -48,6 +48,8 @@ public abstract class LordEntity extends SpiderEntity {
     private int webTimer = 400, webTicks, webPresses;
     private boolean wasSneaking;
     private java.util.UUID webbed;
+    private int slamTimer = 200, slamTicks;
+    private Vec3d slamAt;
 
     protected LordEntity(EntityType<? extends LordEntity> type, World world, BossBar.Color color) {
         super(type, world);
@@ -255,6 +257,7 @@ public abstract class LordEntity extends SpiderEntity {
         boolean phase2 = phase() >= 2;
         attackTick(world, phase2);
         if (phase2) webGrab(world);
+        slam(world);
         if (phase() >= 3 && age % 2 == 0 || apex && phase2 && age % 3 == 0) attackTick(world, true);
     }
 
@@ -266,6 +269,7 @@ public abstract class LordEntity extends SpiderEntity {
             p.networkHandler.sendPacket(new SubtitleS2CPacket(net.minecraft.text.Text.translatable("intro.eightfold." + Lords.NAMES[Math.max(0, Lords.indexOf(this))])));
         }
         cue(world, SoundEvents.ENTITY_WARDEN_EMERGE, 1.2f);
+        shake(world, 24, 1.5f);
     }
 
     private void startTask(ServerWorld world) {
@@ -308,6 +312,7 @@ public abstract class LordEntity extends SpiderEntity {
             circle(world, getPos(), 4, ParticleTypes.FLASH);
             world.spawnParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getBodyY(0.5), getZ(), 1, 0, 0, 0, 0);
             cue(world, SoundEvents.ENTITY_WITHER_BREAK_BLOCK, 0.7f);
+            shake(world, 16, 2.5f);
             for (ServerPlayerEntity p : BossTask.players(this, world)) {
                 p.sendMessage(net.minecraft.text.Text.translatable("task.eightfold.broken"), true);
             }
@@ -359,6 +364,39 @@ public abstract class LordEntity extends SpiderEntity {
         webPresses = 0;
         wasSneaking = p.isSneaking();
         cue(world, SoundEvents.ENTITY_SPIDER_AMBIENT, 0.5f);
+    }
+
+    protected void shake(ServerWorld world, int ticks, float strength) {
+        for (ServerPlayerEntity p : BossTask.players(this, world)) {
+            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new ShakePayload(ticks, strength));
+        }
+    }
+
+    /** A marked circle that fills, then bursts: move out before it does. */
+    private void slam(ServerWorld world) {
+        if (slamTicks > 0) {
+            slamTicks--;
+            if (slamTicks % 3 == 0) {
+                circle(world, slamAt, 3.5, ParticleTypes.CRIT);
+                circle(world, slamAt, 3.5 * (30 - slamTicks) / 30, ParticleTypes.SMOKE);
+            }
+            if (slamTicks > 0) return;
+            for (ServerPlayerEntity p : BossTask.players(this, world)) {
+                if (flatDistance(p.getPos(), slamAt) < 3.5 && Math.abs(p.getY() - slamAt.y) < 2.5 && hurt(p, 9f)) {
+                    p.addVelocity(0, 0.6, 0);
+                    p.velocityModified = true;
+                }
+            }
+            world.spawnParticles(ParticleTypes.EXPLOSION, slamAt.x, slamAt.y + 0.5, slamAt.z, 6, 1.5, 0.3, 1.5, 0);
+            world.playSound(null, slamAt.x, slamAt.y, slamAt.z, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.HOSTILE, 1.4f, 0.6f);
+            shake(world, 8, 1.6f);
+            return;
+        }
+        if (--slamTimer > 0 || !(getTarget() instanceof ServerPlayerEntity p)) return;
+        slamTimer = 260 - phase() * 50;
+        slamAt = p.getPos();
+        slamTicks = 30;
+        cue(world, SoundEvents.ENTITY_EVOKER_PREPARE_ATTACK, 0.7f);
     }
 
     @Override

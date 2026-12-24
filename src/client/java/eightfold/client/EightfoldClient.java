@@ -26,6 +26,7 @@ public class EightfoldClient implements ClientModInitializer {
         KeyBinding codex = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.eightfold.codex", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.eightfold"));
         Hud.init();
+        CameraShake.init();
         DamageRenderer.init();
         InventoryPanel.init();
         TitleHook.init();

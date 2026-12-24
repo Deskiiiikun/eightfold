@@ -1,5 +1,5 @@
 name: smoke
-on: [push, workflow_dispatch]
+on: [workflow_dispatch]  # gameplay smoke test: final testing phase only
 jobs:
   smoke:
     runs-on: ubuntu-24.04
