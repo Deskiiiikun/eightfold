@@ -56,6 +56,7 @@ public final class Tester {
                     .getEntitiesByClass(LordEntity.class, player.getBoundingBox().expand(80), e -> true)
                     .forEach(LordEntity::discard);
             case ITEMS -> {
+                ModItems.ACCESSORIES.forEach(item -> player.getInventory().offerOrDrop(new ItemStack(item)));
                 for (Item item : List.of(ModItems.DORMANT_MANACLE, ModItems.COMBAT_FLASK, ModItems.AWAKENING_CORE,
                         ModItems.HEART_CRYSTAL, ModItems.HAVEN_SEED)) {
                     player.getInventory().offerOrDrop(new ItemStack(item));

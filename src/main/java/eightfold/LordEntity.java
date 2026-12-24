@@ -164,6 +164,7 @@ public abstract class LordEntity extends SpiderEntity {
             dropStack(Rarity.roll(new net.minecraft.item.ItemStack(ModItems.ARTIFACTS.get(random.nextInt(ModItems.ARTIFACTS.size()))),
                     random, apex ? 3 : 1));
         }
+        dropStack(new net.minecraft.item.ItemStack(ModItems.ACCESSORIES.get(random.nextInt(ModItems.ACCESSORIES.size()))));
         dropStack(new net.minecraft.item.ItemStack(ModItems.GEMS.get(random.nextInt(ModItems.GEMS.size()))));
         if (lord >= 0) {
             dropStack(new net.minecraft.item.ItemStack(ModItems.TROPHIES.get(lord)));

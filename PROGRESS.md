@@ -1,9 +1,15 @@
 # Progress (newest first)
 
+## 2026-12-24 - Phase 3: gear
+- Did: white armor with coloured glow at 2/4 pieces and motes at 4; sets Thorn Warden and Shadow Wrap; six rings/amulets (gear slots 4-5); boss drops.
+- Files: ArmorSets, AccessoryItem, Combat, SetEffects, Progress, ProgressState, Npcs, Tester, LordEntity, ModItems, client/ArmorGlow, tools/content.py, lang_extra.txt.
+- Verified: compile check by build.yml on this commit.
+- Next: phase 4 (vanilla-style GUI, including slots 4-5 which the old panel does not show).
+
 ## 2026-12-24 - Phase 2: fight feel and arenas
 - Did: ground-slam telegraph, screen shake payload, per-Lord arena landmarks; smoke.yml now manual; added SPEC.md/PROGRESS.md.
 - Files: LordEntity, ShakePayload, client/CameraShake, Combat, EightfoldClient, Structures, smoke.yml.
-- Verified: see next entry's build note.
+- Verified: compiles, phases 1 and 2 (build run 51590616013).
 - Next: phase 3 (gear).
 
 ## 2026-12-24 - Phase 1: rigs and boss tasks (commit 7182078)

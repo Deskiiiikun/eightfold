@@ -46,6 +46,10 @@ public final class SetEffects {
                         target.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 40));
                     }
                 }
+                if (last != null && last.squaredDistanceTo(player.getPos()) < 0.001 && server.getTicks() % 40 == 0
+                        && ArmorSets.pieces(player, ArmorSets.THORNWARDEN) >= 2) {
+                    player.heal(1);
+                }
                 if (server.getTicks() % 240 == 0 && Progress.pieces(player, Progress.FROST) >= 4) {
                     player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 240, 1));
                     SHIELDED.add(id);

@@ -90,6 +90,9 @@ public final class ModItems {
 
     public static final java.util.List<Item> ARTIFACTS = createArtifacts();
 
+    public static final java.util.List<Item> ACCESSORIES = java.util.stream.IntStream.range(0, AccessoryItem.IDS.length)
+            .mapToObj(i -> add(AccessoryItem.IDS[i], new AccessoryItem(i, new Item.Settings().maxCount(1)))).toList();
+
     public static final java.util.List<Item> KEYS = java.util.List.of(
             FANG_KEY, SKY_KEY, MAGMA_KEY, STORM_KEY, FROST_KEY, RIFT_KEY, SAND_KEY, ECLIPSE_KEY, NINTH_KEY);
 
@@ -147,6 +150,7 @@ public final class ModItems {
                     entries.add(HEART_SHARD);
                     entries.add(HEART_CRYSTAL);
                     ARTIFACTS.forEach(entries::add);
+                            ACCESSORIES.forEach(entries::add);
                     entries.add(ARTIFACT_DUST);
                     entries.add(CHAOS_COCOON);
                     GEMS.forEach(entries::add);

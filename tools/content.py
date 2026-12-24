@@ -123,12 +123,36 @@ for i, n in enumerate(LORDS):
     for x, y in [(7, 2), (8, 2), (6, 3), (7, 3), (8, 3), (9, 3), (7, 4), (8, 4)]: px(im, x, y, LORD_PAL[i][3 if y < 4 else 2])
     item(n + '_trophy', im)
 
+for i, name in enumerate(['glass_ring', 'leech_ring', 'gambler_coin', 'phoenix_charm', 'hunter_eye', 'echo_pendant']):
+    pal = [ICE, RED, GOLD, RED, POI, VIO][i]
+    im = new(16)
+    if i < 3:
+        for x in range(16):
+            for y in range(16):
+                d = ((x - 7.5) ** 2 + (y - 9) ** 2) ** 0.5
+                if 3 <= d < 5.5: px(im, x, y, GOLD[1] if d >= 4.8 or d < 3.6 else GOLD[3])
+        for x, y in diamond(7, 3, 2): px(im, x, y, pal[3])
+        px(im, 7, 2, pal[4])
+    else:
+        for y in range(1, 7):
+            px(im, 1 + y, y, GOLD[2]); px(im, 14 - y, y, GOLD[2])
+        for x, y in diamond(7, 10, 4): px(im, x, y, pal[2])
+        for x, y in diamond(7, 10, 2): px(im, x, y, pal[4])
+    item(name, im)
 # ---------------------------------------------------------------- armour
 SETS = [("silkweave", ramp('3a4850 5c747c 88a8ac bcd8d8 f0ffff'), TEAL), ("mossfang", MOSS, POI),
         ("skystrider", ramp('1c3458 2c5888 4484b8 78b8e0 d0f0ff'), BOLT), ("magmaplate", ramp('180c0c 301816 4c2620 6c3a2c 90543c'), RED),
         ("stormstride", ramp('26222c 403a4c 5c546c 847c98 b4acc8'), BOLT), ("frostmonarch", ICE, SILK),
         ("riftphantom", ramp('0c0814 1a102c 2a1a46 402a68 5c4090'), VIO), ("sunforged", GOLD, TEAL),
-        ("eclipse", ramp('100818 241030 3c1a4c 602c70 8c4898'), GOLD), ("hollow", ramp('504c3c 787258 a49c7c ccc4a0 f4eccc'), VIO)]
+        ("eclipse", ramp('100818 241030 3c1a4c 602c70 8c4898'), GOLD), ("hollow", ramp('504c3c 787258 a49c7c ccc4a0 f4eccc'), VIO),
+        ("thornwarden", MOSS, POI), ("shadowwrap", DEEP, VIO)]
+# same colours as ArmorSets.COLORS
+GLOW = [rgb(h) for h in '5fe8d0 8be04a 6cc8ff ff6a2a ffe14a a8e8ff c87aff ffc23a ff5ac8 d8d09a 3ad46a 8a5cff'.split()]
+WHITE = ramp('5a5e68 8c919c b9bec8 dde1e8 f7f9fc')
+
+def trim(style, x, y):
+    return [y % 5 == 2, (x + y) % 6 == 0, x % 4 == 1 and y % 3 != 0, abs(x % 8 - 4) == y % 5,
+            (x // 2 + y // 2) % 4 == 0 and (x + y) % 2 == 0, x % 6 == 2 or y == 1][style % 6]
 ICONS = {
     'helmet': ['................', '................', '................', '.....000000.....', '...0044443300...', '..044333333320..',
                '..043333333220..', '..033a3333a220..', '..0320000002 0..', '..0320....0220..', '..000......000..'],
@@ -138,7 +162,9 @@ ICONS = {
                  '...0330..0220...', '...0330..0220...', '...0320..0210...', '...0320..0210...', '...0000..0000...'],
     'boots': ['................'] * 6 + ['..0000....0000..', '..0440....0430..', '..0330....0320..', '..0aa0....0aa0..', '.03330....03220.',
               '.02220....02210.', '.00000....00000.']}
-for name, pal, acc in SETS:
+for index, (name, _, _) in enumerate(SETS):
+    pal, hue = WHITE, GLOW[index]
+    acc = [tuple(int(c * k) for c in hue[:3]) + (255,) for k in (0.35, 0.5, 0.65, 0.85, 1.0)]
     for piece, rows in ICONS.items():
         im = new(16)
         for y, row in enumerate(rows):
@@ -149,7 +175,8 @@ for name, pal, acc in SETS:
         item(f'{name}_{piece}', im)
     # worn layers: paint the vanilla armour UV regions
     for layer in (1, 2):
-        im = new(64, 32); rnd = random.Random(hash(name) & 0xffff)
+        im = new(64, 32); rnd = random.Random(name)
+        glow, full = new(64, 32), new(64, 32)
         def part(u, v, w, h, d, top=0, bottom=None, band=None):
             bottom = h if bottom is None else bottom
             faces = [(u, v + d + top, d, bottom - top), (u + d, v + d + top, w, bottom - top),
@@ -159,13 +186,18 @@ for name, pal, acc in SETS:
                 for y in range(fh):
                     for x in range(fw):
                         edge = y == fh - 1 or x == 0 or x == fw - 1
-                        px(im, fx + x, fy + y, pal[1] if edge else pal[3] if y == 0 else pal[rnd.choice((2, 2, 2, 3))])
+                        px(im, fx + x, fy + y, pal[1] if edge else pal[4] if y == 0 else pal[rnd.choice((3, 3, 3, 4))])
+                        if trim(index, x, y):
+                            px(im, fx + x, fy + y, pal[2]); px(glow, fx + x, fy + y, hue); px(full, fx + x, fy + y, hue)
+                        else:
+                            px(full, fx + x, fy + y, tuple(c * (7 if edge else 3) // 20 for c in hue[:3]) + (255,))
                 if band is not None and band < fh:
-                    for x in range(fw): px(im, fx + x, fy + band, acc[3 if x % 4 == 1 else 2])
+                    for x in range(fw):
+                        px(im, fx + x, fy + band, pal[1]); px(glow, fx + x, fy + band, hue); px(full, fx + x, fy + band, hue)
         if layer == 1:
             part(0, 0, 8, 8, 8, band=2)           # head
             for x in range(10, 14):
-                for y in range(12, 16): px(im, x, y, (0, 0, 0, 0))   # face opening
+                for y in range(12, 16): [px(t, x, y, (0, 0, 0, 0)) for t in (im, glow, full)]   # face opening
             px(im, 11, 9, acc[4]); px(im, 12, 9, acc[4])
             part(16, 16, 8, 12, 4, band=8)        # body
             for x, y in ((23, 23), (24, 23), (23, 24), (24, 24)): px(im, x, y, acc[3])
@@ -175,6 +207,8 @@ for name, pal, acc in SETS:
             part(16, 16, 8, 12, 4, top=7, band=0)      # belt
             part(0, 16, 4, 12, 4, bottom=9, band=6)    # legs
         save(im, f'models/armor/{name}_layer_{layer}.png')
+        save(glow, f'models/armor/{name}_glow_{layer}.png')
+        save(full, f'models/armor/{name}_full_{layer}.png')
 
 # ---------------------------------------------------------------- the five keepers (player-layout skins)
 def skin(robe, trim, hair, skin_c, eyes, beard=False, hood=False):

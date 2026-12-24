@@ -40,6 +40,7 @@ public final class Combat {
     private static final Map<UUID, Long> OVERDRIVE = new HashMap<>();
     private static final Map<UUID, Integer> KILLS = new HashMap<>();
     private static final Map<UUID, Long> THORNS = new HashMap<>();
+    private static final Map<UUID, Long> ROOTS = new HashMap<>(), PHOENIX = new HashMap<>();
     private static final java.util.Set<UUID> SURE_CRIT = new java.util.HashSet<>();
 
     private Combat() {}
@@ -76,7 +77,29 @@ public final class Combat {
                 player.getServerWorld().spawnParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 0.5,
                         player.getZ(), 40, 1.5, 0.2, 1.5, 0.05);
             }
+            // Thorn Warden: whoever strikes you is rooted
+            if (entity instanceof ServerPlayerEntity player && source.getAttacker() != null
+                    && ArmorSets.pieces(player, ArmorSets.THORNWARDEN) >= 4
+                    && ROOTS.getOrDefault(player.getUuid(), 0L) <= now) {
+                ROOTS.put(player.getUuid(), now + 100);
+                for (LivingEntity target : targetsAround(player, 4)) {
+                    target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 40, 6));
+                }
+                player.getServerWorld().spawnParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 0.3,
+                        player.getZ(), 40, 2, 0.2, 2, 0);
+            }
             return true;
+        });
+        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
+            if (!(entity instanceof ServerPlayerEntity player) || !AccessoryItem.worn(player, AccessoryItem.PHOENIX)) return true;
+            long now = player.getWorld().getTime();
+            if (PHOENIX.getOrDefault(player.getUuid(), 0L) > now) return true;
+            PHOENIX.put(player.getUuid(), now + 6000);
+            player.setHealth(player.getMaxHealth() * 0.3f);
+            IFRAMES.put(player.getUuid(), now + 40);
+            player.getServerWorld().spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1,
+                    player.getZ(), 60, 0.5, 0.8, 0.5, 0.3);
+            return false;
         });
 
         HeartCrystalItem.init();
@@ -149,6 +172,10 @@ public final class Combat {
             player.addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, 40));
             SURE_CRIT.add(player.getUuid());
         }
+        if (ArmorSets.pieces(player, ArmorSets.SHADOWWRAP) >= 4) {
+            player.addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, 40));
+            AMBUSH.add(player.getUuid());
+        }
         IFRAMES.put(player.getUuid(), now + IFRAME_TICKS);
         Abilities.onDodge(player);
         sync(player);
@@ -180,7 +207,7 @@ public final class Combat {
     /** Deals a hit from the player, ignoring the usual hurt cooldown so follow-ups land. */
     public static void hit(ServerPlayerEntity player, LivingEntity target, float amount) {
         target.timeUntilRegen = 0;
-        float dealt = amount * Progress.damageMultiplier(player) * aspectBonus(player);
+        float dealt = amount * Progress.damageMultiplier(player) * aspectBonus(player) * situational(player, target);
         float before = target.getHealth();
         target.damage(player.getDamageSources().playerAttack(player), dealt);
         DamageNumbers.show(player, target, before - target.getHealth());
@@ -188,11 +215,32 @@ public final class Combat {
         gems(player, target, amount);
     }
 
+    /** Bonuses that depend on the target or on the moment. */
+    private static float situational(ServerPlayerEntity player, LivingEntity target) {
+        float bonus = 1;
+        if (ArmorSets.pieces(player, ArmorSets.SHADOWWRAP) >= 2) {
+            Vec3d facing = Vec3d.fromPolar(0, target.getBodyYaw());
+            Vec3d toPlayer = player.getPos().subtract(target.getPos()).multiply(1, 0, 1).normalize();
+            if (facing.dotProduct(toPlayer) < -0.4) bonus += 0.25f;
+        }
+        if (AMBUSH.remove(player.getUuid())) bonus += 0.6f;
+        if (AccessoryItem.worn(player, AccessoryItem.HUNTER) && target.getHealth() >= target.getMaxHealth() * 0.9f) bonus += 0.3f;
+        if (AccessoryItem.worn(player, AccessoryItem.GAMBLER)) {
+            float roll = player.getRandom().nextFloat();
+            if (roll < 0.15f) bonus *= 2;
+            else if (roll < 0.25f) bonus *= 0.5f;
+        }
+        return bonus;
+    }
+
+    private static final java.util.Set<UUID> AMBUSH = new java.util.HashSet<>();
+
     private static float aspectBonus(ServerPlayerEntity player) {
         return player.getMainHandStack().getOrDefault(ModItems.ASPECT, 0) == 1 ? 1.15f : 1f;
     }
 
     private static final Map<UUID, Integer> HITS = new HashMap<>();
+    private static final Map<UUID, Integer> ECHOES = new HashMap<>();
     private static boolean echoing;
 
     /** Multistrike, Chain Arc and elemental infusions; guarded so they cannot feed each other. */
@@ -209,6 +257,11 @@ public final class Combat {
                 player.getServerWorld().spawnParticles(ParticleTypes.ELECTRIC_SPARK, o.getX(), o.getBodyY(0.5), o.getZ(), 10, 0.2, 0.4, 0.2, 0.05);
             });
         }
+        if (AccessoryItem.worn(player, AccessoryItem.ECHO) && target.isAlive()
+                && ECHOES.merge(player.getUuid(), 1, Integer::sum) % 3 == 0) {
+            hit(player, target, amount * 0.5f);
+        }
+        if (AccessoryItem.worn(player, AccessoryItem.LEECH)) player.heal(Math.min(1.5f, amount * 0.04f));
         Element infusion = Gems.infusion(weapon);
         if (infusion != null) applyElement(player, target, infusion, amount);
         if (ArmorSets.pieces(player, ArmorSets.MOSSFANG) >= 4 && target.isAlive()) {

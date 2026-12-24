@@ -16,7 +16,7 @@ public class ProgressState extends PersistentState {
     public static final class Entry {
         public int level, xp;
         public int[] ranks = new int[5];
-        public ItemStack[] gear = new ItemStack[4];
+        public ItemStack[] gear = new ItemStack[6];
         /** bit per Lord defeated */
         public int defeated;
         /** bit per branch whose keystone is active (two at most) */
@@ -62,7 +62,7 @@ public class ProgressState extends PersistentState {
             entry.xp = tag.getInt("Xp");
             int[] ranks = tag.getIntArray("Ranks");
             System.arraycopy(ranks, 0, entry.ranks, 0, Math.min(ranks.length, 5));
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < entry.gear.length; i++) {
                 if (tag.contains("Art" + i)) {
                     entry.gear[i] = ItemStack.fromNbt(lookup, tag.getCompound("Art" + i)).orElse(ItemStack.EMPTY);
                 }
@@ -84,7 +84,7 @@ public class ProgressState extends PersistentState {
             tag.putInt("Level", entry.level);
             tag.putInt("Xp", entry.xp);
             tag.putIntArray("Ranks", entry.ranks);
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < entry.gear.length; i++) {
                 if (!entry.gear[i].isEmpty()) tag.put("Art" + i, entry.gear[i].encode(lookup));
             }
             tag.putInt("Defeated", entry.defeated);

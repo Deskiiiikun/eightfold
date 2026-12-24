@@ -231,7 +231,8 @@ public final class Npcs {
         int defeated = Progress.of(player).defeated;
         Dialogue.Menu menu = new Dialogue.Menu(tr("kael"), tr("kael.armor_line", 24));
         for (int set = 0; set < ArmorSets.SETS.length; set++) {
-            if (set > 0 && !player.isCreative() && (defeated & 1 << (set - 1)) == 0) continue;
+            int lord = ArmorSets.UNLOCK[set];
+            if (lord >= 0 && !player.isCreative() && (defeated & 1 << lord) == 0) continue;
             int s = set;
             menu.add(Text.translatable("armorset.eightfold." + ArmorSets.SETS[set]), ArmorSets.ITEMS.get(set * 4 + 1), () -> {
                 Dialogue.Menu pieces = new Dialogue.Menu(tr("kael"), tr("kael.armor_line", 24));

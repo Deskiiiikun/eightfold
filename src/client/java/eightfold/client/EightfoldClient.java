@@ -27,6 +27,7 @@ public class EightfoldClient implements ClientModInitializer {
                 "key.eightfold.codex", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.eightfold"));
         Hud.init();
         CameraShake.init();
+        ArmorGlow.init();
         DamageRenderer.init();
         InventoryPanel.init();
         TitleHook.init();

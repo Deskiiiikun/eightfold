@@ -75,6 +75,7 @@ public final class Progress {
         }
         if (pieces(player, ECLIPSE) >= 2) bonus += 0.15f;
         if (of(player).keystone(SYMBIOSIS)) bonus -= 0.25f;
+        if (AccessoryItem.worn(player, AccessoryItem.GLASS)) bonus += 0.35f;
         return Math.max(0.1f, 1 + bonus);
     }
 
@@ -109,21 +110,24 @@ public final class Progress {
 
     /** Puts the artifact in its slot and hands back whatever was there. */
     public static ItemStack equip(ServerPlayerEntity player, ItemStack stack) {
-        if (!(stack.getItem() instanceof ArtifactItem item)) return ItemStack.EMPTY;
+        int slot;
+        if (stack.getItem() instanceof ArtifactItem artifact) slot = artifact.slot;
+        else if (stack.getItem() instanceof AccessoryItem accessory) slot = accessory.slot();
+        else return ItemStack.EMPTY;
         ProgressState.Entry entry = of(player);
-        ItemStack old = entry.gear[item.slot];
+        ItemStack old = entry.gear[slot];
         ItemStack worn = stack.copyWithCount(1);
-        if (!worn.contains(ModItems.STATS)) Rarity.roll(worn, player.getRandom(), 0);
-        entry.gear[item.slot] = worn;
+        if (stack.getItem() instanceof ArtifactItem && !worn.contains(ModItems.STATS)) Rarity.roll(worn, player.getRandom(), 0);
+        entry.gear[slot] = worn;
         refresh(player);
         dirty(player);
-        player.sendMessage(Text.translatable("message.eightfold.equipped", item.getName()).formatted(Formatting.GOLD), true);
+        player.sendMessage(Text.translatable("message.eightfold.equipped", stack.getName()).formatted(Formatting.GOLD), true);
         return old;
     }
 
     public static void unequip(ServerPlayerEntity player, int slot) {
         ProgressState.Entry entry = of(player);
-        if (slot < 0 || slot > 3 || entry.gear[slot].isEmpty()) return;
+        if (slot < 0 || slot >= entry.gear.length || entry.gear[slot].isEmpty()) return;
         player.getInventory().offerOrDrop(entry.gear[slot]);
         entry.gear[slot] = ItemStack.EMPTY;
         refresh(player);
@@ -142,7 +146,7 @@ public final class Progress {
         refresh(player);
     }
 
-    /** 0..4 buys a rank, -1 respecs, 10..14 toggles a keystone, 20..23 takes an artifact off. */
+    /** 0..4 buys a rank, -1 respecs, 10..14 toggles a keystone, 20..25 takes an artifact off. */
     private static void allocate(ServerPlayerEntity player, int branch) {
         ProgressState.Entry entry = of(player);
         if (branch >= 20) {
@@ -198,7 +202,7 @@ public final class Progress {
     /** Re-applies attribute bonuses; also run every second so armour and keystones stay current. */
     public static void refresh(ServerPlayerEntity player) {
         Stats stats = Stats.of(player);
-        modifier(player, EntityAttributes.GENERIC_MAX_HEALTH, Math.floor(stats.get(Stat.HEALTH)), EntityAttributeModifier.Operation.ADD_VALUE);
+        modifier(player, EntityAttributes.GENERIC_MAX_HEALTH, Math.floor(stats.get(Stat.HEALTH)) - (AccessoryItem.worn(player, AccessoryItem.GLASS) ? 6 : 0), EntityAttributeModifier.Operation.ADD_VALUE);
         modifier(player, EntityAttributes.GENERIC_ARMOR_TOUGHNESS, stats.get(Stat.TOUGHNESS), EntityAttributeModifier.Operation.ADD_VALUE);
         modifier(player, EntityAttributes.GENERIC_MOVEMENT_SPEED, stats.get(Stat.SPEED) / 100, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         modifier(player, EntityAttributes.GENERIC_ATTACK_SPEED, stats.get(Stat.ATK_SPEED) / 100, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE);

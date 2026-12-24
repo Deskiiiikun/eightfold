@@ -300,3 +300,29 @@ intro.eightfold.rift_hunter|It hunts between worlds|بيصطاد بين العو
 intro.eightfold.sand_pharaoh|The king who would not stay buried|الملك اللي رفض يندفن
 intro.eightfold.eclipse_empress|Mistress of the last eclipse|سيدة الكسوف الأخير
 intro.eightfold.hollow_scorpion|The ninth, which no one counts|التاسع اللي محدش بيعده
+armorset.eightfold.thornwarden|Thorn Warden|حارس الشوك
+armorset.eightfold.thornwarden.two|2: heal while standing still|قطعتان: علاج وأنت واقف
+armorset.eightfold.thornwarden.four|4: attackers are rooted|4 قطع: اللي يضربك يتربط في الأرض
+armorset.eightfold.shadowwrap|Shadow Wrap|لفافة الظل
+armorset.eightfold.shadowwrap.two|2: +25% damage from behind|قطعتان: ضرر +25% من الضهر
+armorset.eightfold.shadowwrap.four|4: dodging hides you, next hit +60%|4 قطع: التفادي بيخفيك والضربة الجاية +60%
+accessory.eightfold.glass_ring|+35% damage, -3 hearts|ضرر +35% وصحة أقل 3 قلوب
+accessory.eightfold.leech_ring|Hits heal you|ضرباتك بتعالجك
+accessory.eightfold.gambler_coin|15% double damage, 10% half|15% ضرر مضاعف و10% نص ضرر
+accessory.eightfold.phoenix_charm|Survive death once every 5 minutes|بينقذك من الموت مرة كل 5 دقايق
+accessory.eightfold.hunter_eye|+30% damage to unhurt enemies|ضرر +30% على العدو السليم
+accessory.eightfold.echo_pendant|Every third hit strikes again|كل تالت ضربة بتتكرر
+item.eightfold.glass_ring|Glass Ring|خاتم الزجاج
+item.eightfold.leech_ring|Leech Ring|خاتم العلقة
+item.eightfold.gambler_coin|Gambler's Coin|عملة المقامر
+item.eightfold.phoenix_charm|Phoenix Charm|تميمة العنقاء
+item.eightfold.hunter_eye|Hunter's Eye|عين الصياد
+item.eightfold.echo_pendant|Echo Pendant|قلادة الصدى
+item.eightfold.thornwarden_helmet|Thorn Warden Helmet|خوذة حارس الشوك
+item.eightfold.thornwarden_chestplate|Thorn Warden Chestplate|صدرية حارس الشوك
+item.eightfold.thornwarden_leggings|Thorn Warden Leggings|بنطلون حارس الشوك
+item.eightfold.thornwarden_boots|Thorn Warden Boots|جزمة حارس الشوك
+item.eightfold.shadowwrap_helmet|Shadow Wrap Helmet|خوذة لفافة الظل
+item.eightfold.shadowwrap_chestplate|Shadow Wrap Chestplate|صدرية لفافة الظل
+item.eightfold.shadowwrap_leggings|Shadow Wrap Leggings|بنطلون لفافة الظل
+item.eightfold.shadowwrap_boots|Shadow Wrap Boots|جزمة لفافة الظل
