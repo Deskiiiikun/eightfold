@@ -268,3 +268,35 @@ tester.eightfold.home|Go to the Haven|ارجع للملاذ
 key.eightfold.burst|Duo Burst|الضربة المزدوجة
 key.eightfold.stance|Partner Stance|وضع العنكبوت
 key.eightfold.flask|Drink Flask|اشرب القارورة
+task.eightfold.golden_bulb|Break the GOLDEN bulb, not the green ones|اكسر البصلة الدهبية بس
+task.eightfold.brood|Kill the brood|اقتل صغاره
+task.eightfold.gale|Sneak or hide behind a pillar!|دوس Shift أو استخبى ورا عمود!
+task.eightfold.anchors|Break the three silk anchors|اكسر المراسي التلاتة
+task.eightfold.magma_cores|Mine the three magma cores|اكسر قلوب الماجما التلاتة
+task.eightfold.eruption|Build or find cover! Sneaking will not save you|ابني ساتر أو استخبى! الـ Shift مش هينفع
+task.eightfold.pylons|Break the pylons: cyan, yellow, white|اكسر الأبراج: سماوي ثم أصفر ثم أبيض
+task.eightfold.ground_charge|Stand in the circle and SNEAK to discharge|قف في الدايرة ودوس Shift عشان تفرغ الشحنة
+task.eightfold.heart_prism|Break the real heart prism (watch the blue flame)|اكسر منشور القلب الحقيقي (ركز على اللهب الأزرق)
+task.eightfold.blizzard|Stay inside the drifting golden circle|خليك جوه الدايرة الدهبي المتحركة
+task.eightfold.rift_nodes|Break the three rift nodes|اكسر عقد الصدع التلاتة
+task.eightfold.shadow|Defeat your own shadow|اهزم ضلك
+task.eightfold.scarabs|Stop the scarabs before they heal him|اقتل الجعارين قبل ما يعالجوه
+task.eightfold.sand_locks|Dig out the four sand locks|احفر الأقفال الرملية الأربعة
+task.eightfold.halo_red|Her halo is RED: break only the red seals|هالتها حمرا: اكسر الأختام الحمرا بس
+task.eightfold.eclipse_light|Walk with the light|امشي مع النور
+task.eightfold.harpoons|Break the harpoon blocks to drag it down|اكسر بلوكات الخطاطيف عشان تنزله
+task.eightfold.burrow|It burrowed! Dig every mound|استخبى تحت الأرض! احفر كل كومة
+task.eightfold.broken|The shield shatters! Strike now|الدرع اتكسر! اضرب دلوقتي
+task.eightfold.failed|Too slow - the Lord recovers|اتأخرت - الزعيم بيستعيد صحته
+task.eightfold.count|Blast in %s|الانفجار بعد %s
+task.eightfold.shadow_name|Shadow of %s|ضل %s
+qte.eightfold.web|WEBBED! Tap SNEAK to break free  %s/%s|اتمسكت في الشبكة! دوس Shift ورا بعض  %s/%s
+intro.eightfold.forest_fang|The first fang of the deep wood|أول ناب في الغابة
+intro.eightfold.sky_weaver|She who owns the wind|صاحبة الريح
+intro.eightfold.volcano_crusher|The mountain that walks|الجبل اللي بيمشي
+intro.eightfold.storm_runner|Faster than the thunder|أسرع من الرعد
+intro.eightfold.frost_queen|Winter keeps her court|مملكة الشتا
+intro.eightfold.rift_hunter|It hunts between worlds|بيصطاد بين العوالم
+intro.eightfold.sand_pharaoh|The king who would not stay buried|الملك اللي رفض يندفن
+intro.eightfold.eclipse_empress|Mistress of the last eclipse|سيدة الكسوف الأخير
+intro.eightfold.hollow_scorpion|The ninth, which no one counts|التاسع اللي محدش بيعده

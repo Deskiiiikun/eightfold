@@ -219,18 +219,6 @@ for name, args in {
         'vex': (ramp('0a0a10 14141e 22222e 363646 50505e'), VIO, '101018', 'b89888', 'c070ff', False, True)}.items():
     save(skin(*args), f'entity/npc_{name}.png')
 
-# ---------------------------------------------------------------- lord regalia (tiling palettes)
-for name, solid, glow in [('forest_fang', MOSS, POI), ('sky_weaver', ramp('2c4460 4c7090 74a0c0 a8d0e8 e8f8ff'), BOLT),
-                          ('volcano_crusher', ramp('141014 241c20 382c2c 504040 6c5854'), RED), ('storm_runner', IRON, BOLT),
-                          ('frost_queen', ICE, SILK), ('rift_hunter', ramp('08060e 120c20 1e1434 2e204c 443068'), VIO),
-                          ('sand_pharaoh', GOLD, TEAL), ('eclipse_empress', ramp('180818 34102c 541c48 7c3068 a84c90'), GOLD),
-                          ('hollow_scorpion', ramp('605c4c 8c866c b4ac8c d8d0ac fcf4d4'), VIO)]:
-    for suffix, pal, levels in (('', solid, (1, 2, 2, 3)), ('_glow', glow, (3, 3, 4))):
-        rnd = random.Random(name + suffix); im = new(64)
-        for y in range(64):
-            for x in range(64): px(im, x, y, pal[1] if y % 4 == 0 and not suffix else pal[rnd.choice(levels)])
-        save(im, f'entity/regalia/{name}{suffix}.png')
-
 # partner icon for the title card
 im = new(32)
 art = ["................", "..0..........0..", "...0........0...", ".0..0..00..0..0.", "..0..0222200..0.", "...002222220000.",

@@ -62,27 +62,17 @@ public class EightfoldClient implements ClientModInitializer {
             }
         });
 
-        EntityRendererRegistry.register(ModEntities.SPIDER_PARTNER,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "spider_partner", 0.5f));
+        EntityRendererRegistry.register(ModEntities.SPIDER_PARTNER, ctx -> new RigRenderer<>(ctx, "partner", 0.85f));
         EntityRendererRegistry.register(ModEntities.HAVEN_NPC, HavenNpcRenderer::new);
-        EntityRendererRegistry.register(ModEntities.FOREST_FANG,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "forest_fang", 2.0f, true));
-        EntityRendererRegistry.register(ModEntities.SKY_WEAVER,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "sky_weaver", 2.0f, true));
-        EntityRendererRegistry.register(ModEntities.VOLCANO_CRUSHER,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "volcano_crusher", 2.3f, true));
-        EntityRendererRegistry.register(ModEntities.STORM_RUNNER,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "storm_runner", 1.9f, true));
-        EntityRendererRegistry.register(ModEntities.FROST_QUEEN,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "frost_queen", 2.4f, true));
-        EntityRendererRegistry.register(ModEntities.RIFT_HUNTER,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "rift_hunter", 2.1f, true));
-        EntityRendererRegistry.register(ModEntities.SAND_PHARAOH,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "sand_pharaoh", 2.5f, true));
-        EntityRendererRegistry.register(ModEntities.ECLIPSE_EMPRESS,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "eclipse_empress", 3.0f, true));
-        EntityRendererRegistry.register(ModEntities.HOLLOW_SCORPION,
-                ctx -> new EightfoldSpiderRenderer<>(ctx, "hollow_scorpion", 2.2f, true));
+        EntityRendererRegistry.register(ModEntities.FOREST_FANG, ctx -> new RigRenderer<>(ctx, "forest_fang", 1.5f));
+        EntityRendererRegistry.register(ModEntities.SKY_WEAVER, ctx -> new RigRenderer<>(ctx, "sky_weaver", 1.5f));
+        EntityRendererRegistry.register(ModEntities.VOLCANO_CRUSHER, ctx -> new RigRenderer<>(ctx, "volcano_crusher", 1.7f));
+        EntityRendererRegistry.register(ModEntities.STORM_RUNNER, ctx -> new RigRenderer<>(ctx, "storm_runner", 1.4f));
+        EntityRendererRegistry.register(ModEntities.FROST_QUEEN, ctx -> new RigRenderer<>(ctx, "frost_queen", 1.8f));
+        EntityRendererRegistry.register(ModEntities.RIFT_HUNTER, ctx -> new RigRenderer<>(ctx, "rift_hunter", 1.55f));
+        EntityRendererRegistry.register(ModEntities.SAND_PHARAOH, ctx -> new RigRenderer<>(ctx, "sand_pharaoh", 1.85f));
+        EntityRendererRegistry.register(ModEntities.ECLIPSE_EMPRESS, ctx -> new RigRenderer<>(ctx, "eclipse_empress", 1.9f));
+        EntityRendererRegistry.register(ModEntities.HOLLOW_SCORPION, ctx -> new RigRenderer<>(ctx, "hollow_scorpion", 1.3f));
         for (var block : java.util.List.of(eightfold.ModBlocks.SILK_SEAL, eightfold.ModBlocks.BROOD_NEST)) {
             net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(block, net.minecraft.client.render.RenderLayer.getTranslucent());
         }

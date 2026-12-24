@@ -1,5 +1,10 @@
 package eightfold;
 
+import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
+import net.minecraft.network.packet.s2c.play.SubtitleS2CPacket;
+import net.minecraft.network.packet.s2c.play.TitleS2CPacket;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.LookAtEntityGoal;
@@ -33,12 +38,55 @@ public abstract class LordEntity extends SpiderEntity {
             net.minecraft.text.Text.translatable("bossbar.eightfold.stagger"), BossBar.Color.YELLOW, BossBar.Style.PROGRESS);
     private int stagger;
     private int staggeredTicks;
+    private static final TrackedData<Integer> PHASE = DataTracker.registerData(LordEntity.class, TrackedDataHandlerRegistry.INTEGER);
+    private static final TrackedData<Boolean> SHIELDED = DataTracker.registerData(LordEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+    private final ServerBossBar taskBar = new ServerBossBar(net.minecraft.text.Text.empty(), BossBar.Color.WHITE, BossBar.Style.PROGRESS);
+    private int gates;
+    private BossTask task;
+    private Vec3d home;
+    private boolean introduced;
+    private int webTimer = 400, webTicks, webPresses;
+    private boolean wasSneaking;
+    private java.util.UUID webbed;
 
     protected LordEntity(EntityType<? extends LordEntity> type, World world, BossBar.Color color) {
         super(type, world);
         bossBar = new ServerBossBar(getDisplayName(), color, BossBar.Style.NOTCHED_10);
         setPersistent();
         staggerBar.setPercent(0);
+        taskBar.setVisible(false);
+    }
+
+    @Override
+    protected void initDataTracker(DataTracker.Builder builder) {
+        super.initDataTracker(builder);
+        builder.add(PHASE, 1);
+        builder.add(SHIELDED, false);
+    }
+
+    /** 1, 2 or 3; drives the textures, the size and the attack speed. */
+    public int phase() {
+        return dataTracker.get(PHASE);
+    }
+
+    public boolean shielded() {
+        return dataTracker.get(SHIELDED);
+    }
+
+    /** Arena centre: where the fight started. */
+    public Vec3d home() {
+        return home != null ? home : getPos();
+    }
+
+    private boolean threePhases() {
+        int lord = Lords.indexOf(this);
+        return lord == 2 || lord >= 5;
+    }
+
+    /** Health fraction at which the next shield goes up. */
+    private float gate() {
+        if (gates == 0) return threePhases() ? 0.66f : 0.55f;
+        return threePhases() ? 0.33f : 0.25f;
     }
 
     public static DefaultAttributeContainer.Builder attributes(double health, double damage, double speed) {
@@ -73,12 +121,22 @@ public abstract class LordEntity extends SpiderEntity {
     public void writeCustomDataToNbt(net.minecraft.nbt.NbtCompound nbt) {
         super.writeCustomDataToNbt(nbt);
         nbt.putBoolean("Apex", apex);
+        nbt.putInt("Gates", gates);
+        nbt.putInt("Phase", phase());
+        if (home != null) {
+            nbt.putDouble("HomeX", home.x);
+            nbt.putDouble("HomeY", home.y);
+            nbt.putDouble("HomeZ", home.z);
+        }
     }
 
     @Override
     public void readCustomDataFromNbt(net.minecraft.nbt.NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
         apex = nbt.getBoolean("Apex");
+        gates = nbt.getInt("Gates");
+        dataTracker.set(PHASE, Math.max(1, nbt.getInt("Phase")));
+        if (nbt.contains("HomeX")) home = new Vec3d(nbt.getDouble("HomeX"), nbt.getDouble("HomeY"), nbt.getDouble("HomeZ"));
         if (hasCustomName()) bossBar.setName(getDisplayName());
     }
 
@@ -158,7 +216,16 @@ public abstract class LordEntity extends SpiderEntity {
 
     @Override
     public boolean damage(DamageSource source, float amount) {
-        return super.damage(source, staggeredTicks > 0 ? amount * 1.5f : amount);
+        if (shielded() && !source.isIn(net.minecraft.registry.tag.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            if (!getWorld().isClient) playSound(SoundEvents.ITEM_SHIELD_BLOCK, 1f, 0.7f);
+            return false;
+        }
+        if (staggeredTicks > 0) amount *= 1.5f;
+        // a single huge hit may not skip past a shield gate
+        if (gates < 2 && !source.isIn(net.minecraft.registry.tag.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            amount = Math.min(amount, Math.max(1f, getHealth() - getMaxHealth() * gate() + 1f));
+        }
+        return super.damage(source, amount);
     }
 
     @Override
@@ -171,14 +238,133 @@ public abstract class LordEntity extends SpiderEntity {
         super.mobTick();
         ServerWorld world = (ServerWorld) getWorld();
         bossBar.setPercent(getHealth() / getMaxHealth());
+        if (!introduced && getTarget() instanceof ServerPlayerEntity) introduce(world);
+        if (task != null) {
+            runTask(world);
+            return;
+        }
         if (staggeredTicks > 0) {
             staggeredTicks--;
             world.spawnParticles(ParticleTypes.CRIT, getX(), getBodyY(1), getZ(), 2, 0.8, 0.2, 0.8, 0.1);
             return;
         }
-        boolean phase2 = getHealth() < getMaxHealth() / 2;
+        if (introduced && gates < 2 && getHealth() <= getMaxHealth() * gate() + 1f) {
+            startTask(world);
+            return;
+        }
+        boolean phase2 = phase() >= 2;
         attackTick(world, phase2);
-        if (apex && phase2 && age % 3 == 0 && staggeredTicks == 0) attackTick(world, true);
+        if (phase2) webGrab(world);
+        if (phase() >= 3 && age % 2 == 0 || apex && phase2 && age % 3 == 0) attackTick(world, true);
+    }
+
+    private void introduce(ServerWorld world) {
+        introduced = true;
+        home = getPos();
+        for (ServerPlayerEntity p : BossTask.players(this, world)) {
+            p.networkHandler.sendPacket(new TitleS2CPacket(getDisplayName()));
+            p.networkHandler.sendPacket(new SubtitleS2CPacket(net.minecraft.text.Text.translatable("intro.eightfold." + Lords.NAMES[Math.max(0, Lords.indexOf(this))])));
+        }
+        cue(world, SoundEvents.ENTITY_WARDEN_EMERGE, 1.2f);
+    }
+
+    private void startTask(ServerWorld world) {
+        interrupt();
+        dataTracker.set(SHIELDED, true);
+        setHealth(getMaxHealth() * gate());
+        task = BossTask.create(Math.max(0, Lords.indexOf(this)), gates);
+        task.start(this, world);
+        taskBar.setName(task.title());
+        taskBar.setVisible(true);
+        for (ServerPlayerEntity p : BossTask.players(this, world)) {
+            p.networkHandler.sendPacket(new TitleS2CPacket(net.minecraft.text.Text.empty()));
+            p.networkHandler.sendPacket(new SubtitleS2CPacket(task.title()));
+        }
+        cue(world, SoundEvents.BLOCK_BEACON_ACTIVATE, 0.6f);
+    }
+
+    private void runTask(ServerWorld world) {
+        getNavigation().stop();
+        if (age % 3 == 0) {
+            for (int i = 0; i < 12; i++) {
+                double a = age * 0.12 + Math.PI * i / 6;
+                world.spawnParticles(ParticleTypes.WAX_OFF, getX() + Math.cos(a) * getWidth() * 0.8, getBodyY(0.3 + (i % 3) * 0.3),
+                        getZ() + Math.sin(a) * getWidth() * 0.8, 1, 0, 0, 0, 0);
+            }
+        }
+        BossTask.Result result = task.tick(this, world);
+        taskBar.setPercent(Math.max(0, Math.min(1, task.progress())));
+        if (result == BossTask.Result.RUNNING) {
+            // nobody left to do it: drop the task so the arena is restored
+            if (BossTask.players(this, world).isEmpty()) endTask(world);
+            return;
+        }
+        endTask(world);
+        if (result == BossTask.Result.WON) {
+            gates++;
+            if (gates == 1 || threePhases()) dataTracker.set(PHASE, phase() + 1);
+            staggeredTicks = 160;
+            addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 160, 9));
+            circle(world, getPos(), 4, ParticleTypes.FLASH);
+            world.spawnParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getBodyY(0.5), getZ(), 1, 0, 0, 0, 0);
+            cue(world, SoundEvents.ENTITY_WITHER_BREAK_BLOCK, 0.7f);
+            for (ServerPlayerEntity p : BossTask.players(this, world)) {
+                p.sendMessage(net.minecraft.text.Text.translatable("task.eightfold.broken"), true);
+            }
+        } else {
+            heal(getMaxHealth() * 0.08f);
+            cue(world, SoundEvents.ENTITY_ELDER_GUARDIAN_CURSE, 1f);
+            for (ServerPlayerEntity p : BossTask.players(this, world)) {
+                BossTask.punish(this, p, 8f);
+                p.sendMessage(net.minecraft.text.Text.translatable("task.eightfold.failed"), true);
+            }
+        }
+    }
+
+    private void endTask(ServerWorld world) {
+        if (task == null) return;
+        task.end(this, world);
+        task = null;
+        taskBar.setVisible(false);
+        dataTracker.set(SHIELDED, false);
+    }
+
+    /** Phase 2 onwards: a web pins one player until they tap sneak five times. */
+    private void webGrab(ServerWorld world) {
+        if (webbed != null) {
+            ServerPlayerEntity p = world.getServer().getPlayerManager().getPlayer(webbed);
+            if (p == null || !p.isAlive()) {
+                webbed = null;
+                return;
+            }
+            boolean sneaking = p.isSneaking();
+            if (sneaking && !wasSneaking) webPresses++;
+            wasSneaking = sneaking;
+            p.setVelocity(0, Math.min(0, p.getVelocity().y), 0);
+            p.velocityModified = true;
+            p.sendMessage(net.minecraft.text.Text.translatable("qte.eightfold.web", webPresses, 5), true);
+            if (age % 3 == 0) world.spawnParticles(ParticleTypes.ITEM_COBWEB, p.getX(), p.getBodyY(0.4), p.getZ(), 6, 0.3, 0.4, 0.3, 0);
+            if (webPresses >= 5) {
+                webbed = null;
+            } else if (--webTicks <= 0) {
+                webbed = null;
+                BossTask.punish(this, p, 10f);
+            }
+            return;
+        }
+        if (--webTimer > 0 || !(getTarget() instanceof ServerPlayerEntity p)) return;
+        webTimer = 500 - phase() * 60;
+        webbed = p.getUuid();
+        webTicks = 70;
+        webPresses = 0;
+        wasSneaking = p.isSneaking();
+        cue(world, SoundEvents.ENTITY_SPIDER_AMBIENT, 0.5f);
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (getWorld() instanceof ServerWorld world) endTask(world);
+        super.remove(reason);
     }
 
     @Override
@@ -186,6 +372,7 @@ public abstract class LordEntity extends SpiderEntity {
         super.onStartedTrackingBy(player);
         bossBar.addPlayer(player);
         staggerBar.addPlayer(player);
+        taskBar.addPlayer(player);
     }
 
     @Override
@@ -193,6 +380,7 @@ public abstract class LordEntity extends SpiderEntity {
         super.onStoppedTrackingBy(player);
         bossBar.removePlayer(player);
         staggerBar.removePlayer(player);
+        taskBar.removePlayer(player);
     }
 
     @Override
