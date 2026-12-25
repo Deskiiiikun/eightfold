@@ -60,6 +60,18 @@ sleep 50; shot 01_haven
 # talk to a townsperson
 cmd "/execute at @e[type=eightfold:haven_npc,limit=1,name=\"Elder Orin\"] run tp @s ~ ~ ~2 180 10"
 shot 13_npc; xdotool click 3; sleep 4; shot 14_dialogue; press Escape
+# the new screens and a full glowing set with rings
+for piece in helmet:head chestplate:chest leggings:legs boots:feet; do
+  cmd "/item replace entity @s armor.${piece#*:} with eightfold:skystrider_${piece%:*}"
+done
+cmd "/item replace entity @s weapon.mainhand with eightfold:storm_staff[eightfold:tier=5]"
+press F5 1; press F5 3; shot 15_armor_glow; press F5 2
+cmd "/gamemode survival"
+press e 3; shot 16_inventory; press Escape
+press k 3; shot 17_skills; press Escape
+press g 3; shot 18_codex; press Escape
+cmd "/gamemode creative"
+press e 3; click 118 28; shot 19_tester; press Escape; press Escape
 # skills and effects with fully evolved weapons, on an open platform far from everything
 cmd "/tp @s 600 150 600 0 0"; sleep 8; cmd "/fill 585 140 585 615 140 625 stone"; cmd "/tp @s 600 141 595 0 10"
 i=1
@@ -73,7 +85,8 @@ done
 cmd "/gamemode survival"
 for b in forest_fang sky_weaver volcano_crusher storm_runner frost_queen rift_hunter sand_pharaoh eclipse_empress hollow_scorpion; do
   cmd "/effect give @s minecraft:resistance infinite 4 true"; cmd "/effect give @s minecraft:regeneration infinite 3 true"
-  cmd "/tp @s 600 141 595 0 5"; cmd "/summon eightfold:$b 600 141 607"; sleep 10; shot "31_fight_$b"
+  cmd "/tp @s 600 141 595 0 5"; cmd "/summon eightfold:$b 600 141 607"; sleep 8; shot "31_fight_$b"
+  cmd "/data merge entity @e[type=eightfold:$b,limit=1] {Health:30f}"; sleep 4; shot "33_task_$b"
   xdotool mousedown 1; sleep 3; xdotool mouseup 1; xdotool click 3; press v 1; press Alt_L 3
   shot "32_later_$b"; cmd "/kill @e[type=!player,type=!eightfold:haven_npc]"
 done
