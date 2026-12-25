@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 - Phase 5: journey and roguelike
+- Did: a spider gift per Lord (web hook on Z, glide, climb, ...); Echoes with permanent upgrades at Orin; Heat 0-3; boss records and flawless bonus; Halls curses and 12-minute collapse.
+- Files: Journey, LordEntity, Halls, Progress, ProgressState, Abilities, Npcs, client/Controls, lang_extra.txt.
+- Verified: compile check by build.yml on this commit. Not played yet.
+- Next: phase 6 (smoke test, fixes, balance, jar).
+
 ## 2026-12-25 - Kept the owner's 3D item models (PR #1)
 - Did: rebased on the merged PR; asset scripts now skip JSON files that point at item/3d.
 - Files: tools/data.py, tools/content.py, SPEC.md.

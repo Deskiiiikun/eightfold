@@ -120,6 +120,7 @@ public final class Npcs {
             menu.add(tr("orin.starter"), ModItems.DORMANT_MANACLE, () -> starter(player));
         }
         menu.add(tr("orin.compass"), Items.COMPASS, () -> compass(player));
+        menu.add(Text.translatable("journey.eightfold.title"), Items.ECHO_SHARD, () -> Journey.menu(player));
         menu.add(tr("orin.bounty", Math.min(entry.bountyProgress, BOUNTY), BOUNTY), Items.SPIDER_EYE, () -> {
             if (entry.bountyProgress < BOUNTY) {
                 fail(player, tr("orin.bounty_more", BOUNTY - entry.bountyProgress));

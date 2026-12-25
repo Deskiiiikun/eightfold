@@ -21,7 +21,10 @@ public class ProgressState extends PersistentState {
         public int defeated;
         /** bit per branch whose keystone is active (two at most) */
         public int keystones;
-        public int stance, bountyProgress;
+        public int stance, bountyProgress, echoes, heat, flawless;
+        public int[] upgrades = new int[3];
+        /** best kill time per Lord in seconds, 0 = never */
+        public int[] best = new int[Lords.NAMES.length];
         public boolean welcomed, starter;
 
         Entry() {
@@ -70,6 +73,12 @@ public class ProgressState extends PersistentState {
             entry.defeated = tag.getInt("Defeated");
             entry.keystones = tag.getInt("Keystones");
             entry.stance = tag.getInt("Stance");
+            entry.echoes = tag.getInt("Echoes");
+            entry.heat = tag.getInt("Heat");
+            entry.flawless = tag.getInt("Flawless");
+            int[] upgrades = tag.getIntArray("Upgrades"), best = tag.getIntArray("Best");
+            System.arraycopy(upgrades, 0, entry.upgrades, 0, Math.min(upgrades.length, entry.upgrades.length));
+            System.arraycopy(best, 0, entry.best, 0, Math.min(best.length, entry.best.length));
             entry.bountyProgress = tag.getInt("Bounty");
             entry.welcomed = tag.getBoolean("Welcomed");
             entry.starter = tag.getBoolean("Starter");
@@ -90,6 +99,11 @@ public class ProgressState extends PersistentState {
             tag.putInt("Defeated", entry.defeated);
             tag.putInt("Keystones", entry.keystones);
             tag.putInt("Stance", entry.stance);
+            tag.putInt("Echoes", entry.echoes);
+            tag.putInt("Heat", entry.heat);
+            tag.putInt("Flawless", entry.flawless);
+            tag.putIntArray("Upgrades", entry.upgrades);
+            tag.putIntArray("Best", entry.best);
             tag.putInt("Bounty", entry.bountyProgress);
             tag.putBoolean("Welcomed", entry.welcomed);
             tag.putBoolean("Starter", entry.starter);

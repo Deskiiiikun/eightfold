@@ -76,6 +76,7 @@ public final class Progress {
         if (pieces(player, ECLIPSE) >= 2) bonus += 0.15f;
         if (of(player).keystone(SYMBIOSIS)) bonus -= 0.25f;
         if (AccessoryItem.worn(player, AccessoryItem.GLASS)) bonus += 0.35f;
+        bonus += of(player).upgrades[Journey.MIGHT] * 0.03f;
         return Math.max(0.1f, 1 + bonus);
     }
 
@@ -101,7 +102,8 @@ public final class Progress {
     }
 
     public static int dodgeCooldown(ServerPlayerEntity player) {
-        return Math.max(12, (int) (50 * (1 - Stats.of(player).get(Stat.DODGE) / 100)));
+        int base = Math.max(12, (int) (50 * (1 - Stats.of(player).get(Stat.DODGE) / 100)));
+        return Journey.gift(player, Journey.RIFT) ? base * 3 / 4 : base;
     }
 
     public static int skillCooldown(ServerPlayerEntity player, int base) {
@@ -161,6 +163,9 @@ public final class Progress {
     public static void defeated(ServerPlayerEntity player, int lord) {
         ProgressState.Entry entry = of(player);
         int stage = entry.partnerStage();
+        if ((entry.defeated & 1 << lord) == 0) {
+            player.sendMessage(Text.translatable("gift.eightfold." + lord).formatted(Formatting.GREEN, Formatting.BOLD), false);
+        }
         entry.defeated |= 1 << lord;
         if (entry.partnerStage() > stage) {
             player.sendMessage(Text.translatable("message.eightfold.evolved",
@@ -230,7 +235,8 @@ public final class Progress {
     /** Re-applies attribute bonuses; also run every second so armour and keystones stay current. */
     public static void refresh(ServerPlayerEntity player) {
         Stats stats = Stats.of(player);
-        modifier(player, EntityAttributes.GENERIC_MAX_HEALTH, Math.floor(stats.get(Stat.HEALTH)) - (AccessoryItem.worn(player, AccessoryItem.GLASS) ? 6 : 0), EntityAttributeModifier.Operation.ADD_VALUE);
+        modifier(player, EntityAttributes.GENERIC_MAX_HEALTH, Math.floor(stats.get(Stat.HEALTH)) - (AccessoryItem.worn(player, AccessoryItem.GLASS) ? 6 : 0)
+                + of(player).upgrades[Journey.VIGOR] * 2 - (Halls.boon(player, Halls.FRAIL) ? 4 : 0), EntityAttributeModifier.Operation.ADD_VALUE);
         modifier(player, EntityAttributes.GENERIC_ARMOR_TOUGHNESS, stats.get(Stat.TOUGHNESS), EntityAttributeModifier.Operation.ADD_VALUE);
         modifier(player, EntityAttributes.GENERIC_MOVEMENT_SPEED, stats.get(Stat.SPEED) / 100, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         modifier(player, EntityAttributes.GENERIC_ATTACK_SPEED, stats.get(Stat.ATK_SPEED) / 100, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE);

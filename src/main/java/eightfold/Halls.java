@@ -35,6 +35,10 @@ public final class Halls {
     private static final String[] BOONS = {"twin_echo", "sky_executioner", "explosive_sip", "rift_magnet",
             "iron_web", "blood_silk", "swift_thread", "overcharge"};
 
+    public static final String FRAIL = "curse_frail";
+    private static final String[] CURSES = {FRAIL, "curse_frenzy", "curse_hunger"};
+    private static final int COLLAPSE = 12 * 60 * 20;
+    private static final Map<UUID, Long> ENTERED = new HashMap<>();
     private static final Map<UUID, Set<String>> TAKEN = new HashMap<>();
     private static final Set<BlockPos> CLEARED = new HashSet<>();
     private static final Set<BlockPos> CLAIMED = new HashSet<>();
@@ -48,12 +52,31 @@ public final class Halls {
             CLEARED.clear();
             CLAIMED.clear();
             BOSSES.clear();
+            ENTERED.clear();
         });
         // boons vanish on leaving or dying
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            if (server.getTicks() % 20 != 9 || TAKEN.isEmpty()) return;
+            if (server.getTicks() % 20 != 9 || TAKEN.isEmpty() && ENTERED.isEmpty()) return;
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-                if (player.getWorld().getRegistryKey() != KEY || !player.isAlive()) TAKEN.remove(player.getUuid());
+                if (player.getWorld().getRegistryKey() != KEY || !player.isAlive()) {
+                    if (TAKEN.remove(player.getUuid()) != null) Progress.refresh(player);
+                    ENTERED.remove(player.getUuid());
+                    continue;
+                }
+                Long entered = ENTERED.get(player.getUuid());
+                if (entered != null && player.getWorld().getTime() - entered > COLLAPSE) {
+                    player.damage(player.getDamageSources().magic(), 2f);
+                    player.sendMessage(Text.translatable("message.eightfold.collapse").formatted(Formatting.RED), true);
+                }
+                if (boon(player, "curse_frenzy")) {
+                    for (var mob : player.getServerWorld().getEntitiesByClass(net.minecraft.entity.mob.HostileEntity.class,
+                            player.getBoundingBox().expand(16), e -> true)) {
+                        mob.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.SPEED, 40, 0));
+                    }
+                }
+                if (boon(player, "curse_hunger")) {
+                    player.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.HUNGER, 40, 0));
+                }
             }
         });
     }
@@ -61,6 +84,12 @@ public final class Halls {
     public static boolean boon(ServerPlayerEntity player, String name) {
         Set<String> boons = TAKEN.get(player.getUuid());
         return boons != null && boons.contains(name);
+    }
+
+    private static int curses(ServerPlayerEntity player) {
+        int count = 0;
+        for (String curse : CURSES) if (boon(player, curse)) count++;
+        return count;
     }
 
     public static void enter(ServerPlayerEntity player) {
@@ -85,6 +114,7 @@ public final class Halls {
         }
         TAKEN.remove(player.getUuid());
         player.teleport(halls, origin.getX() + SIZE / 2.0, origin.getY() + 1, origin.getZ() + SIZE / 2.0, -45, 0);
+        ENTERED.put(player.getUuid(), player.getServerWorld().getTime());
         player.sendMessage(Text.translatable("message.eightfold.halls").formatted(Formatting.DARK_PURPLE, Formatting.BOLD), true);
         halls.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_END_PORTAL_SPAWN, SoundCategory.AMBIENT, 0.5f, 1.5f);
     }
@@ -171,6 +201,7 @@ public final class Halls {
                     Progress.addXp(player, 500);
                 }
                 Progress.addXp(player, 60);
+                Journey.addEchoes(player, (boss ? 25 : 3) * (2 + curses(player)) / 2);
                 player.sendMessage(Text.translatable("message.eightfold.floor_clear").formatted(Formatting.GREEN), true);
             });
             return;
@@ -189,6 +220,14 @@ public final class Halls {
                     Progress.refresh(player);
                 });
             }
+        }
+        for (String curse : CURSES) {
+            if (boon(player, curse)) continue;
+            menu.add(Text.translatable("boon.eightfold." + curse), Items.WITHER_SKELETON_SKULL, () -> {
+                TAKEN.computeIfAbsent(player.getUuid(), id -> new HashSet<>()).add(curse);
+                Progress.refresh(player);
+            });
+            break;
         }
         menu.add(Text.translatable("boon.eightfold.leave"), Items.ENDER_PEARL, () -> leave(player));
         Dialogue.open(player, menu);

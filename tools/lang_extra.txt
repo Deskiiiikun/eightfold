@@ -338,3 +338,28 @@ tester.eightfold.tab.artifacts|Artifacts|الآثار
 tester.eightfold.tab.armor|Armor|الدروع
 tester.eightfold.tab.tools|Tools|أدوات
 tester.eightfold.tab.world|World|العالم
+journey.eightfold.title|Echo Keeper|حارس الأصداء
+journey.eightfold.body|Echoes: %s. What you buy here is yours forever.|الأصداء: %s. اللي تشتريه هنا بيفضل معاك.
+journey.eightfold.vigor|Vigor %s/%s: +1 heart (%s)|حيوية %s/%s: قلب زيادة (%s)
+journey.eightfold.might|Might %s/%s: +3%% damage (%s)|قوة %s/%s: ضرر +3%% (%s)
+journey.eightfold.fortune|Fortune %s/%s: +10%% Echoes (%s)|حظ %s/%s: أصداء +10%% (%s)
+journey.eightfold.heat|Heat %s/%s: harder Lords, more Echoes|الحرارة %s/%s: زعماء أصعب وأصداء أكتر
+journey.eightfold.records|Show my records|اعرض أرقامي
+journey.eightfold.record_line|%s  %s:%s %s|%s  %s:%s %s
+message.eightfold.echoes|+%s Echoes (%s)|+%s أصداء (%s)
+message.eightfold.record|New record: %s min %s s|رقم قياسي جديد: %s دقيقة %s ثانية
+message.eightfold.flawless|Flawless! +20 Echoes|من غير ولا خدش! +20 صدى
+message.eightfold.collapse|The Halls are collapsing - get out!|القاعات بتنهار - اخرج!
+boon.eightfold.curse_frail|Curse: -2 hearts, +50%% Echoes|لعنة: قلبين أقل، أصداء +50%%
+boon.eightfold.curse_frenzy|Curse: faster enemies, +50%% Echoes|لعنة: أعداء أسرع، أصداء +50%%
+boon.eightfold.curse_hunger|Curse: hunger, +50%% Echoes|لعنة: جوع، أصداء +50%%
+key.eightfold.hook|Web Hook|خطاف الشبكة
+gift.eightfold.0|Spider gift: Web Hook (Z)|هبة العنكبوت: خطاف الشبكة (Z)
+gift.eightfold.1|Spider gift: Silk Glide (sneak while falling)|هبة العنكبوت: انزلاق الحرير (Shift وأنت بتقع)
+gift.eightfold.2|Spider gift: Ember Skin|هبة العنكبوت: جلد الجمر
+gift.eightfold.3|Spider gift: Thunder Stride (faster sprint)|هبة العنكبوت: خطوة الرعد
+gift.eightfold.4|Spider gift: Wall Climb|هبة العنكبوت: تسلق الحيطان
+gift.eightfold.5|Spider gift: Rift Step (faster dodge)|هبة العنكبوت: خطوة الصدع (تفادي أسرع)
+gift.eightfold.6|Spider gift: Desert Vigor (heal when low)|هبة العنكبوت: صمود الصحرا
+gift.eightfold.7|Spider gift: Eclipse Sight|هبة العنكبوت: عين الكسوف
+gift.eightfold.8|Spider gift: Venomblood (immune to poison)|هبة العنكبوت: دم السم (مناعة)

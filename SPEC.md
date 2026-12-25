@@ -29,7 +29,7 @@ Plan doc (Claude Doc): https://claude.ai/artifact/LsisJpmrUzGEmVLJeDAjL2
 2. [done] Nine bosses' tasks, phases, slam telegraph, screen shake, arena landmarks.
 3. [done] White armor sets that glow on 2/4 pieces (about 12, unique passives); artifacts Core/Crown/Fang/Seal with 2/4 bonuses; builds.
 4. [done] Vanilla-style GUI: artifact/ring/necklace slots in inventory, skill tree like Advancements, Codex book, tester tabs.
-5. [next] Journey: spider ability per Lord, Shifting Halls runs (keys, objectives, boons, curses), Echoes meta currency,
+5. [done] Journey: spider ability per Lord, Shifting Halls runs (keys, objectives, boons, curses), Echoes meta currency,
    Heat levels, challenges, boss records, bounties.
-6. Testing: build, smoke run, fix, balance, deliver jar. Balance targets are in the plan doc (journey ~15 h,
+6. [next] Testing: build, smoke run, fix, balance, deliver jar. Balance targets are in the plan doc (journey ~15 h,
    fights 3-7 min, no one-shots).

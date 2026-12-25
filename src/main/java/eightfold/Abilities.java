@@ -56,6 +56,7 @@ public final class Abilities {
                     }
                 }
                 case 5 -> partnerMenu(player);
+                case Journey.WEB_HOOK -> Journey.webHook(player);
                 default -> { }
             }
         });
@@ -74,6 +75,9 @@ public final class Abilities {
                 world.getEntitiesByClass(LivingEntity.class, new net.minecraft.util.math.Box(decoy.pos, decoy.pos).expand(4),
                         Combat::isValidTarget).forEach(t -> Combat.hit(decoy.owner, t, 12));
             }
+            server.getPlayerManager().getPlayerList().forEach(player -> {
+                if (player.isAlive() && !player.isSpectator()) Journey.tick(player);
+            });
             if (server.getTicks() % 20 != 13) return;
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) armor(player, server.getTicks());
         });

@@ -28,12 +28,20 @@ public final class Controls {
         KeyBinding burst = key("burst", GLFW.GLFW_KEY_V);
         KeyBinding stance = key("stance", GLFW.GLFW_KEY_C);
         KeyBinding flask = key("flask", GLFW.GLFW_KEY_R);
+        KeyBinding hook = key("hook", GLFW.GLFW_KEY_Z);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (burst.wasPressed()) send(Abilities.BURST);
             while (stance.wasPressed()) send(Abilities.STANCE);
             while (flask.wasPressed()) send(Abilities.FLASK);
+            while (hook.wasPressed()) send(eightfold.Journey.WEB_HOOK);
             var player = client.player;
             if (player == null) return;
+            // Frost gift: walk into a wall to climb it
+            if (player.horizontalCollision && !player.isSneaking() && client.options.forwardKey.isPressed()
+                    && (CharacterScreen.data.number(8) & 1 << eightfold.Journey.FROST) != 0) {
+                Vec3d v = player.getVelocity();
+                player.setVelocity(v.x, 0.2, v.z);
+            }
             if (leapCooldown > 0) leapCooldown--;
             boolean jump = client.options.jumpKey.isPressed() && client.currentScreen == null;
             boolean pressed = jump && !jumpHeld;

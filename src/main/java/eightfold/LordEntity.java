@@ -45,6 +45,8 @@ public abstract class LordEntity extends SpiderEntity {
     private BossTask task;
     private Vec3d home;
     private boolean introduced;
+    private int heat, fightTicks;
+    private final java.util.Set<java.util.UUID> touched = new java.util.HashSet<>();
     private int webTimer = 400, webTicks, webPresses;
     private boolean wasSneaking;
     private java.util.UUID webbed;
@@ -124,6 +126,7 @@ public abstract class LordEntity extends SpiderEntity {
         super.writeCustomDataToNbt(nbt);
         nbt.putBoolean("Apex", apex);
         nbt.putInt("Gates", gates);
+        nbt.putInt("Heat", heat);
         nbt.putInt("Phase", phase());
         if (home != null) {
             nbt.putDouble("HomeX", home.x);
@@ -137,6 +140,7 @@ public abstract class LordEntity extends SpiderEntity {
         super.readCustomDataFromNbt(nbt);
         apex = nbt.getBoolean("Apex");
         gates = nbt.getInt("Gates");
+        heat = nbt.getInt("Heat");
         dataTracker.set(PHASE, Math.max(1, nbt.getInt("Phase")));
         if (nbt.contains("HomeX")) home = new Vec3d(nbt.getDouble("HomeX"), nbt.getDouble("HomeY"), nbt.getDouble("HomeZ"));
         if (hasCustomName()) bossBar.setName(getDisplayName());
@@ -148,7 +152,9 @@ public abstract class LordEntity extends SpiderEntity {
         int lord = Lords.indexOf(this);
         if (lord >= 0 && getWorld() instanceof ServerWorld world) {
             for (ServerPlayerEntity player : world.getPlayers()) {
-                if (player.squaredDistanceTo(this) < 64 * 64) Progress.defeated(player, lord);
+                if (player.squaredDistanceTo(this) >= 64 * 64) continue;
+                Progress.defeated(player, lord);
+                if (introduced) Journey.bossDown(player, lord, fightTicks, !touched.contains(player.getUuid()), heat);
             }
         }
     }
@@ -242,6 +248,12 @@ public abstract class LordEntity extends SpiderEntity {
         ServerWorld world = (ServerWorld) getWorld();
         bossBar.setPercent(getHealth() / getMaxHealth());
         if (!introduced && getTarget() instanceof ServerPlayerEntity) introduce(world);
+        if (introduced) {
+            fightTicks++;
+            for (ServerPlayerEntity p : BossTask.players(this, world)) {
+                if (p.hurtTime > 0) touched.add(p.getUuid());
+            }
+        }
         if (task != null) {
             runTask(world);
             return;
@@ -265,6 +277,16 @@ public abstract class LordEntity extends SpiderEntity {
     private void introduce(ServerWorld world) {
         introduced = true;
         home = getPos();
+        int wanted = 0;
+        for (ServerPlayerEntity p : BossTask.players(this, world)) wanted = Math.max(wanted, Progress.of(p).heat);
+        if (heat == 0 && wanted > 0) {
+            heat = wanted;
+            var health = getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
+            var attack = getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE);
+            if (health != null) health.setBaseValue(Math.min(1024, health.getBaseValue() * (1 + 0.25 * heat)));
+            if (attack != null) attack.setBaseValue(attack.getBaseValue() * (1 + 0.15 * heat));
+            setHealth(getMaxHealth());
+        }
         for (ServerPlayerEntity p : BossTask.players(this, world)) {
             p.networkHandler.sendPacket(new TitleS2CPacket(getDisplayName()));
             p.networkHandler.sendPacket(new SubtitleS2CPacket(net.minecraft.text.Text.translatable("intro.eightfold." + Lords.NAMES[Math.max(0, Lords.indexOf(this))])));
