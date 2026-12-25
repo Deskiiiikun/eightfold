@@ -28,6 +28,8 @@ Plan doc (Claude Doc): https://claude.ai/artifact/LsisJpmrUzGEmVLJeDAjL2
 
 - Release name is 2.0 (version 2.0.0). (old, superseded 2026-12-25: 1.10.3 notes stay word for word.) Current: old releases keep their files and facts, but their patch-note wording is rewritten; website copy brief is docs/eightfold-2.0-website-brief.txt and must list only real 2.0 features.
 
+- Under discussion (owner, 2026-12-25): the mod feels cheap (village, NPC talk, weapon looks, some ideas unfit for Minecraft). Open to a completely new concept that keeps the core; wants an addictive RPG like RLCraft / Vault Hunters / Prominence. No mod changes until a direction is agreed.
+
 ## Phases
 1. [done] New rigs + shield-gate/task engine.
 2. [done] Nine bosses' tasks, phases, slam telegraph, screen shake, arena landmarks.

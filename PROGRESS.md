@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 — Redesign discussion opened
+- Did: researched popular RPG packs; proposed directions in chat (recommended: spider-centred expedition loop, built as one small polished slice first). No code change.
+- Files: SPEC.md
+- Verified: nothing to build.
+- Next: owner picks a direction.
+
 ## 2026-12-25 — Rewritten old patch notes in the website brief
 - Did: added section 7 (1.7.0 to 1.10.3 in clearer words) and a rule for older releases.
 - Files: docs/eightfold-2.0-website-brief.txt, SPEC.md
