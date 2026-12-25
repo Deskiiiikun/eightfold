@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 — 3.0 step 1: the spider
+- Did: Spider Egg item; meat feeds it (3 -> Stalker, 8 -> War-Mount); right-click to ride once grown; climbs walls ridden or following. Version 3.0.0-alpha.1. Ride-only test suite (smoke.yml suite=ride).
+- Files: SpiderEggItem, SpiderPartnerEntity, ModItems, tools/data.py, lang_extra.txt, tools/ci/smoke.sh, smoke.yml, build.gradle
+- Verified: build.yml and the ride suite run on this commit.
+- Next: check the run, fix the ride, hand the jar to the owner.
+
 ## 2026-12-25 — First slice plan written
 - Did: wrote the new plan doc (open world, first hour, slice contents, work order, success checks). No code change.
 - Files: SPEC.md (link to the doc)

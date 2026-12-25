@@ -2,6 +2,8 @@ package eightfold;
 
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.ai.pathing.EntityNavigation;
+import net.minecraft.entity.ai.pathing.SpiderNavigation;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
@@ -15,9 +17,14 @@ import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.PathAwareEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
@@ -27,7 +34,7 @@ import net.minecraft.world.World;
 import java.util.UUID;
 
 /**
- * The loyal spider: off-field strikes in six stances, four evolution stages, and a mount from stage 3.
+ * The loyal spider: off-field strikes in six stances, four evolution stages, and a wall-climbing mount from stage 3.
  */
 public class SpiderPartnerEntity extends PathAwareEntity {
     private static final TrackedData<Integer> ELEMENT =
@@ -35,8 +42,9 @@ public class SpiderPartnerEntity extends PathAwareEntity {
     private static final TrackedData<Integer> STAGE =
             DataTracker.registerData(SpiderPartnerEntity.class, TrackedDataHandlerRegistry.INTEGER);
     private static final Element[] INFUSIONS = {Element.POISON, Element.FROST, Element.LIGHTNING, Element.FIRE, Element.SHADOW};
+    private static final int STALKER_FOOD = 3, ADULT = 8, RIDEABLE = 3;
     private UUID ownerUuid;
-    private int cooldown;
+    private int cooldown, fed;
 
     public SpiderPartnerEntity(EntityType<? extends SpiderPartnerEntity> type, World world) {
         super(type, world);
@@ -73,21 +81,55 @@ public class SpiderPartnerEntity extends PathAwareEntity {
         builder.add(STAGE, 1);
     }
 
-    /** Sneak-use changes element; plain use mounts (stage 3+); a flower-free hand otherwise opens stances. */
+    /** Meat grows it; a sneaking hand opens stances; otherwise ride it, or change its element while too small. */
     @Override
     protected ActionResult interactMob(PlayerEntity player, Hand hand) {
         if (hand != Hand.MAIN_HAND || !player.getUuid().equals(ownerUuid)) return ActionResult.PASS;
+        ItemStack held = player.getStackInHand(hand);
+        boolean food = fed < ADULT && (held.isIn(ItemTags.MEAT) || held.isOf(Items.SPIDER_EYE));
         if (!getWorld().isClient && player instanceof ServerPlayerEntity server) {
-            if (player.isSneaking() && stage() >= 3) {
-                player.startRiding(this);
+            if (food) {
+                feed(server, held);
             } else if (player.isSneaking()) {
                 Abilities.partnerMenu(server);
+            } else if (stage() >= RIDEABLE) {
+                player.startRiding(this);
             } else {
                 dataTracker.set(ELEMENT, (dataTracker.get(ELEMENT) + 1) % INFUSIONS.length);
                 player.sendMessage(Text.translatable(element().key()), true);
             }
         }
         return ActionResult.success(getWorld().isClient);
+    }
+
+    private void feed(ServerPlayerEntity owner, ItemStack food) {
+        int before = stage();
+        food.decrementUnlessCreative(1, owner);
+        fed++;
+        updateStage(Progress.of(owner));
+        ((ServerWorld) getWorld()).spawnParticles(ParticleTypes.HEART, getX(), getY() + getHeight(), getZ(), 4, 0.4, 0.2, 0.4, 0);
+        playSound(SoundEvents.ENTITY_GENERIC_EAT, 1f, 1.3f);
+        owner.sendMessage(stage() > before
+                ? Text.translatable("message.eightfold.spider_grew", Text.translatable("partner.eightfold.stage" + stage()))
+                : Text.translatable("message.eightfold.spider_fed", fed, fed < STALKER_FOOD ? STALKER_FOOD : ADULT), true);
+    }
+
+    /** Growth comes from food or from Lords defeated, whichever is further along. */
+    private void updateStage(ProgressState.Entry entry) {
+        int fromFood = fed >= ADULT ? RIDEABLE : fed >= STALKER_FOOD ? 2 : 1;
+        int stage = Math.max(entry.partnerStage(), fromFood);
+        if (dataTracker.get(STAGE) != stage) dataTracker.set(STAGE, stage);
+    }
+
+    /** Like vanilla spiders: pushing against a wall means going up it. */
+    @Override
+    public boolean isClimbing() {
+        return horizontalCollision;
+    }
+
+    @Override
+    protected EntityNavigation createNavigation(World world) {
+        return new SpiderNavigation(this, world);
     }
 
     /** Hatchling, Stalker, War-Mount, Sovereign. */
@@ -151,7 +193,7 @@ public class SpiderPartnerEntity extends PathAwareEntity {
         if (!(world.getPlayerByUuid(ownerUuid) instanceof ServerPlayerEntity owner) || owner.isSpectator()) return;
         ProgressState.Entry entry = Progress.of(owner);
         if (age % 20 == 0) {
-            if (dataTracker.get(STAGE) != entry.partnerStage()) dataTracker.set(STAGE, entry.partnerStage());
+            updateStage(entry);
             if (stage() >= 2 && world.getRegistryKey() == Halls.KEY) tearWalls(world);
         }
 
@@ -238,6 +280,7 @@ public class SpiderPartnerEntity extends PathAwareEntity {
         super.writeCustomDataToNbt(nbt);
         if (ownerUuid != null) nbt.putUuid("Owner", ownerUuid);
         nbt.putInt("Element", dataTracker.get(ELEMENT));
+        nbt.putInt("Fed", fed);
     }
 
     @Override
@@ -245,5 +288,6 @@ public class SpiderPartnerEntity extends PathAwareEntity {
         super.readCustomDataFromNbt(nbt);
         if (nbt.containsUuid("Owner")) ownerUuid = nbt.getUuid("Owner");
         dataTracker.set(ELEMENT, nbt.getInt("Element"));
+        fed = nbt.getInt("Fed");
     }
 }

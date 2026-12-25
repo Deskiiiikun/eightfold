@@ -34,6 +34,8 @@ for i in ('silk_echo', 'awakening_core', 'fang_key', 'dormant_manacle', 'haven_s
           'sand_key', 'eclipse_key', 'ninth_key', 'combat_flask', 'heart_shard', 'heart_crystal'):
     put(f'{M}{i}.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f"eightfold:item/{i}"}})
 
+put(f'{M}spider_egg.json', {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/sniffer_egg"}})
+
 def recipe(name, pattern, key, count=1):
     put(f'data/eightfold/recipe/{name}.json', {
         "type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pattern,
@@ -246,7 +248,7 @@ codex.eightfold.sky.text|Altar: chiseled stone bricks. Hide behind walls from th
 codex.eightfold.magma|Volcano Crusher - 400 HP|ساحق البركان - 400
 codex.eightfold.magma.text|Altar: blackstone. Make it charge into a wall.|المذبح: الحجر الأسود. خليه يخبط في الحيطة.
 codex.eightfold.partner|Spider Partner|رفيق العنكبوت
-codex.eightfold.partner.text|Use the Manacle. Right-click the spider to change element.|استخدم القيد. اضغط على العنكبوت لتغيير العنصر.
+codex.eightfold.partner.text|Hatch the egg, feed the spider meat, and ride it once grown.|افقس البيضة، أكّل العنكبوت لحمة، واركبه لما يكبر.
 codex.eightfold.reactions|Reactions|التفاعلات
 codex.eightfold.reactions.text|Hit with two different elements within 10 seconds.|اضرب بعنصرين مختلفين خلال 10 ثواني.
 codex.eightfold.upgrade|Evolving|التطوير

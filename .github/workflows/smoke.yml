@@ -1,5 +1,8 @@
 name: smoke
-on: [workflow_dispatch]  # gameplay smoke test: final testing phase only
+on:  # in-game test, started by hand
+  workflow_dispatch:
+    inputs:
+      suite: { description: "full or ride", default: "full" }
 jobs:
   smoke:
     runs-on: ubuntu-24.04
@@ -12,6 +15,7 @@ jobs:
         with: { gradle-version: '8.10.2' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool imagemagick libgl1-mesa-dri >/dev/null
       - run: bash tools/ci/smoke.sh
+        env: { SUITE: "${{ inputs.suite }}" }
       - name: screenshots
         if: always()
         run: for f in shots/*.jpg; do echo "SHOT $f $(base64 -w0 $f)"; done

@@ -160,7 +160,7 @@
   "codex.eightfold.magma": "Volcano Crusher - 400 HP",
   "codex.eightfold.magma.text": "Altar: blackstone. Make it charge into a wall.",
   "codex.eightfold.partner": "Spider Partner",
-  "codex.eightfold.partner.text": "Use the Manacle. Right-click the spider to change element.",
+  "codex.eightfold.partner.text": "Hatch the egg, feed the spider meat, and ride it once grown.",
   "codex.eightfold.reactions": "Reactions",
   "codex.eightfold.reactions.text": "Hit with two different elements within 10 seconds.",
   "codex.eightfold.upgrade": "Evolving",
@@ -570,5 +570,9 @@
   "gift.eightfold.5": "Spider gift: Rift Step (faster dodge)",
   "gift.eightfold.6": "Spider gift: Desert Vigor (heal when low)",
   "gift.eightfold.7": "Spider gift: Eclipse Sight",
-  "gift.eightfold.8": "Spider gift: Venomblood (immune to poison)"
+  "gift.eightfold.8": "Spider gift: Venomblood (immune to poison)",
+  "item.eightfold.spider_egg": "Spider Egg",
+  "message.eightfold.spider_exists": "Your spider is already with you",
+  "message.eightfold.spider_fed": "Your spider ate (%s/%s)",
+  "message.eightfold.spider_grew": "Your spider grew: %s"
 }

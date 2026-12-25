@@ -57,6 +57,30 @@ cmd() { press t 1; xdotool type --delay 40 "$1"; sleep 1; press Return 2; }
 click 798 272 5          # "I know what I'm doing"
 for i in $(seq 1 60); do grep -q 'joined the game' world.log && break; sleep 3; done
 sleep 50; shot 01_haven
+report() {
+for f in world.log; do
+  echo "=================== $f PROBLEMS ==================="
+  grep -nE 'ERROR|WARN|Exception|^\s+at eightfold|Caused by|Missing|missing|Unable|Failed|joined the game' $f | grep -vE 'narrator|flite|Realms|realms|OpenAL|userProperties|Yggdrasil|401' | head -120
+done
+grep -A40 -E 'Crash Report|crash report' server.log world.log | head -80
+}
+if [ "${SUITE:-full}" = ride ]; then
+  # step 1 of 3.0: hatch, feed, mount and climb a wall onto a ledge
+  cmd "/tp @s 600 150 600 0 0"; sleep 8
+  cmd "/fill 585 140 585 615 140 625 stone"; cmd "/fill 592 141 604 608 148 614 stone"
+  cmd "/clear"; cmd "/tp @s 600 141 596 0 35"
+  cmd "/item replace entity @s hotbar.0 with eightfold:spider_egg"
+  cmd "/item replace entity @s hotbar.1 with minecraft:beef 16"
+  press 1; xdotool click 3; sleep 3; cmd "/tp @e[type=eightfold:spider_partner] 600 141 598"; shot 40_hatched
+  cmd "/data merge entity @e[type=eightfold:spider_partner,limit=1] {Fed:7}"
+  press 2; xdotool click 3; sleep 3; shot 41_grown
+  cmd "/tp @e[type=eightfold:spider_partner] 600 141 598"; press 9; xdotool click 3; sleep 3; shot 42_mounted
+  press F5 2; shot 43_mounted_third
+  cmd "/data get entity @s Pos"
+  xdotool keydown w; sleep 2; shot 44_climbing; sleep 5; xdotool keyup w; sleep 2; shot 45_top
+  cmd "/data get entity @s Pos"
+  stop_client; grep -E 'CHAT' world.log | grep -iE 'entity data|spider' ; report; exit 0
+fi
 # talk to a townsperson
 cmd "/execute at @e[type=eightfold:haven_npc,limit=1,name=\"Elder Orin\"] run tp @s ~ ~ ~2 180 10"
 shot 13_npc; xdotool click 3; sleep 4; shot 14_dialogue; press Escape
@@ -91,8 +115,4 @@ for b in forest_fang sky_weaver volcano_crusher storm_runner frost_queen rift_hu
   shot "32_later_$b"; cmd "/kill @e[type=!player,type=!eightfold:haven_npc]"
 done
 stop_client
-for f in world.log; do
-  echo "=================== $f PROBLEMS ==================="
-  grep -nE 'ERROR|WARN|Exception|^\s+at eightfold|Caused by|Missing|missing|Unable|Failed|joined the game' $f | grep -vE 'narrator|flite|Realms|realms|OpenAL|userProperties|Yggdrasil|401' | head -120
-done
-grep -A40 -E 'Crash Report|crash report' server.log world.log | head -80
+report

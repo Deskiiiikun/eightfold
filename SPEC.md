@@ -34,6 +34,9 @@ Plan doc (Claude Doc): https://claude.ai/artifact/LsisJpmrUzGEmVLJeDAjL2
 
 - Direction approved (owner, 2026-12-25): spider-centred RPG as our mod plus ready-made mods; NOT linear: infinite world, eight repeating land types, any order. First slice plan: https://claude.ai/artifact/4RYsM6eRRrq6vkzWmZP75A. The old phase 6 (testing the current mod) is paused; the current 2.0 build stays as is until the slice plan is agreed.
 
+- Current (owner, 2026-12-25): start building the new direction as version 3.0. The 2.0 build is commit ddde8b5 (run 51703408192); the website brief describes 2.0 only.
+- 3.0 work order (from the plan doc): 1 spider ride/climb (owner tries it alone), 2 combat, 3 loot, 4 nest, 5 village, 6 Forest Fang, 7 pack. Current: step 1.
+
 ## Phases
 1. [done] New rigs + shield-gate/task engine.
 2. [done] Nine bosses' tasks, phases, slam telegraph, screen shake, arena landmarks.

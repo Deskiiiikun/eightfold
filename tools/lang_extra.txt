@@ -363,3 +363,7 @@ gift.eightfold.5|Spider gift: Rift Step (faster dodge)|هبة العنكبوت: 
 gift.eightfold.6|Spider gift: Desert Vigor (heal when low)|هبة العنكبوت: صمود الصحرا
 gift.eightfold.7|Spider gift: Eclipse Sight|هبة العنكبوت: عين الكسوف
 gift.eightfold.8|Spider gift: Venomblood (immune to poison)|هبة العنكبوت: دم السم (مناعة)
+item.eightfold.spider_egg|Spider Egg|بيضة عنكبوت
+message.eightfold.spider_exists|Your spider is already with you|عنكبوتك معاك بالفعل
+message.eightfold.spider_fed|Your spider ate (%s/%s)|عنكبوتك أكل (%s/%s)
+message.eightfold.spider_grew|Your spider grew: %s|عنكبوتك كبر: %s

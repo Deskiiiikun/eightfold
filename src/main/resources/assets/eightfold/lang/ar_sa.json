@@ -160,7 +160,7 @@
   "codex.eightfold.magma": "ساحق البركان - 400",
   "codex.eightfold.magma.text": "المذبح: الحجر الأسود. خليه يخبط في الحيطة.",
   "codex.eightfold.partner": "رفيق العنكبوت",
-  "codex.eightfold.partner.text": "استخدم القيد. اضغط على العنكبوت لتغيير العنصر.",
+  "codex.eightfold.partner.text": "افقس البيضة، أكّل العنكبوت لحمة، واركبه لما يكبر.",
   "codex.eightfold.reactions": "التفاعلات",
   "codex.eightfold.reactions.text": "اضرب بعنصرين مختلفين خلال 10 ثواني.",
   "codex.eightfold.upgrade": "التطوير",
@@ -570,5 +570,9 @@
   "gift.eightfold.5": "هبة العنكبوت: خطوة الصدع (تفادي أسرع)",
   "gift.eightfold.6": "هبة العنكبوت: صمود الصحرا",
   "gift.eightfold.7": "هبة العنكبوت: عين الكسوف",
-  "gift.eightfold.8": "هبة العنكبوت: دم السم (مناعة)"
+  "gift.eightfold.8": "هبة العنكبوت: دم السم (مناعة)",
+  "item.eightfold.spider_egg": "بيضة عنكبوت",
+  "message.eightfold.spider_exists": "عنكبوتك معاك بالفعل",
+  "message.eightfold.spider_fed": "عنكبوتك أكل (%s/%s)",
+  "message.eightfold.spider_grew": "عنكبوتك كبر: %s"
 }

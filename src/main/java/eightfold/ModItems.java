@@ -42,6 +42,7 @@ public final class ModItems {
     public static final Item VOLCANIC_HAMMER = add("volcanic_hammer", new SoulWeaponItem(SoulWeaponItem.Kind.HAMMER, new Item.Settings()));
     public static final Item SILK_ECHO = add("silk_echo", new Item(new Item.Settings()));
     public static final Item AWAKENING_CORE = add("awakening_core", new Item(new Item.Settings()));
+    public static final Item SPIDER_EGG = add("spider_egg", new SpiderEggItem(new Item.Settings().maxCount(1)));
     public static final Item DORMANT_MANACLE = add("dormant_manacle", new ManacleItem(new Item.Settings().maxCount(1)));
     public static final Item FANG_KEY = add("fang_key", new FangKeyItem(
             () -> ModEntities.FOREST_FANG, Blocks.MOSSY_COBBLESTONE, new Item.Settings()));
@@ -133,6 +134,7 @@ public final class ModItems {
                     entries.add(SUN_CHAKRAM);
                     entries.add(GRAPPLE_GAUNTLETS);
                     entries.add(RIFT_GRIMOIRE);
+                    entries.add(SPIDER_EGG);
                     entries.add(DORMANT_MANACLE);
                     entries.add(SILK_ECHO);
                     entries.add(AWAKENING_CORE);
