@@ -32,6 +32,8 @@ Plan doc (Claude Doc): https://claude.ai/artifact/LsisJpmrUzGEmVLJeDAjL2
 
 - Redesign constraints (owner, 2026-12-25): only mechanics that suit Minecraft; ready-made mods/systems and free textures are welcome; full RPG experience (exploration, combat, loot, progression).
 
+- Direction approved (owner, 2026-12-25): spider-centred RPG as our mod plus ready-made mods; NOT linear: infinite world, eight repeating land types, any order. First slice plan: https://claude.ai/artifact/4RYsM6eRRrq6vkzWmZP75A. The old phase 6 (testing the current mod) is paused; the current 2.0 build stays as is until the slice plan is agreed.
+
 ## Phases
 1. [done] New rigs + shield-gate/task engine.
 2. [done] Nine bosses' tasks, phases, slam telegraph, screen shake, arena landmarks.

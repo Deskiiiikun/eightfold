@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 — First slice plan written
+- Did: wrote the new plan doc (open world, first hour, slice contents, work order, success checks). No code change.
+- Files: SPEC.md (link to the doc)
+- Verified: nothing to build.
+- Next: owner reads it; then step 1, spider riding and climbing.
+
 ## 2026-12-25 — Redesign discussion, second round
 - Did: checked ready-made options (Better Combat, Spell Engine, Trinkets, GeckoLib, structure mods, CC0 art); proposed a full Minecraft-native RPG design as mod + modpack. No code change.
 - Files: SPEC.md
