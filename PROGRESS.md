@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 - Kept the owner's 3D item models (PR #1)
+- Did: rebased on the merged PR; asset scripts now skip JSON files that point at item/3d.
+- Files: tools/data.py, tools/content.py, SPEC.md.
+- Verified: full asset pipeline rerun leaves the tree unchanged; build.yml compile check.
+- Next: phase 5.
+
 ## 2026-12-25 - Phase 4: vanilla-style GUI
 - Did: six cursor-operated gear slots beside the inventory; advancement-style skill tree; Codex as a book; creative-style tester tabs; vanilla NPC panel.
 - Files: client/{Ui,InventoryPanel,CharacterScreen,CodexScreen,TesterScreen,DialogueScreen}, Progress, lang_extra.txt.

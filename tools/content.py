@@ -5,6 +5,8 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main'
 A = os.path.join(R, 'assets', 'eightfold'); D = os.path.join(R, 'data')
 
 def put(path, obj):
+    if os.path.exists(path) and 'eightfold:item/3d/' in open(path, encoding='utf-8').read():
+        return  # hand-made 3D model: never overwrite
     os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(obj, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 

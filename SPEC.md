@@ -16,6 +16,7 @@ Plan doc (Claude Doc): https://claude.ai/artifact/LsisJpmrUzGEmVLJeDAjL2
 - The owner's computer has limited internet and disk: everything is built in the cloud (GitHub Actions).
 
 ## Current decisions
+- Item models with textures in item/3d/ (owner's PR #1) are hand-made; asset scripts must not overwrite them.
 - Current: compile check (build.yml) after each phase; smoke.yml (in-game run) is manual, final phase only.
   Old: "no testing of any kind until the end" (conflicts with CLAUDE.md "verify by building").
 - English and Arabic lang rows go in tools/lang_extra.txt (key|en|ar). Asset scripts, in order:
