@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 — Redesign discussion, second round
+- Did: checked ready-made options (Better Combat, Spell Engine, Trinkets, GeckoLib, structure mods, CC0 art); proposed a full Minecraft-native RPG design as mod + modpack. No code change.
+- Files: SPEC.md
+- Verified: nothing to build.
+- Next: owner approves or adjusts; then design one playable slice.
+
 ## 2026-12-25 — Redesign discussion opened
 - Did: researched popular RPG packs; proposed directions in chat (recommended: spider-centred expedition loop, built as one small polished slice first). No code change.
 - Files: SPEC.md

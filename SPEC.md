@@ -30,6 +30,8 @@ Plan doc (Claude Doc): https://claude.ai/artifact/LsisJpmrUzGEmVLJeDAjL2
 
 - Under discussion (owner, 2026-12-25): the mod feels cheap (village, NPC talk, weapon looks, some ideas unfit for Minecraft). Open to a completely new concept that keeps the core; wants an addictive RPG like RLCraft / Vault Hunters / Prominence. No mod changes until a direction is agreed.
 
+- Redesign constraints (owner, 2026-12-25): only mechanics that suit Minecraft; ready-made mods/systems and free textures are welcome; full RPG experience (exploration, combat, loot, progression).
+
 ## Phases
 1. [done] New rigs + shield-gate/task engine.
 2. [done] Nine bosses' tasks, phases, slam telegraph, screen shake, arena landmarks.
