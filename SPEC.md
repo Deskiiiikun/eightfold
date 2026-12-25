@@ -26,6 +26,8 @@ Plan doc (Claude Doc): https://claude.ai/artifact/LsisJpmrUzGEmVLJeDAjL2
 - Rigs: assets/eightfold/rigs/*.json loaded by RigModel. Boss tasks: BossTask.create(lord, gate).
 - Commits that should not build use [skip ci].
 
+- Release name is 2.0 (version 2.0.0). The 1.10.3 site releases and downloads stay untouched; website copy brief is docs/eightfold-2.0-website-brief.txt and must list only real 2.0 features.
+
 ## Phases
 1. [done] New rigs + shield-gate/task engine.
 2. [done] Nine bosses' tasks, phases, slam telegraph, screen shake, arena landmarks.

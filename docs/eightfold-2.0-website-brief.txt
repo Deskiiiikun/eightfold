@@ -1,0 +1,187 @@
+EIGHTFOLD 2.0 - WEBSITE BRIEF
+For the AI that maintains the download site. Read all of it before editing.
+
+=====================================================================
+0. YOUR TASK
+=====================================================================
+Eightfold 2.0 is a rebuild of the mod. Prepare the site for it:
+1. Move the home page to 2.0 using the copy below.
+2. Keep every 1.x release, patch note and download exactly as it is. Do not rewrite,
+   merge or delete them. They move to the Archive.
+3. Adopt the writing rules below for this and every future release.
+
+Do not publish 2.0 until the owner gives you the final jar and says "release".
+Until then, prepare it as a draft.
+
+=====================================================================
+1. FACTS RULES (most important)
+=====================================================================
+- Publish only features listed in this file. Never carry a 1.x feature into 2.0 copy.
+- These are 1.x claims and must NOT appear anywhere on the 2.0 pages:
+  player-built portals, the Gilded Underweb, twelve languages, parry/counter on R,
+  Sync Surge on V, two flask keys (Z X), Evergaols, posture bar, arena fog wall,
+  jukebox, 39 tracks, Auto-Equip, the /eightfold village command, 38-block arenas,
+  the six-tab G menu (Journey, Build, Partner, Codex, Fate, Toolbox).
+- Never invent numbers (file size, md5, download count, release date, play time).
+  Missing value = leave the placeholder in [BRACKETS] and ask the owner.
+- Do not claim 2.0 is balanced or fully tested.
+
+=====================================================================
+2. WRITING RULES
+=====================================================================
+- Short sentences. Say what the player does and what happens.
+- Headline = a plain name of the thing. No slogans, no "epic", "ultimate", "unleash".
+- One idea per paragraph, three sentences at most.
+- Numbers instead of adjectives: "12 armour sets", not "tons of armour".
+- Same word every time: Lord, Soul-Weapon, Spider Partner, Haven, Shifting Halls, Echoes.
+- British spelling (armour, colour), except in-game names copied exactly.
+- "Eight Lords" is the main promise. The ninth is a teaser only: name it once, no spoilers.
+
+=====================================================================
+3. REWRITE OF THE EXISTING COPY ("instead of this, write this")
+=====================================================================
+HERO
+Instead of: "Build a gate. Step through. Somewhere on the other side, a lord is already
+waiting... You will not face it alone."
+Write:
+  EIGHTFOLD 2.0
+  Eight Lords. One thread.
+  An RPG adventure for Minecraft 1.21.1. Hunt eight spider Lords, grow a weapon from
+  its first tier to its fifth, and raise a spider that fights beside you.
+  Buttons: [Download 2.0.0]  [Read the patch notes]
+  Under buttons: Fabric Loader 0.16+ - Fabric API - Java 21
+
+INFO BAR
+Keep: Version 2.0.0 - Minecraft 1.21.1 - Loader Fabric.
+Remove the "Downloads 23" counter until the number is large enough to help.
+
+ABOUT
+Instead of: "Eightfold is a free Fabric mod... opens three sealed realms..."
+Write:
+  Eightfold is a free Fabric mod built around one journey. It starts in the Weaver's
+  Haven, where Elder Orin gives you your first Soul-Weapon. From there you track down
+  the Lords, forge what they leave behind, and become strong enough for the next one.
+  It is designed to be played solo.
+
+"WHAT YOU GET" CARDS (replace all six)
+1. Lords with more than a health bar
+   Nine boss fights with shield phases. Break the right blocks, take cover, sneak to
+   discharge, or tap your way out of a web before you can hurt the Lord again.
+2. Ten Soul-Weapons
+   Each has its own right-click skill, grows through five tiers and takes a combat style.
+3. Armour that shows its power
+   12 white armour sets. Two pieces light them up, four pieces make them shine.
+4. A partner that grows
+   Your spider evolves through four stages and fights in one of six stances.
+5. The Shifting Halls
+   Roguelike runs with boons, curses and a collapse timer. What you earn in Echoes stays.
+6. A home to return to
+   The Weaver's Haven: a forge master, a relic weaver, an alchemist and a rift runner,
+   each with their own trade.
+
+SECTION HEADINGS
+"Lords who will not go down easy"   -> "The Lords"
+"Realms that refuse to repeat"      -> "The Shifting Halls"
+"A partner who pulls their weight"  -> "Your Spider Partner"
+"Weapons that feel like weapons"    -> "Soul-Weapons"
+"A world worth standing in"         -> "The world"
+"Nothing between you and the download" -> "Install"
+Under Install write: "Free. No account. No ads. Five steps."
+
+THE LORDS
+Instead of: "Fought in this order. Each one fights differently, and changes at half health."
+Write: "Fought in this order. Each has its own tasks that break its shield."
+01 Forest Fang - The first fang of the deep wood
+02 Sky-Tower Weaver - She who owns the wind
+03 Volcano Crusher - The mountain that walks
+04 Storm Runner - Faster than the thunder
+05 Frost Queen - Winter keeps her court
+06 Rift Hunter - It hunts between worlds
+07 Sand Pharaoh - The king who would not stay buried
+08 Eclipse Empress - Mistress of the last eclipse
+?? The ninth, which no one counts
+
+INSTALL STEPS
+1. Install Fabric Loader 0.16.0 or newer for Minecraft 1.21.1.
+2. Put Fabric API and eightfold-2.0.0.jar in your .minecraft/mods folder.
+3. Remove every older Eightfold jar. Keep one only.
+4. Create a new world. 1.x worlds are not supported by 2.0.
+5. If Minecraft warns about experimental settings, continue: the mod adds its own dimension.
+
+CONTROLS (replace the whole table)
+E          Inventory, with four artifact slots, a ring and an amulet
+K          Character and skill tree
+G          Codex
+Left Alt   Dodge-Dash
+Z          Web Hook (unlocked by a spider gift)
+R          Drink flask
+C          Partner stance
+V          Duo Burst
+All keys can be changed in Minecraft's Controls menu.
+
+FOOTER
+Keep the Mojang/Microsoft disclaimer unchanged.
+
+=====================================================================
+4. PATCH NOTES FOR 2.0.0 (publish as written)
+=====================================================================
+Eightfold 2.0.0
+Fabric mod for Minecraft 1.21.1 (Fabric Loader 0.16.0 or newer, Fabric API required)
+eightfold-2.0.0.jar, [SIZE IN BYTES] bytes. md5 [MD5]. Released [DATE].
+
+A rebuild of Eightfold. Start a new world.
+
+Added
+- Nine bosses with new models, two shield gates each, mid-fight tasks, telegraphed
+  ground slams and screen shake.
+- Ten Soul-Weapons with skills, five tiers, combat styles, rarity reforging and
+  three corruptions.
+- 12 armour sets with 2 and 4 piece bonuses and a glow that shows which is active.
+- Eight artifact sets across four slots: Crown, Core, Seal and Fang.
+- Six rings and amulets, including Phoenix Charm and Gambler's Coin.
+- Six elements and six reactions.
+- A skill tree with five branches and one keystone each.
+- A Spider Partner with four growth stages and six stances.
+- A spider gift from every boss, such as Web Hook, Silk Glide and Wall Climb.
+- The Shifting Halls with boons, curses and a 12-minute collapse.
+- Echoes: permanent upgrades bought from Elder Orin.
+- Heat levels 0 to 3, boss records and a flawless-fight bonus.
+- The Weaver's Haven and its townspeople.
+- A Minecraft-style interface: inventory slots, an advancement-style skill tree,
+  a book-style Codex and a tester menu for creative mode.
+- Ten music tracks.
+
+Changed
+- Languages: English and Arabic.
+
+Known limits
+- Boss health and difficulty have not been tuned through full playthroughs.
+- Worlds made with 1.x are not supported.
+
+=====================================================================
+5. ARCHIVE
+=====================================================================
+- Title: "Earlier versions (1.x)".
+- Note above the list: "1.x is a different build from 2.0 and no longer updated."
+- Keep each release with its original notes, file, size and date.
+
+=====================================================================
+6. TEMPLATE FOR EVERY FUTURE RELEASE
+=====================================================================
+Eightfold [X.Y.Z]
+Fabric mod for Minecraft [MC] (Fabric Loader [N] or newer, Fabric API required)
+eightfold-[X.Y.Z].jar, [SIZE] bytes. md5 [MD5]. Released [DATE].
+
+[One sentence: the main thing in this release.]
+
+Added        new things the player can use
+Changed      existing things that behave differently
+Fixed        bugs, written as what the player saw: "Weapons no longer cover the screen."
+Removed      only if something was taken out
+Known limits honest list of what is unfinished or untested
+
+Rules: leave out empty sections. One line per change. No internal code names.
+Numbering: 2.0.1 = fixes only, 2.1.0 = new content, 3.0.0 = breaks old worlds.
+
+For each release the owner will send you: version, date, jar file, size, md5,
+and a list of changes. Ask for anything missing. Never fill a gap yourself.

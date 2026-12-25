@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 — Website brief for 2.0
+- Did: wrote the brief for the site's AI (rewritten copy, 2.0 patch notes, archive and release template); version set to 2.0.0.
+- Files: docs/eightfold-2.0-website-brief.txt, build.gradle, SPEC.md
+- Verified: features taken from the game's lang file and code; build.yml after this commit.
+- Next: owner fills release date, jar size, md5.
+
 ## 2026-12-25 — Restored the earlier item models
 - Did: owner asked for the old models back; reverted the 84 item models to their pre-PR #1 versions, removed textures/item/3d and tools/fix_models.py. Read "old" as the models the mod had before PR #1.
 - Files: models/item/*.json, textures/item/3d/, tools/fix_models.py, SPEC.md
