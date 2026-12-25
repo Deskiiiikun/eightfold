@@ -417,7 +417,7 @@
         }
       },
       "rotation": {
-        "angle": 4,
+        "angle": 0,
         "axis": "x",
         "origin": [
           8,
@@ -494,7 +494,7 @@
         }
       },
       "rotation": {
-        "angle": 8,
+        "angle": 0,
         "axis": "x",
         "origin": [
           8,

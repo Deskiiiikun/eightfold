@@ -494,7 +494,7 @@
         }
       },
       "rotation": {
-        "angle": -8,
+        "angle": 0,
         "axis": "x",
         "origin": [
           8,
@@ -571,7 +571,7 @@
         }
       },
       "rotation": {
-        "angle": -8,
+        "angle": 0,
         "axis": "x",
         "origin": [
           8,
@@ -648,7 +648,7 @@
         }
       },
       "rotation": {
-        "angle": 12,
+        "angle": 22.5,
         "axis": "x",
         "origin": [
           8,
@@ -725,7 +725,7 @@
         }
       },
       "rotation": {
-        "angle": 12,
+        "angle": 22.5,
         "axis": "x",
         "origin": [
           8,
@@ -802,7 +802,7 @@
         }
       },
       "rotation": {
-        "angle": 35,
+        "angle": 45,
         "axis": "x",
         "origin": [
           8,

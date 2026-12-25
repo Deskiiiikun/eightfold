@@ -65,15 +65,15 @@ for piece in helmet:head chestplate:chest leggings:legs boots:feet; do
   cmd "/item replace entity @s armor.${piece#*:} with eightfold:skystrider_${piece%:*}"
 done
 cmd "/item replace entity @s weapon.mainhand with eightfold:storm_staff[eightfold:tier=5]"
-press F5 1; press F5 3; shot 15_armor_glow; press F5 2
 cmd "/gamemode survival"
 press e 3; shot 16_inventory; press Escape
 press k 3; shot 17_skills; press Escape
 press g 3; shot 18_codex; press Escape
 cmd "/gamemode creative"
-press e 3; click 118 28; shot 19_tester; press Escape; press Escape
+press e 3; click 118 28; shot 19_tester; press Escape
 # skills and effects with fully evolved weapons, on an open platform far from everything
 cmd "/tp @s 600 150 600 0 0"; sleep 8; cmd "/fill 585 140 585 615 140 625 stone"; cmd "/tp @s 600 141 595 0 10"
+press F5 1; press F5 3; shot 29_armor_glow; press F5 2
 i=1
 for w in silk_katana volcanic_hammer frost_halberd storm_staff rift_grimoire sun_chakram fang_scythe venom_spear shadow_daggers grapple_gauntlets; do
   cmd "/item replace entity @s weapon.mainhand with eightfold:$w[eightfold:tier=5]"

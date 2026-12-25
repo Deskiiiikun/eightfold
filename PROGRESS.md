@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 — Phase 6, first game run
+- Did: extended the smoke run (new screens, armour, boss tasks). Found 62 hand-made item models rejected by 1.21.1 (illegal rotations / out of bounds); tools/fix_models.py bakes quarter turns, snaps other angles, shrinks oversized models and scales display back up. Fixed the script leaving the game menu open, which hid all weapon and boss shots.
+- Files: tools/fix_models.py, models/item/*.json (62), tools/ci/smoke.sh
+- Verified: run 51694525445 shows the new screens working; static check finds 0 illegal models. Weapons and bosses not yet seen in game.
+- Next: rerun smoke, check weapons, bosses, tasks, armour glow.
+
 ## 2026-12-25 - Phase 5: journey and roguelike
 - Did: a spider gift per Lord (web hook on Z, glide, climb, ...); Echoes with permanent upgrades at Orin; Heat 0-3; boss records and flawless bonus; Halls curses and 12-minute collapse.
 - Files: Journey, LordEntity, Halls, Progress, ProgressState, Abilities, Npcs, client/Controls, lang_extra.txt.

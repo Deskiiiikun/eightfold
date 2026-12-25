@@ -17,6 +17,7 @@ Plan doc (Claude Doc): https://claude.ai/artifact/LsisJpmrUzGEmVLJeDAjL2
 
 ## Current decisions
 - Item models with textures in item/3d/ (owner's PR #1) are hand-made; asset scripts must not overwrite them.
+- 3D item models must stay loadable on 1.21.1: after editing them run tools/fix_models.py (legal angles and bounds only, design unchanged).
 - Current: compile check (build.yml) after each phase; smoke.yml (in-game run) is manual, final phase only.
   Old: "no testing of any kind until the end" (conflicts with CLAUDE.md "verify by building").
 - English and Arabic lang rows go in tools/lang_extra.txt (key|en|ar). Asset scripts, in order:
