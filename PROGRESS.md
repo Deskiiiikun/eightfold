@@ -1,6 +1,7 @@
 # Progress (newest first)
 
 ## 2026-12-25 — Website brief for 2.0
+- Later fix: corruption is an artifact feature, not a weapon one; brief corrected.
 - Did: wrote the brief for the site's AI (rewritten copy, 2.0 patch notes, archive and release template); version set to 2.0.0.
 - Files: docs/eightfold-2.0-website-brief.txt, build.gradle, SPEC.md
 - Verified: features taken from the game's lang file and code; build.yml after this commit.

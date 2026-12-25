@@ -134,8 +134,9 @@ A rebuild of Eightfold. Start a new world.
 Added
 - Nine bosses with new models, two shield gates each, mid-fight tasks, telegraphed
   ground slams and screen shake.
-- Ten Soul-Weapons with skills, five tiers, combat styles, rarity reforging and
-  three corruptions.
+- Ten Soul-Weapons with skills, five tiers and two combat styles each.
+- Item rarities, reforging at Kael's forge, and Chaos Cocoon: one of three
+  corruptions for an artifact.
 - 12 armour sets with 2 and 4 piece bonuses and a glow that shows which is active.
 - Eight artifact sets across four slots: Crown, Core, Seal and Fang.
 - Six rings and amulets, including Phoenix Charm and Gambler's Coin.
