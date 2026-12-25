@@ -6,8 +6,8 @@ For the AI that maintains the download site. Read all of it before editing.
 =====================================================================
 Eightfold 2.0 is a rebuild of the mod. Prepare the site for it:
 1. Move the home page to 2.0 using the copy below.
-2. Keep every 1.x release, patch note and download exactly as it is. Do not rewrite,
-   merge or delete them. They move to the Archive.
+2. Move every 1.x release to the Archive. Keep its files, sizes, md5 and dates exactly
+   as they are. Rewrite only the wording of its patch notes, using section 7.
 3. Adopt the writing rules below for this and every future release.
 
 Do not publish 2.0 until the owner gives you the final jar and says "release".
@@ -164,7 +164,7 @@ Known limits
 =====================================================================
 - Title: "Earlier versions (1.x)".
 - Note above the list: "1.x is a different build from 2.0 and no longer updated."
-- Keep each release with its original notes, file, size and date.
+- Keep every release with its file, size and date. Show the rewritten notes (section 7).
 
 =====================================================================
 6. TEMPLATE FOR EVERY FUTURE RELEASE
@@ -186,3 +186,145 @@ Numbering: 2.0.1 = fixes only, 2.1.0 = new content, 3.0.0 = breaks old worlds.
 
 For each release the owner will send you: version, date, jar file, size, md5,
 and a list of changes. Ask for anything missing. Never fill a gap yourself.
+
+=====================================================================
+7. OLD PATCH NOTES, REWRITTEN (replace the old wording with this)
+=====================================================================
+Same releases, same facts, clearer words. Under each title keep the existing
+"Fabric mod for Minecraft 1.21.1..." line and the jar size line.
+These are 1.x notes: they never go on the 2.0 pages.
+
+1.10.3 - Fairer fights, cleaner view
+Changed
+- Elemental reactions and arena puzzles now help break a Lord's guard.
+- Your partner's poison deals less damage to Lords.
+Fixed
+- Weapons no longer get cut off in first person.
+- Heralds no longer appear inside walls or ground.
+- The menu title is centred.
+- Some sounds no longer crackle at full volume.
+
+1.10.2 - Bigger arenas, bigger Lords
+- The village has been built out.
+- All eight arenas are larger (38 blocks, up from 28), with ring lighting and a fog
+  wall around the Lord.
+- Lords are much bigger.
+- You can now ride your spider.
+- New: Overdrive team finisher and ten named three-hit combos.
+
+1.10.1 - A new home in every world
+Changed
+- The Weaver's Haven now sits 200 to 400 blocks from the world origin, in a different
+  place for each seed.
+- You start and respawn inside the Haven. Worlds you already play are not moved.
+Fixed
+- The Haven stays in place when you reopen a world.
+- Lord territory changes far less of the surrounding land.
+
+1.10.0 - Evergaols and a clearer fight
+Added
+- Evergaols: timed duels against Elite Weavers, found across the Overworld.
+- An on-screen objective tracker with direction and distance (J).
+- Full-screen banners when a Lord awakens and when it falls.
+- A posture bar: break it to bring the Lord to its knees.
+- An arena wall that closes when the fight starts.
+- A meteor slam for the Volcano Crusher's second phase.
+- Partner follow-up strikes during Overdrive.
+- A music player in the Codex.
+- Auto-Equip for accessories.
+- A forging animation and animated portals.
+Changed
+- All ten weapons have been redrawn.
+- Accessory slots are easier to read.
+- Music now fades smoothly between areas.
+- The air changes as you enter a Lord's territory.
+Fixed
+- Lord altars show correctly in the inventory.
+- Portals fill their whole frame.
+
+1.9.12 - Clear floors
+Changed
+- Arena floors are now flat and open. Each altar stands at the edge.
+Fixed
+- Lords no longer appear inside the floor.
+
+1.9.11 - Better lit village
+Added
+- Lamps at the gate and inside the warden's keep.
+Changed
+- Matching roofs on all village houses. Two plaza trees moved off the walls.
+Fixed
+- Closed the gap in the road under the gate.
+
+1.9.10 - Village fixes
+Changed
+- Great hall benches are now stairs.
+Fixed
+- A tree no longer grows inside the archivist's house.
+
+1.9.9 - The spawn village
+Added
+- A walled village with a gate, a well, six buildings and a glowing altar for each Lord.
+- A new model for your spider partner.
+Changed
+- All eight Lords glow at night.
+- Softer, deeper shading.
+Fixed
+- The aura effect no longer colours your own pets and summons.
+
+1.9.8 - The Haven update
+Note
+- On first load, click "I know what I'm doing". The mod adds its own dimension.
+- New worlds build the Haven at spawn. In old worlds use /eightfold village.
+Known limits
+- Some blacksmith, rank-up and rune features were not fully tested.
+- Boss fights were long because of high health.
+- Boss health had not been re-tested after tuning.
+- Arabic and Urdu read correctly only when Minecraft uses a right-to-left language.
+
+1.9.1 - Twelve languages
+Added
+- English, Chinese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Russian,
+  Urdu, Indonesian and German.
+- A new spider logo and title screen.
+Changed
+- The mod's language is set separately from the game's.
+- Arabic and Urdu display correctly from right to left.
+
+1.9.0 - The library's secret
+Added
+- A hidden chest behind the library's cracked wall.
+- A path across the trap bridge, with a chest at the end.
+- The Ninth now waits at the top of the Sky Spire.
+- A command for operators to visit a specific Halls room.
+Fixed
+- A rune hint that read backwards.
+
+1.8.0 - Twilight over the Underweb
+Changed
+- A new twilight sky in the Underweb.
+- Messages, tooltips and the creative menu follow the mod's language.
+- The creative menu scrolls and fits any screen size.
+- Some trinket, set bonus and quest texts remain English only.
+
+1.7.0 - The gates open
+Added
+- Build a portal to reach the Shifting Halls, Eclipse Sanctuary or Gilded Underweb.
+- Halls rebuilt as a shuffling maze of rooms.
+- Eclipse Sanctuary rebuilt as floating islands.
+- New dimension: the Gilded Underweb.
+- New block: Gilded Silkstone.
+- Mira's workshop: salvage artifacts, set your partner, choose cosmetics.
+Changed
+- Weapon damage rises evenly with each tier.
+- Lords have more health.
+Fixed
+- Portals no longer send you back where you came from.
+- Halls rooms are the right size.
+- Damage effects stack correctly.
+- The Ninth's armour is in the creative menu.
+
+RELEASES NOT LISTED HERE
+Rewrite them the same way: keep every fact, say what the player sees, one line per
+change, no developer words (test command, code-only, clearance check, dBTP). If you
+cannot tell what a line means, ask the owner. Do not guess new features.

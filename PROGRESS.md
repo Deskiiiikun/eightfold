@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 — Rewritten old patch notes in the website brief
+- Did: added section 7 (1.7.0 to 1.10.3 in clearer words) and a rule for older releases.
+- Files: docs/eightfold-2.0-website-brief.txt, SPEC.md
+- Verified: written from the owner's pasted page only; no code change.
+- Next: owner sends the brief to the site's AI.
+
 ## 2026-12-25 — Website brief for 2.0
 - Later fix: corruption is an artifact feature, not a weapon one; brief corrected.
 - Did: wrote the brief for the site's AI (rewritten copy, 2.0 patch notes, archive and release template); version set to 2.0.0.
