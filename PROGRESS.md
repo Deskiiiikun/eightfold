@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 - Phase 4: vanilla-style GUI
+- Did: six cursor-operated gear slots beside the inventory; advancement-style skill tree; Codex as a book; creative-style tester tabs; vanilla NPC panel.
+- Files: client/{Ui,InventoryPanel,CharacterScreen,CodexScreen,TesterScreen,DialogueScreen}, Progress, lang_extra.txt.
+- Verified: compile check by build.yml on this commit. Not looked at in game yet (phase 6).
+- Next: phase 5 (journey, Halls runs, roguelike extras).
+
 ## 2026-12-24 - Phase 3: gear
 - Did: white armor with coloured glow at 2/4 pieces and motes at 4; sets Thorn Warden and Shadow Wrap; six rings/amulets (gear slots 4-5); boss drops.
 - Files: ArmorSets, AccessoryItem, Combat, SetEffects, Progress, ProgressState, Npcs, Tester, LordEntity, ModItems, client/ArmorGlow, tools/content.py, lang_extra.txt.

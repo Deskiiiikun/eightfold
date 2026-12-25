@@ -534,5 +534,17 @@
   "item.eightfold.shadowwrap_helmet": "خوذة لفافة الظل",
   "item.eightfold.shadowwrap_chestplate": "صدرية لفافة الظل",
   "item.eightfold.shadowwrap_leggings": "بنطلون لفافة الظل",
-  "item.eightfold.shadowwrap_boots": "جزمة لفافة الظل"
+  "item.eightfold.shadowwrap_boots": "جزمة لفافة الظل",
+  "panel.eightfold.slot.crown": "تاج",
+  "panel.eightfold.slot.core": "قلب",
+  "panel.eightfold.slot.seal": "ختم",
+  "panel.eightfold.slot.fang": "ناب",
+  "panel.eightfold.slot.ring": "خاتم",
+  "panel.eightfold.slot.amulet": "قلادة",
+  "panel.eightfold.no_stats": "مفيش إضافات لسه",
+  "tester.eightfold.tab.bosses": "الزعماء",
+  "tester.eightfold.tab.artifacts": "الآثار",
+  "tester.eightfold.tab.armor": "الدروع",
+  "tester.eightfold.tab.tools": "أدوات",
+  "tester.eightfold.tab.world": "العالم"
 }

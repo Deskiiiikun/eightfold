@@ -125,6 +125,30 @@ public final class Progress {
         return old;
     }
 
+    /** A click on a worn-gear slot: swap it with whatever the cursor carries, like a real slot. */
+    private static void clickSlot(ServerPlayerEntity player, int slot) {
+        ProgressState.Entry entry = of(player);
+        if (slot < 0 || slot >= entry.gear.length || player.currentScreenHandler != player.playerScreenHandler) return;
+        ItemStack cursor = player.currentScreenHandler.getCursorStack();
+        ItemStack worn = entry.gear[slot];
+        if (cursor.isEmpty()) {
+            if (worn.isEmpty()) return;
+            entry.gear[slot] = ItemStack.EMPTY;
+            player.currentScreenHandler.setCursorStack(worn);
+        } else {
+            boolean fits = cursor.getItem() instanceof ArtifactItem artifact && artifact.slot == slot
+                    || cursor.getItem() instanceof AccessoryItem accessory && accessory.slot() == slot;
+            if (!fits || cursor.getCount() != 1) return;
+            ItemStack next = cursor.copy();
+            if (next.getItem() instanceof ArtifactItem && !next.contains(ModItems.STATS)) Rarity.roll(next, player.getRandom(), 0);
+            entry.gear[slot] = next;
+            player.currentScreenHandler.setCursorStack(worn);
+        }
+        player.currentScreenHandler.sendContentUpdates();
+        refresh(player);
+        dirty(player);
+    }
+
     public static void unequip(ServerPlayerEntity player, int slot) {
         ProgressState.Entry entry = of(player);
         if (slot < 0 || slot >= entry.gear.length || entry.gear[slot].isEmpty()) return;
@@ -149,6 +173,10 @@ public final class Progress {
     /** 0..4 buys a rank, -1 respecs, 10..14 toggles a keystone, 20..25 takes an artifact off. */
     private static void allocate(ServerPlayerEntity player, int branch) {
         ProgressState.Entry entry = of(player);
+        if (branch >= 30) {
+            clickSlot(player, branch - 30);
+            return;
+        }
         if (branch >= 20) {
             unequip(player, branch - 20);
             return;

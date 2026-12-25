@@ -326,3 +326,15 @@ item.eightfold.shadowwrap_helmet|Shadow Wrap Helmet|خوذة لفافة الظل
 item.eightfold.shadowwrap_chestplate|Shadow Wrap Chestplate|صدرية لفافة الظل
 item.eightfold.shadowwrap_leggings|Shadow Wrap Leggings|بنطلون لفافة الظل
 item.eightfold.shadowwrap_boots|Shadow Wrap Boots|جزمة لفافة الظل
+panel.eightfold.slot.crown|Crown artifact|تاج
+panel.eightfold.slot.core|Core artifact|قلب
+panel.eightfold.slot.seal|Seal artifact|ختم
+panel.eightfold.slot.fang|Fang artifact|ناب
+panel.eightfold.slot.ring|Ring|خاتم
+panel.eightfold.slot.amulet|Amulet|قلادة
+panel.eightfold.no_stats|No bonuses yet|مفيش إضافات لسه
+tester.eightfold.tab.bosses|Lords|الزعماء
+tester.eightfold.tab.artifacts|Artifacts|الآثار
+tester.eightfold.tab.armor|Armor|الدروع
+tester.eightfold.tab.tools|Tools|أدوات
+tester.eightfold.tab.world|World|العالم

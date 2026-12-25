@@ -534,5 +534,17 @@
   "item.eightfold.shadowwrap_helmet": "Shadow Wrap Helmet",
   "item.eightfold.shadowwrap_chestplate": "Shadow Wrap Chestplate",
   "item.eightfold.shadowwrap_leggings": "Shadow Wrap Leggings",
-  "item.eightfold.shadowwrap_boots": "Shadow Wrap Boots"
+  "item.eightfold.shadowwrap_boots": "Shadow Wrap Boots",
+  "panel.eightfold.slot.crown": "Crown artifact",
+  "panel.eightfold.slot.core": "Core artifact",
+  "panel.eightfold.slot.seal": "Seal artifact",
+  "panel.eightfold.slot.fang": "Fang artifact",
+  "panel.eightfold.slot.ring": "Ring",
+  "panel.eightfold.slot.amulet": "Amulet",
+  "panel.eightfold.no_stats": "No bonuses yet",
+  "tester.eightfold.tab.bosses": "Lords",
+  "tester.eightfold.tab.artifacts": "Artifacts",
+  "tester.eightfold.tab.armor": "Armor",
+  "tester.eightfold.tab.tools": "Tools",
+  "tester.eightfold.tab.world": "World"
 }
