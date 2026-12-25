@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 — Restored the earlier item models
+- Did: owner asked for the old models back; reverted the 84 item models to their pre-PR #1 versions, removed textures/item/3d and tools/fix_models.py. Read "old" as the models the mod had before PR #1.
+- Files: models/item/*.json, textures/item/3d/, tools/fix_models.py, SPEC.md
+- Verified: asset scripts run, no missing textures; build.yml after this commit. Not re-checked in game.
+- Next: owner plays the new jar.
+
 ## 2026-12-25 — Phase 6, second game run
 - Did: checked run 51698180532. Screens, 4-piece glow, 10 weapons, 9 Lords and 8 task bars work, no mod exceptions. Sky Weaver's gale blew the tester off the floating platform; knockback 1.6 -> 1.0.
 - Files: BossTask.java
