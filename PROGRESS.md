@@ -1,5 +1,11 @@
 # Progress (newest first)
 
+## 2026-12-25 — Phase 6, second game run
+- Did: checked run 51698180532. Screens, 4-piece glow, 10 weapons, 9 Lords and 8 task bars work, no mod exceptions. Sky Weaver's gale blew the tester off the floating platform; knockback 1.6 -> 1.0.
+- Files: BossTask.java
+- Verified: screenshots of that run; build.yml after this commit. Fight length and difficulty not measured (needs real play).
+- Next: owner plays the jar; fix and balance from their feedback.
+
 ## 2026-12-25 — Phase 6, first game run
 - Did: extended the smoke run (new screens, armour, boss tasks). Found 62 hand-made item models rejected by 1.21.1 (illegal rotations / out of bounds); tools/fix_models.py bakes quarter turns, snaps other angles, shrinks oversized models and scales display back up. Fixed the script leaving the game menu open, which hid all weapon and boss shots.
 - Files: tools/fix_models.py, models/item/*.json (62), tools/ci/smoke.sh

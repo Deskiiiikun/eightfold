@@ -224,7 +224,7 @@ public abstract class BossTask {
                 if (covered || sneakCounts && p.isSneaking()) continue;
                 safe = false;
                 punish(boss, p, 8f);
-                p.takeKnockback(1.6, boss.getX() - p.getX(), boss.getZ() - p.getZ());
+                p.takeKnockback(1.0, boss.getX() - p.getX(), boss.getZ() - p.getZ());
                 p.velocityModified = true;
             }
             world.playSound(null, boss.getBlockPos(), SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.HOSTILE, 2f, 0.8f);
